@@ -1,0 +1,14 @@
+# dependencias y artefactos de build
+node_modules/
+dist/
+.astro/
+.netlify/
+
+# logs y basura del sistema
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# material heredado del cliente, fuera del sitio
+src/src_virgen/
+src/entregables-brangus.docx
