@@ -1,29 +1,64 @@
 ---
+/**
+ * Home del sitio (S4, S5).
+ *
+ * El primer bloque es la única conversión de I1: un solo botón relleno que
+ * reserva por WhatsApp con el mensaje prellenado del archivo de datos. Mientras
+ * la carta no exista en el build no hay ningún enlace a ella y el primario es
+ * la reserva; cuando exista, ese primario pasa a ser la carta y la reserva queda
+ * de contorno (S5).
+ *
+ * Ningún dato de negocio se escribe acá: nombre, ciudad, enlaces y horarios
+ * salen de `restaurante.json` a través de `validarRestaurante` (S3).
+ */
 import '../styles/tokens.css';
 import '../styles/base.css';
 import datos from '../data/restaurante.json';
 import { validarRestaurante } from '../lib/esquema';
+import { enlaceWhatsapp } from '../lib/whatsapp';
+import Base from '../layouts/Base.astro';
+import Boton from '../components/Boton.astro';
 import Destacados from '../components/Destacados.astro';
 import Estado from '../components/Estado.astro';
 import Horario from '../components/Horario.astro';
 
 const restaurante = validarRestaurante(datos);
 const titulo = `${restaurante.nombre} · Parrilla en ${restaurante.ciudad.nombre}`;
+const reserva = enlaceWhatsapp(restaurante.whatsapp);
+
+// Rótulo de la acción primaria; la carta todavía no se entrega en I1.
+const rotuloReserva = 'Reservar por WhatsApp';
+const rotuloMapa = 'Cómo llegar';
 ---
 
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titulo}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{restaurante.nombre}</h1>
+<Base titulo={titulo}>
+  <main>
+    <section class="primer-bloque" data-bloque-primario aria-labelledby="home-titulo">
+      <h1 id="home-titulo">{restaurante.nombre}</h1>
       <Estado horarios={restaurante.horarios} />
-      <Destacados />
-      <Horario horarios={restaurante.horarios} />
-    </main>
-  </body>
-</html>
+      <p class="primer-bloque__acciones">
+        <Boton href={reserva} variante="primario">{rotuloReserva}</Boton>
+        <Boton href={restaurante.mapa.url} variante="contorno">{rotuloMapa}</Boton>
+      </p>
+    </section>
+    <Destacados />
+    <Horario horarios={restaurante.horarios} />
+  </main>
+</Base>
+
+<style>
+  .primer-bloque {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-md);
+    padding-block: var(--espacio-xl);
+    padding-inline: var(--espacio-lg);
+  }
+
+  .primer-bloque__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-sm);
+  }
+</style>

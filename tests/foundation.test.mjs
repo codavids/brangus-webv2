@@ -197,3 +197,15 @@ test('S2/S9 · el auditor de marca sólo perdona los nombres de plato declarados
 test('S2 · el nombre anterior no se usa como alternateName', () => {
   assert.doesNotMatch(leer('dist/index.html'), /\balternateName\b/i);
 });
+
+test('S1 · el documento común se arma en un layout con slots para T7 y T9', () => {
+  const layout = leer('src/layouts/Base.astro');
+  assert.match(layout, /<!DOCTYPE html>/i);
+  assert.match(layout, /<html\b[^>]*\blang="es"/i);
+  assert.match(layout, /<meta\b[^>]*name="viewport"/i);
+  assert.match(layout, /<title>\{titulo\}<\/title>/, 'el title lo compone la página, no el layout');
+  assert.match(layout, /<slot name="head"\s*\/>/, 'falta el slot head para el JSON-LD de T9');
+  assert.match(layout, /<slot\s*\/>/, 'falta el slot del cuerpo');
+  assert.doesNotMatch(layout, /<h1\b/, 'el h1 es de la página, no del layout');
+  assert.match(leer('src/pages/index.astro'), /<Base\b/, 'el home no usa el layout común');
+});

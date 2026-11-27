@@ -103,7 +103,7 @@ Formato: `T<n> · S<x> · <ruta o superficie> · <commit>`.
 - T2 · S3, S20 · `src/data/restaurante.json`, `src/lib/esquema.ts` · 9d3f558
 - T3 · S9, S20 · `src/data/destacados.json`, validación que falla sin precio · e170572
 - T4 · S11, S12 · `src/assets/fonts/`, `src/styles/tokens.css`, `src/styles/base.css` · 81866c1
-- T5 · S6, S7, S10 · `src/lib/estado.ts`, `src/lib/estado.test.ts`, `src/components/Estado.astro` ·
+- T5 · S6, S7, S10 · `src/lib/estado.ts`, `src/lib/estado.test.ts`, `src/components/Estado.astro` · 26a42cb
 - T6 · S4, S5 · `src/layouts/Base.astro`, `src/components/Boton.astro`, `src/lib/whatsapp.ts` ·
 - T7 · S13, S14, S23 · `src/pages/index.astro` y los componentes de sección ·
 - T8 · S15 · imágenes optimizadas en `src/assets/fotos/` y su uso con `astro:assets` ·

@@ -1,0 +1,35 @@
+---
+/**
+ * Documento común del sitio (S1, S14).
+ *
+ * El layout sólo arma el documento: idioma, `viewport`, `charset` y el `title`
+ * que compone cada página. No fija landmarks, encabezados ni contenido, así que
+ * T7 puede reorganizar el home sin tocar esta pieza.
+ *
+ * Hooks para las tareas siguientes: el slot `head` recibe metadatos de T9
+ * (JSON-LD, canonical) sin abrir otro layout, y el slot por defecto es el
+ * cuerpo completo de la página.
+ */
+interface Props {
+  /** Título único de la página; S2 exige que incluya la ciudad. */
+  titulo: string;
+  /** Descripción única de la página; T9 la completa en el head. */
+  descripcion?: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    {descripcion !== undefined && <meta name="description" content={descripcion} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
