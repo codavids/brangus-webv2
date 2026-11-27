@@ -1,0 +1,29 @@
+---
+/**
+ * Platos destacados del home (S9, S20).
+ *
+ * Nombre y precio salen de `destacados.json`, que marca la selección como vista
+ * previa local. El nombre de cada plato va envuelto en `data-plato`: es el
+ * marcador con el que el auditor de S2 distingue el nombre de un plato del
+ * nombre de la marca.
+ */
+import { formatearPrecio, textoDeVigencia, validarDestacados } from '../lib/destacados';
+import datos from '../data/destacados.json';
+
+const destacados = validarDestacados(datos);
+---
+
+<section class="destacados" aria-labelledby="destacados-titulo">
+  <h2 id="destacados-titulo">Destacados de la carta</h2>
+  <ul class="destacados__lista">
+    {
+      destacados.platos.map((plato) => (
+        <li class="destacados__plato">
+          <h3 class="destacados__nombre"><span data-plato>{plato.nombre}</span></h3>
+          <p class="destacados__precio">{formatearPrecio(plato.precio)}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="destacados__vigencia">{textoDeVigencia(destacados)}</p>
+</section>

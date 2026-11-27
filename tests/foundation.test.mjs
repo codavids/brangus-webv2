@@ -10,6 +10,32 @@ const ruta = (rel) => path.join(raiz, rel);
 const leer = (rel) => readFileSync(ruta(rel), 'utf8');
 const paquete = () => JSON.parse(leer('package.json'));
 
+/**
+ * S2 prohíbe «Brangus» a secas como nombre de marca, pero la carta publica un
+ * plato con ese nombre exacto (la fila «Brangus» de Hamburguesas). El
+ * componente Destacados.astro envuelve cada nombre de plato en `data-plato`;
+ * el auditor retira sólo esos textos y falla si el marcador envuelve algo que
+ * no sea un nombre declarado en destacados.json (S9/S20).
+ */
+const MARCA_PLATO = /<span data-plato(?:="[^"]*")?>([^<]*)<\/span>/g;
+
+function nombresDePlato() {
+  return new Set(JSON.parse(leer('src/data/destacados.json')).platos.map((plato) => plato.nombre));
+}
+
+function sinNombresDePlato(html) {
+  const nombres = nombresDePlato();
+  return html.replace(MARCA_PLATO, (_, nombre) => {
+    assert.ok(nombres.has(nombre.trim()), `data-plato envuelve un nombre no declarado: «${nombre}»`);
+    return ' ';
+  });
+}
+
+/** Texto visible del sitio con los nombres de plato permitidos ya retirados. */
+function marcaVisible(html) {
+  return textoVisible(sinNombresDePlato(html)).split('Brangus Campestre').join(' ');
+}
+
 /** Texto visible del HTML: sin <script>, sin <style>, sin etiquetas. */
 function textoVisible(html) {
   const sinScripts = html
@@ -116,8 +142,29 @@ test('S2 · no aparece «Brangus The Steak Place» en ningún texto del sitio', 
 });
 
 test('S2 · «Brangus» no aparece a secas como nombre de marca', () => {
-  const visible = textoVisible(leer('dist/index.html')).split('Brangus Campestre').join(' ');
-  assert.doesNotMatch(visible, /Brangus/i, 'aparece «Brangus» suelto como nombre de marca');
+  assert.doesNotMatch(
+    marcaVisible(leer('dist/index.html')),
+    /Brangus/i,
+    'aparece «Brangus» suelto como nombre de marca',
+  );
+});
+
+test('S2/S9 · el auditor de marca sólo perdona los nombres de plato declarados', () => {
+  assert.match(marcaVisible('<p>Brangus</p>'), /Brangus/i, 'el auditor deja pasar «Brangus» suelto');
+  assert.match(
+    marcaVisible('<p class="destacados__nombre">Brangus</p>'),
+    /Brangus/i,
+    'el auditor no perdona nombres de plato fuera del marcador data-plato',
+  );
+  assert.doesNotMatch(marcaVisible('<span data-plato>Brangus</span>'), /Brangus/i);
+  assert.throws(
+    () => marcaVisible('<span data-plato>Nombre inventado</span>'),
+    /data-plato envuelve un nombre no declarado/,
+  );
+  assert.throws(
+    () => marcaVisible('<span data-plato>Brangus Campestre</span>'),
+    /data-plato envuelve un nombre no declarado/,
+  );
 });
 
 test('S2 · el nombre anterior no se usa como alternateName', () => {
