@@ -107,7 +107,7 @@ Formato: `T<n> · S<x> · <ruta o superficie> · <commit>`.
 - T6 · S4, S5 · `src/layouts/Base.astro`, `src/components/Boton.astro`, `src/lib/whatsapp.ts` · 9449596
 - T7 · S13, S14, S23 · `src/pages/index.astro` y los componentes de sección · 450b006 (pendiente: lector de pantalla real)
 - T8 · S15 · imágenes optimizadas en `src/assets/fotos/` y su uso con `astro:assets` · ab03c6b
-- T9 · S16, S17, S18 · `src/components/JsonLd.astro`, `public/robots.txt`, `@astrojs/sitemap` ·
+- T9 · S16, S17, S18 · `src/components/JsonLd.astro`, `public/robots.txt`, `src/pages/sitemap.xml.ts` · 86dda8a
 - T10 · S22, S19 · medición de build, presupuesto de peso y conteo de cookies/terceros ·
 
 ## Log
