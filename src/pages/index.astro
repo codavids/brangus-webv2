@@ -1,5 +1,9 @@
 ---
-const titulo = 'Brangus Campestre · Parrilla en Villavicencio';
+import datos from '../data/restaurante.json';
+import { validarRestaurante } from '../lib/esquema';
+
+const restaurante = validarRestaurante(datos);
+const titulo = `${restaurante.nombre} · Parrilla en ${restaurante.ciudad.nombre}`;
 ---
 
 <!DOCTYPE html>
@@ -11,7 +15,7 @@ const titulo = 'Brangus Campestre · Parrilla en Villavicencio';
   </head>
   <body>
     <main>
-      <h1>Brangus Campestre</h1>
+      <h1>{restaurante.nombre}</h1>
     </main>
   </body>
 </html>

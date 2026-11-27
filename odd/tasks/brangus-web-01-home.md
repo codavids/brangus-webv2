@@ -99,7 +99,7 @@ Bordes: la apertura es inclusiva y el cierre exclusivo (a las 22:00 exactas ya e
 
 Formato: `T<n> · S<x> · <ruta o superficie> · <commit>`.
 
-- T1 · S1, S2 · repo, `package.json`, `astro.config.mjs`, `netlify.toml`, `.gitignore` ·
+- T1 · S1, S2 · repo, `package.json`, `astro.config.mjs`, `netlify.toml`, `.gitignore` · 5449134
 - T2 · S3, S20 · `src/data/restaurante.json`, `src/lib/esquema.ts` ·
 - T3 · S9, S20 · `src/data/destacados.json`, validación que falla sin precio ·
 - T4 · S11, S12 · `src/assets/fonts/`, `src/styles/tokens.css`, `src/styles/base.css` ·

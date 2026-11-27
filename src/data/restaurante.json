@@ -1,0 +1,48 @@
+{
+  "nombre": "Brangus Campestre",
+  "ciudad": {
+    "nombre": "Villavicencio",
+    "departamento": "Meta",
+    "pais": "Colombia"
+  },
+  "direccion": {
+    "calle": "Calle 1, Anillo Vial"
+  },
+  "referencia": "Al lado del barrio Bosques de Rosa Blanca",
+  "telefono": "+573114951089",
+  "whatsapp": {
+    "numero": "573114951089",
+    "mensaje": "Hola, quiero reservar una mesa en Brangus Campestre."
+  },
+  "instagram": "https://www.instagram.com/brangusrestaurante/",
+  "coordenadas": {
+    "latitud": 4.1162841,
+    "longitud": -73.6263665
+  },
+  "mapa": {
+    "url": "https://maps.app.goo.gl/e48mvpfaUB3m2mVSA"
+  },
+  "horarios": [
+    {
+      "id": "lunes-a-jueves",
+      "etiqueta": "Lunes a jueves",
+      "dias": [1, 2, 3, 4],
+      "apertura": "11:30",
+      "cierre": "22:00"
+    },
+    {
+      "id": "viernes-y-sabado",
+      "etiqueta": "Viernes y sábado",
+      "dias": [5, 6],
+      "apertura": "11:30",
+      "cierre": "23:00"
+    },
+    {
+      "id": "domingo",
+      "etiqueta": "Domingo",
+      "dias": [7],
+      "apertura": "11:30",
+      "cierre": "20:00"
+    }
+  ]
+}
