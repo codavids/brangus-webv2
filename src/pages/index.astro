@@ -1,64 +1,60 @@
 ---
 /**
- * Home del sitio (S4, S5).
+ * Home del sitio (S5, S13, S14, S16, S23).
  *
- * El primer bloque es la única conversión de I1: un solo botón relleno que
- * reserva por WhatsApp con el mensaje prellenado del archivo de datos. Mientras
- * la carta no exista en el build no hay ningún enlace a ella y el primario es
- * la reserva; cuando exista, ese primario pasa a ser la carta y la reserva queda
- * de contorno (S5).
+ * Orden del documento: salto al contenido, cabecera con la marca y la
+ * navegación de la página, `main` con el primer bloque (hero), la tabla de
+ * horarios, los destacados y «El lugar», y el pie con los datos de contacto.
+ * El horario va inmediatamente después del hero: con JavaScript apagado queda a
+ * un scroll del primer pantallazo (S23).
  *
- * Ningún dato de negocio se escribe acá: nombre, ciudad, enlaces y horarios
- * salen de `restaurante.json` a través de `validarRestaurante` (S3).
+ * La cabecera lleva la marca (S2) y el `<h1>` del hero nombra producto y ciudad
+ * (S16). Ningún dato de negocio se escribe acá: nombre, dirección, teléfono,
+ * enlaces y horarios salen de `restaurante.json` a través de
+ * `validarRestaurante` (S3).
+ *
+ * La navegación sólo enlaza secciones de esta misma página: las rutas de S21 no
+ * existen en el build y no se ofrecen (S18).
  */
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/home.css';
 import datos from '../data/restaurante.json';
-import { validarRestaurante } from '../lib/esquema';
-import { enlaceWhatsapp } from '../lib/whatsapp';
+import { formatearDireccion, validarRestaurante } from '../lib/esquema';
 import Base from '../layouts/Base.astro';
-import Boton from '../components/Boton.astro';
 import Destacados from '../components/Destacados.astro';
-import Estado from '../components/Estado.astro';
+import ElLugar from '../components/ElLugar.astro';
+import HomeHero from '../components/HomeHero.astro';
 import Horario from '../components/Horario.astro';
 
 const restaurante = validarRestaurante(datos);
 const titulo = `${restaurante.nombre} · Parrilla en ${restaurante.ciudad.nombre}`;
-const reserva = enlaceWhatsapp(restaurante.whatsapp);
-
-// Rótulo de la acción primaria; la carta todavía no se entrega en I1.
-const rotuloReserva = 'Reservar por WhatsApp';
-const rotuloMapa = 'Cómo llegar';
+const direccion = formatearDireccion(restaurante);
+const telefono = `tel:${restaurante.telefono}`;
 ---
 
 <Base titulo={titulo}>
-  <main>
-    <section class="primer-bloque" data-bloque-primario aria-labelledby="home-titulo">
-      <h1 id="home-titulo">{restaurante.nombre}</h1>
-      <Estado horarios={restaurante.horarios} />
-      <p class="primer-bloque__acciones">
-        <Boton href={reserva} variante="primario">{rotuloReserva}</Boton>
-        <Boton href={restaurante.mapa.url} variante="contorno">{rotuloMapa}</Boton>
-      </p>
-    </section>
-    <Destacados />
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <a class="cabecera__marca" data-marca href="/">{restaurante.nombre}</a>
+    <nav class="cabecera__nav" aria-label="En esta página">
+      <a href="#horario">Horario</a>
+      <a href="#el-lugar">El lugar</a>
+    </nav>
+  </header>
+  <main id="contenido">
+    <HomeHero restaurante={restaurante} />
     <Horario horarios={restaurante.horarios} />
+    <Destacados />
+    <ElLugar restaurante={restaurante} />
   </main>
+  <footer class="pie">
+    <p class="pie__marca">{restaurante.nombre}</p>
+    <address class="pie__direccion">{direccion}</address>
+    <p class="pie__acciones">
+      <a href={telefono}>Llamar al restaurante</a>
+      <a href={restaurante.mapa.url}>Cómo llegar</a>
+      <a href={restaurante.instagram}>Instagram</a>
+    </p>
+  </footer>
 </Base>
-
-<style>
-  .primer-bloque {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espacio-md);
-    padding-block: var(--espacio-xl);
-    padding-inline: var(--espacio-lg);
-  }
-
-  .primer-bloque__acciones {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--espacio-sm);
-  }
-</style>

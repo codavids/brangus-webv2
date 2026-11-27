@@ -158,10 +158,12 @@ test('S2 · el title incluye el nombre de marca y Villavicencio', () => {
 });
 
 test('S2 · el nombre visible es «Brangus Campestre»', () => {
+  // S16 mueve el <h1> a producto y ciudad; la marca vive en la cabecera, que
+  // es el primer texto del documento y se lee sin JavaScript.
   const html = leer('dist/index.html');
-  const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
-  assert.ok(h1, 'el home no tiene <h1>');
-  assert.equal(textoVisible(h1[1]), 'Brangus Campestre');
+  const marca = /<header\b[\s\S]*?\sdata-marca(?=[\s>=])[^>]*>([\s\S]*?)<\/a>/i.exec(html);
+  assert.ok(marca, 'la cabecera no marca la marca con data-marca');
+  assert.equal(textoVisible(marca[1]), 'Brangus Campestre');
 });
 
 test('S2 · no aparece «Brangus The Steak Place» en ningún texto del sitio', () => {

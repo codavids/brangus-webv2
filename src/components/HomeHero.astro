@@ -1,0 +1,63 @@
+---
+/**
+ * Primer bloque del home (S5, S14, S16, S23).
+ *
+ * Resuelve en el build todo lo que S23 exige ver sin hacer scroll en 390 × 844:
+ * el estado de apertura (badge de T5, oculto hasta que el script lo resuelve),
+ * la dirección completa y el CTA primario. Nada de eso depende de JavaScript:
+ * el HTML ya trae el texto y los tres destinos.
+ *
+ * S16 · AEO del hero: el `<h1>` nombra producto y ciudad —la marca vive en la
+ * cabecera— y el párrafo `data-respuesta` responde en una frase qué es y cómo
+ * llegar. No afirma nada que no esté en `restaurante.json`.
+ *
+ * Las tres acciones de I1 (S14) son enlaces reales: reservar por WhatsApp con
+ * el texto prellenado de S4, llamar al teléfono del archivo de datos y abrir el
+ * mapa en Google Maps. El único relleno de color de acción es la reserva (S5);
+ * las otras dos van de contorno.
+ *
+ * La sección no lleva `aria-labelledby`: el `<h1>` ya nombra el contenido y una
+ * `<section>` etiquetada se expone como un landmark `region` que aquí repetiría
+ * el titular (guía de accesibilidad: no abusar de landmarks).
+ */
+import { formatearDireccion } from '../lib/esquema.ts';
+import type { Restaurante } from '../lib/esquema.ts';
+import { enlaceWhatsapp } from '../lib/whatsapp.ts';
+import Boton from './Boton.astro';
+import Estado from './Estado.astro';
+
+interface Props {
+  restaurante: Restaurante;
+}
+
+const { restaurante } = Astro.props;
+
+const reserva = enlaceWhatsapp(restaurante.whatsapp);
+const telefono = `tel:${restaurante.telefono}`;
+const direccion = formatearDireccion(restaurante);
+
+// Rótulo exacto de S5 mientras `/carta` no exista en el build.
+const rotuloReserva = 'Reservar por WhatsApp';
+
+// Producto + ciudad (S16); ningún dato de negocio se escribe acá.
+const titulo = `Carne a la parrilla en ${restaurante.ciudad.nombre}`;
+const respuesta = `Carne a la parrilla en ${restaurante.ciudad.nombre}, ${restaurante.ciudad.departamento}. Reservá por WhatsApp, llamá o abrí el mapa para llegar a ${restaurante.direccion.calle}.`;
+---
+
+<section class="hero" data-bloque-primario>
+  <div class="hero__in">
+    <div class="hero__copia">
+      <h1>{titulo}</h1>
+      <p class="hero__respuesta" data-respuesta>{respuesta}</p>
+      <p class="hero__acciones">
+        <Boton href={reserva} variante="primario">{rotuloReserva}</Boton>
+        <Boton href={telefono} variante="contorno">Llamar</Boton>
+        <Boton href={restaurante.mapa.url} variante="contorno">Cómo llegar</Boton>
+      </p>
+    </div>
+    <div class="hero__datos">
+      <Estado horarios={restaurante.horarios} />
+      <p class="hero__direccion" data-direccion>{direccion}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+/**
+ * Bloque «El lugar» del artboard B (S3, S14, S15).
+ *
+ * Es el bloque editorial que el cliente eligió: ojo «El lugar», titular y una
+ * frase sobre el salón. La descripción del espacio —«Salón con cava, terraza
+ * techada y mesas largas para grupos»— es el supuesto `[inferido]` de la spec,
+ * tomado de las fotos del cliente; no es un dato de negocio de S20 y vive acá
+ * en un solo lugar para corregirlo de una línea.
+ *
+ * La referencia de orientación se publica como referencia, nunca como
+ * dirección: la dirección completa sale de `restaurante.json` y se muestra en
+ * el hero y en el pie (S3).
+ *
+ * T8 agrega las fotos optimizadas en este bloque; hasta entonces no hay imagen
+ * ni relleno que pueda leerse como foto de un plato (S15).
+ *
+ * La sección no lleva `aria-labelledby`: su `<h2>` ya encabeza el contenido y no
+ * hace falta un landmark `region` extra que repita el mismo nombre.
+ */
+import type { Restaurante } from '../lib/esquema.ts';
+
+interface Props {
+  restaurante: Restaurante;
+}
+
+const { restaurante } = Astro.props;
+---
+
+<section class="lugar" id="el-lugar" data-lugar>
+  <div class="lugar__in">
+    <div class="lugar__copia">
+      <p class="lugar__ojo">El lugar</p>
+      <h2>Techo de palma, mesas de madera y luces cálidas</h2>
+      <p>Salón con cava, terraza techada y mesas largas para grupos.</p>
+      <p class="lugar__referencia" data-referencia>Referencia: {restaurante.referencia}.</p>
+    </div>
+  </div>
+</section>

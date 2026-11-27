@@ -182,5 +182,6 @@ test('S5 · el home conserva estado, horarios, destacados y el h1 de T5', () => 
   assert.match(html, /<section[^>]*class="destacados"/, 'falta la selección de destacados de T3');
   const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
   assert.ok(h1, 'el home no tiene <h1>');
-  assert.equal(textoVisible(h1[1]), negocio().nombre);
+  // S16: el h1 nombra producto y ciudad; la marca se lee en la cabecera.
+  assert.ok(textoVisible(h1[1]).includes(negocio().ciudad.nombre), 'el h1 no nombra la ciudad');
 });

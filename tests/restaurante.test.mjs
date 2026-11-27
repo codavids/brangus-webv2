@@ -145,9 +145,13 @@ test('S2/S3 · el title y el h1 del build se arman con restaurante.json', () => 
   const title = /<title>([\s\S]*?)<\/title>/i.exec(html);
   assert.ok(title, 'el HTML no tiene <title>');
   assert.equal(title[1], `${r.nombre} · Parrilla en ${r.ciudad.nombre}`);
+  // S16: el h1 nombra producto y ciudad; la marca vive en la cabecera (S2).
   const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
   assert.ok(h1, 'el home no tiene <h1>');
-  assert.equal(h1[1].replace(/<[^>]+>/g, '').trim(), r.nombre);
+  const texto = h1[1].replace(/<[^>]+>/g, '').trim();
+  assert.match(texto, /parrilla/i, `el h1 no nombra el producto: «${texto}»`);
+  assert.ok(texto.includes(r.ciudad.nombre), `el h1 no nombra la ciudad: «${texto}»`);
+  assert.notEqual(texto, r.nombre, 'el h1 repite la marca');
 });
 
 test('S20 · el esquema rechaza campos de negocio no autorizados', () => {
