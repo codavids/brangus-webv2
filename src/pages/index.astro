@@ -4,6 +4,8 @@ import '../styles/base.css';
 import datos from '../data/restaurante.json';
 import { validarRestaurante } from '../lib/esquema';
 import Destacados from '../components/Destacados.astro';
+import Estado from '../components/Estado.astro';
+import Horario from '../components/Horario.astro';
 
 const restaurante = validarRestaurante(datos);
 const titulo = `${restaurante.nombre} · Parrilla en ${restaurante.ciudad.nombre}`;
@@ -19,7 +21,9 @@ const titulo = `${restaurante.nombre} · Parrilla en ${restaurante.ciudad.nombre
   <body>
     <main>
       <h1>{restaurante.nombre}</h1>
+      <Estado horarios={restaurante.horarios} />
       <Destacados />
+      <Horario horarios={restaurante.horarios} />
     </main>
   </body>
 </html>

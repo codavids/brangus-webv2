@@ -67,6 +67,24 @@ function comparar(a, b) {
   return 0;
 }
 
+/**
+ * S1 sólo admite JavaScript propio del build: `src` ausente (inline) o un
+ * archivo emitido por el build bajo `/_astro/`. Todo lo demás —CDN, protocolo
+ * relativo, dependencia en desarrollo— es tercero y falla.
+ */
+const SCRIPT_PROPIO = /^\/_astro\/[A-Za-z0-9._-]+\.js$/;
+
+function srcsDeScripts(html) {
+  return [...html.matchAll(/<script\b[^>]*\bsrc="([^"]*)"/gi)].map(([, src]) => src);
+}
+
+/** Devuelve los `src` aceptados y lanza si alguno no es JavaScript propio. */
+function auditarScripts(html) {
+  const ajenos = srcsDeScripts(html).filter((src) => !SCRIPT_PROPIO.test(src));
+  assert.deepEqual(ajenos, [], `scripts ajenos al build en el HTML: ${ajenos.join(', ')}`);
+  return srcsDeScripts(html);
+}
+
 test('S1 · el build entrega dist/index.html como HTML estático', () => {
   assert.ok(existsSync(ruta('dist/index.html')), 'falta dist/index.html: corré `npm run build`');
   const html = leer('dist/index.html');
@@ -114,12 +132,21 @@ test('S1 · el build de Netlify fija el Node mínimo efectivo', () => {
 });
 
 test('S1 · cero JavaScript de terceros en el navegador', () => {
-  const html = leer('dist/index.html');
-  for (const [, src] of html.matchAll(/<script\b[^>]*\bsrc="([^"]*)"/gi)) {
-    assert.doesNotMatch(src, /^(https?:)?\/\//i, `script externo en el HTML: ${src}`);
-    assert.doesNotMatch(src, /@vite\/client|\/src\//, `script de desarrollo en el HTML: ${src}`);
+  auditarScripts(leer('dist/index.html'));
+});
+
+test('S1 · el auditor de scripts acepta sólo JavaScript propio', () => {
+  assert.doesNotThrow(() => auditarScripts('<script src="/_astro/estado.abc123.js"></script>'));
+  assert.doesNotThrow(() => auditarScripts('<script>console.log(1)</script>'));
+  for (const ajeno of [
+    'https://cdn.ejemplo.com/x.js',
+    '//cdn.ejemplo.com/x.js',
+    '/@vite/client',
+    '/src/main.ts',
+    'js/estado.js',
+  ]) {
+    assert.throws(() => auditarScripts(`<script src="${ajeno}"></script>`), /scripts ajenos al build/);
   }
-  assert.doesNotMatch(html, /<script\b[^>]*\bsrc="[^"]*https?:/i);
 });
 
 test('S2 · el title incluye el nombre de marca y Villavicencio', () => {
