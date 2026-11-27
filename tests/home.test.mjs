@@ -224,13 +224,24 @@ test('S16 · el hero trae un párrafo de respuesta directa, sin datos inventados
   assert.ok(texto.length > 60, `la respuesta es demasiado corta: «${texto}»`);
 });
 
-test('S15 · el bloque del lugar se publica sin fotos hasta T8, sin relleno', () => {
+test('S15 · el bloque del lugar publica fotos de ambiente con medidas, alt y sin platos', () => {
   const html = dist();
   const lugar = /<section\b[^>]*\sdata-lugar(?=[\s>=])[^>]*>([\s\S]*?)<\/section>/i.exec(html);
   assert.ok(lugar, 'el home no tiene el bloque El lugar');
-  assert.doesNotMatch(lugar[1], /<(?:img|picture|figure|svg)\b/i, 'el bloque del lugar inventa una imagen antes de T8');
-  assert.equal(html.match(/<img\b/gi), null, 'el home publica fotos sin la correspondencia plato-foto confirmada');
-  assert.doesNotMatch(leer('src/components/ElLugar.astro'), /<img\b/, 'ElLugar.astro declara una imagen antes de T8');
+
+  // Las fotos son de ambiente: no representan ningún plato de la carta (S15).
+  const figuras = [...lugar[1].matchAll(/<figure\b([^>]*)>([\s\S]*?)<\/figure>/gi)];
+  assert.ok(figuras.length >= 1, 'el bloque del lugar no publica ninguna foto');
+  for (const [, atributos, interior] of figuras) {
+    const img = /<img\b([^>]*)>/i.exec(interior);
+    assert.ok(img, 'una figura del lugar no trae <img>');
+    assert.ok(atributo(atributos, 'data-foto'), 'la figura no declara data-foto');
+    assert.ok(Number(atributo(img[1], 'width')) > 0 && Number(atributo(img[1], 'height')) > 0, 'la foto no declara width y height reales');
+    assert.ok((atributo(img[1], 'alt') ?? '').length > 30, 'la foto no trae un alt descriptivo en español');
+    assert.doesNotMatch(atributo(img[1], 'alt') ?? '', /hamburgues|\bcarne|\bcorte|tomahawk|rib\s?eye|churrasco|brangus|pescado|bistec|plato/i, 'el alt presenta la foto como un plato');
+  }
+
+  // El bloque conserva su titular y no gana texto que asocie foto y plato.
   const titulo = /<h2\b[^>]*>([\s\S]*?)<\/h2>/i.exec(lugar[1]);
   assert.ok(titulo, 'el bloque del lugar no tiene encabezado');
   assert.match(textoVisible(titulo[1]), /Techo de palma, mesas de madera y luces cálidas/);

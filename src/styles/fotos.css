@@ -1,0 +1,45 @@
+/*
+ * Fotos de ambiente del bloque «El lugar» (S15, S22, S23).
+ *
+ * Rejilla sin medición por JavaScript: una columna en celular, dos desde 30rem
+ * y tres desde 60rem. Las tres fotos tienen la misma proporción (3:4), así que
+ * las filas se arman solas con el aspect ratio que declaran `width`/`height` y
+ * no hace falta fijar altura: sin salto de layout (CLS) y sin recorte.
+ *
+ * Los anchos de `sizes` se atan a los mismos cortes que esta hoja: cuando la
+ * rejilla cambia de columnas, `sizes` cambia con ella. Las fotos están bajo el
+ * pliegue, así que no entran en el presupuesto de imágenes del primer
+ * pantallazo de S22 y se cargan en diferido.
+ *
+ * Sin color literal y sin movimiento: el rojo de acento y el gris de carga
+ * salen de tokens.css, y S13 no admite animar fotos.
+ */
+
+.lugar__fotos {
+  display: grid;
+  gap: var(--espacio-sm);
+}
+
+.foto {
+  margin: 0;
+}
+
+.foto img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radio);
+  background-color: var(--color-borde);
+}
+
+@media (min-width: 30rem) {
+  .lugar__fotos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .lugar__fotos {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

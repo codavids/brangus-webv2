@@ -1,0 +1,32 @@
+{
+  "descripcion": "Fotos de ambiente del home, copiadas sin recompresión del material que envió el cliente. Se verifican por sha256 contra src/imagenes.json: sólo entran las categorías «interior» y «exterior», nunca «platos» ni piezas promocionales con texto superpuesto, porque la correspondencia plato-foto sigue sin confirmar (S15, bloqueo 3).",
+  "fotos": [
+    {
+      "archivo": "terraza-mesa-larga.jpeg",
+      "origen": "imagenes-recibidas/terraza-mesa-larga-y-plantas.jpeg",
+      "categoria": "interior",
+      "descripcion": "Terraza bajo techo de palma con mesa larga de madera, sillas verdes y plantas.",
+      "ancho_px": 960,
+      "alto_px": 1280,
+      "sha256": "8aca070fe64bc1196291c84eeb9cffb433af2839682c04d100980cf5d3841178"
+    },
+    {
+      "archivo": "terraza-nocturna.jpeg",
+      "origen": "imagenes-recibidas/terraza-nocturna-luces-calidas.jpeg",
+      "categoria": "interior",
+      "descripcion": "Terraza nocturna bajo techo de palma con mesas y luces cálidas.",
+      "ancho_px": 960,
+      "alto_px": 1280,
+      "sha256": "aaaa52c36e7472c414808a4c35ec98b925cd1c3ffc85881ce7c1fa8970417163"
+    },
+    {
+      "archivo": "exterior-guirnaldas.jpeg",
+      "origen": "imagenes-recibidas/exterior-guirnaldas-atardecer.jpeg",
+      "categoria": "exterior",
+      "descripcion": "Exterior al atardecer con guirnaldas de bombillas cálidas y vehículo en primer plano.",
+      "ancho_px": 960,
+      "alto_px": 1280,
+      "sha256": "8a855086007f786e0eaad66d839179a5ffc6e037d86cb4d02a7455a75745e877"
+    }
+  ]
+}
