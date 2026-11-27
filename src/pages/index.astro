@@ -15,6 +15,9 @@
  *
  * La navegación sólo enlaza secciones de esta misma página: las rutas de S21 no
  * existen en el build y no se ofrecen (S18).
+ *
+ * S16 · el `head` de la página publica la descripción única (compuesta con los
+ * datos confirmados, sin agregar nada) y el JSON-LD `Restaurant` de T9.
  */
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -27,14 +30,17 @@ import Destacados from '../components/Destacados.astro';
 import ElLugar from '../components/ElLugar.astro';
 import HomeHero from '../components/HomeHero.astro';
 import Horario from '../components/Horario.astro';
+import JsonLd from '../components/JsonLd.astro';
 
 const restaurante = validarRestaurante(datos);
 const titulo = `${restaurante.nombre} · Parrilla en ${restaurante.ciudad.nombre}`;
+const descripcion = `Carne a la parrilla en ${restaurante.ciudad.nombre}, ${restaurante.ciudad.departamento}. Horarios, cómo llegar y reservas por WhatsApp en ${restaurante.nombre}.`;
 const direccion = formatearDireccion(restaurante);
 const telefono = `tel:${restaurante.telefono}`;
 ---
 
-<Base titulo={titulo}>
+<Base titulo={titulo} descripcion={descripcion}>
+  <JsonLd slot="head" restaurante={restaurante} />
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header class="cabecera">
     <a class="cabecera__marca" data-marca href="/">{restaurante.nombre}</a>
