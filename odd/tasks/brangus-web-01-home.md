@@ -108,7 +108,7 @@ Formato: `T<n> · S<x> · <ruta o superficie> · <commit>`.
 - T7 · S13, S14, S23 · `src/pages/index.astro` y los componentes de sección · 450b006 (pendiente: lector de pantalla real)
 - T8 · S15 · imágenes optimizadas en `src/assets/fotos/` y su uso con `astro:assets` · ab03c6b
 - T9 · S16, S17, S18 · `src/components/JsonLd.astro`, `public/robots.txt`, `src/pages/sitemap.xml.ts` · 86dda8a
-- T10 · S22, S19 · medición de build, presupuesto de peso y conteo de cookies/terceros ·
+- T10 · S22, S19 · `docs/verificacion-home.md`, `scripts/auditar-home.mjs`, `tests/presupuesto.test.mjs` · 608a79b
 
 ## Log
 
