@@ -1,0 +1,5 @@
+imagenes-recibidas/: 23 imágenes que el cliente envió como archivos independientes.
+imagenes-del-menu/: 8 fotografías de comida extraídas del PDF de la carta.
+imagenes.json: descripciones y referencias de cada imagen.
+
+No se incluyen elementos decorativos ni imágenes vacías del PDF. Las coincidencias entre fotografías y platos específicos no están confirmadas.

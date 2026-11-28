@@ -1,0 +1,171 @@
+---
+/**
+ * Preguntas frecuentes (F1–F4).
+ *
+ * Sólo se responde lo que sostienen `restaurante.json` y `carta.json`: horario,
+ * cómo reservar, cómo llegar, menú infantil y grupos. Cada respuesta empieza
+ * por la respuesta —la marca `data-respuesta-directa` conserva esa primera
+ * frase— y termina en una sola acción del sitio: carta, reservas o contacto
+ * (F4). El FAQPage se arma de la misma lista que el HTML, así que las dos
+ * versiones no pueden separarse (F3).
+ *
+ * F1 nombra también el parqueadero, pero ninguna fuente lo trae. No se
+ * responde sí, no ni con un «consultar» de relleno (B5): se publica fuera del
+ * FAQPage como dato no confirmado, que es lo único verdadero que se puede
+ * decir. Por eso el FAQPage declara cinco preguntas y no seis.
+ *
+ * La página no rearma el shell (B3) y no lleva JavaScript propio: es HTML
+ * estático, legible sin JS y citable por un asistente.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/preguntas-frecuentes.css';
+import datos from '../data/restaurante.json';
+import carta from '../data/carta.json';
+import { formatearDireccion, formatearRangoHorario, validarRestaurante } from '../lib/esquema';
+import { CAMPOS_RESERVA } from '../lib/reserva';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+
+const restaurante = validarRestaurante(datos);
+const direccion = formatearDireccion(restaurante);
+
+const infantil = carta.categorias.find((categoria) => categoria.id === 'menu-infantil');
+if (infantil === undefined) {
+  throw new Error('carta.json: falta la categoría «menu-infantil», que responde F1');
+}
+
+const titulo = `Preguntas frecuentes · ${restaurante.nombre} · ${restaurante.ciudad.nombre}`;
+const descripcion = `Horario, reservas, cómo llegar, menú infantil y grupos en ${restaurante.nombre}, ${restaurante.ciudad.nombre}: respuestas directas con la información confirmada.`;
+
+/** Rango de un bloque por su id: el orden de la fuente no se da por supuesto. */
+function rango(id: string): string {
+  const bloque = restaurante.horarios.find((horario) => horario.id === id);
+  if (bloque === undefined) {
+    throw new Error(`restaurante.json: falta el bloque de horario «${id}», que responde F1`);
+  }
+  return formatearRangoHorario(bloque);
+}
+
+/** «a, b y c»: la lista se arma con los nombres de la fuente, no a mano. */
+function enumerar(items: readonly string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`;
+}
+
+/**
+ * Las tres acciones de F4, con etiqueta única por destino. Dos respuestas que
+ * llevan al mismo lugar lo nombran igual (accesibilidad del enlace).
+ */
+const ACCIONES = {
+  carta: { etiqueta: 'Ver la carta y precios', ruta: '/carta' },
+  reservas: { etiqueta: 'Preparar la reserva', ruta: '/reservas' },
+  contacto: { etiqueta: 'Ver el contacto', ruta: '/contacto' },
+} as const;
+
+interface Pregunta {
+  id: string;
+  pregunta: string;
+  /** Primera frase: la respuesta, sin contexto previo (F2). */
+  directa: string;
+  /** Contexto que completa la respuesta; también sale de la fuente. */
+  detalle: string;
+  accion: (typeof ACCIONES)[keyof typeof ACCIONES];
+}
+
+const preguntas: Pregunta[] = [
+  {
+    id: 'horario',
+    pregunta: '¿Cuál es el horario?',
+    // El rango termina en «p. m.»: ese punto cierra la frase, sin duplicarlo.
+    directa: `Abrimos de lunes a jueves de ${rango('lunes-a-jueves')}, viernes y sábado de ${rango('viernes-y-sabado')} y domingo de ${rango('domingo')}`,
+    detalle: 'Los festivos y cierres especiales se confirman por WhatsApp.',
+    accion: ACCIONES.contacto,
+  },
+  {
+    id: 'reservas',
+    pregunta: '¿Cómo se reserva una mesa?',
+    directa: `La reserva se pide por WhatsApp con ${enumerar(CAMPOS_RESERVA.map((campo) => campo.etiqueta))}.`,
+    detalle: 'El mensaje se abre en WhatsApp y el restaurante responde y confirma la reserva.',
+    accion: ACCIONES.reservas,
+  },
+  {
+    id: 'llegar',
+    pregunta: '¿Cómo llegar?',
+    directa: `Quedamos en ${direccion}.`,
+    detalle: `Referencia: ${restaurante.referencia}. El enlace de Maps abre la ubicación en Google Maps.`,
+    accion: ACCIONES.contacto,
+  },
+  {
+    id: 'menu-infantil',
+    pregunta: '¿Hay menú infantil?',
+    directa: `Sí: la carta tiene menú infantil con ${enumerar(infantil.items.map((plato) => plato.nombre))}.`,
+    detalle: 'Están en la carta con su precio.',
+    accion: ACCIONES.carta,
+  },
+  {
+    id: 'grupos',
+    pregunta: '¿Atienden grupos?',
+    directa: 'Los grupos se coordinan por WhatsApp.',
+    detalle: 'Ahí se acuerdan la fecha y los detalles.',
+    accion: ACCIONES.contacto,
+  },
+];
+
+/** Texto completo de la respuesta: el mismo en el HTML y en el FAQPage (F3). */
+const respuestaCompleta = (pregunta: Pregunta): string =>
+  `${pregunta.directa} ${pregunta.detalle} ${pregunta.accion.etiqueta}.`;
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntas.map((pregunta) => ({
+    '@type': 'Question',
+    name: pregunta.pregunta,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: respuestaCompleta(pregunta),
+    },
+  })),
+};
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Cabecera restaurante={restaurante} />
+  <main id="contenido">
+    <article class="preguntas-frecuentes">
+      <header class="preguntas-frecuentes__encabezado">
+        <p class="preguntas-frecuentes__ojo">Antes de venir</p>
+        <h1>Preguntas frecuentes</h1>
+        <p class="preguntas-frecuentes__entrada">
+          Lo que se puede responder con la información confirmada del restaurante: horario,
+          reservas, llegada, menú infantil y grupos.
+        </p>
+      </header>
+
+      <div class="preguntas" data-preguntas>
+        {preguntas.map((pregunta) => (
+          <article class="pregunta" data-pregunta={pregunta.id}>
+            <h2 class="pregunta__titulo">{pregunta.pregunta}</h2>
+            <p class="pregunta__respuesta">
+              <span data-respuesta-directa>{pregunta.directa}</span> {pregunta.detalle}{' '}
+              <a href={pregunta.accion.ruta}>{pregunta.accion.etiqueta}</a>.
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <aside class="sin-dato" data-sin-dato="parqueadero">
+        <h2 class="sin-dato__titulo">Parqueadero</h2>
+        <p>
+          El parqueadero no está confirmado en la información del restaurante. Esta página no lo
+          publica como dato; se confirma por WhatsApp antes de venir.{' '}
+          <a href="/contacto">Ver el contacto</a>.
+        </p>
+      </aside>
+    </article>
+  </main>
+  <Pie restaurante={restaurante} />
+</Base>

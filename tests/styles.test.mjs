@@ -93,13 +93,16 @@ test('S11 · cada fuente trae su licencia OFL del proyecto tipográfico', () => 
   }
 });
 
-test('S11 · base.css declara las dos familias con font-display: swap', () => {
+test('S11 · base.css declara las dos familias con font-display: optional y precarga', () => {
   const hoja = leer('src/styles/base.css');
   const declaradas = caras(hoja);
   for (const familia of ['Fraunces', 'Inter']) {
     const cara = declaradas.find((bloque) => new RegExp(`font-family:\\s*'${familia}'`).test(bloque));
     assert.ok(cara, `base.css no declara @font-face de «${familia}»`);
-    assert.match(cara, /font-display:\s*swap/, `el @font-face de ${familia} no usa font-display: swap`);
+    // T11: `optional` en vez de `swap`. Con swap, la fuente que llega tarde reflowa
+    // el texto: medido, CLS 0,209 en /preguntas-frecuentes en carga fría. Con
+    // optional no hay intercambio posterior al primer pintado.
+    assert.match(cara, /font-display:\s*optional/, `el @font-face de ${familia} no usa font-display: optional`);
     assert.match(cara, /format\('woff2'\)/, `el @font-face de ${familia} no sirve woff2`);
     assert.match(
       cara,

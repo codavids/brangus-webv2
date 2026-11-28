@@ -1,0 +1,85 @@
+---
+/**
+ * Contacto (K1–K4).
+ *
+ * Página de llegada y de conversación: dirección completa con su referencia,
+ * teléfono, WhatsApp, Instagram, el mapa como enlace y el horario. No rearma
+ * la cabecera, el pie, los botones ni el horario (B3): monta las piezas
+ * compartidas y aporta su contenido y su hoja de composición.
+ *
+ * K1 · ningún dato se escribe acá. Nombre, dirección, referencia, teléfono,
+ * WhatsApp, Instagram y enlace de Maps salen de `restaurante.json` a través de
+ * `validarRestaurante` (B2), y el saludo de WhatsApp es el mismo del home
+ * porque ambos enlaces se arman con `enlaceWhatsapp` sobre el mismo archivo.
+ * Los ganchos `data-marca`, `data-direccion` y `data-referencia` son los mismos
+ * del home, para que la igualdad entre las dos páginas se pueda verificar sobre
+ * el HTML entregado.
+ *
+ * K2 · el mapa es un `<a href>`: la página no incrusta ningún mapa ni pide
+ * recursos a terceros en la carga inicial. Las hojas, las fuentes y el icono
+ * salen del propio origen.
+ *
+ * K3 · el horario se monta desde `Horario.astro`, la misma pieza del home: los
+ * tres bloques y el aviso de que los festivos se confirman por WhatsApp no se
+ * pueden separar de los del home sin tocar el componente compartido.
+ *
+ * K4 · `JsonLd.astro` publica el `Restaurant` del home, con `hasMap` y la
+ * dirección estructurada de `direccionEstructurada`: la misma dirección que se
+ * ve en el texto, sin la referencia de llegada y sin `priceRange`, que no tiene
+ * fuente autorizada (B4, B5).
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/contacto.css';
+import datos from '../data/restaurante.json';
+import { formatearDireccion, validarRestaurante } from '../lib/esquema';
+import { enlaceWhatsapp } from '../lib/whatsapp';
+import Base from '../layouts/Base.astro';
+import Boton from '../components/Boton.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Horario from '../components/Horario.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Pie from '../components/Pie.astro';
+
+const restaurante = validarRestaurante(datos);
+const direccion = formatearDireccion(restaurante);
+const telefono = `tel:${restaurante.telefono}`;
+const whatsapp = enlaceWhatsapp(restaurante.whatsapp);
+
+const titulo = `Contacto · ${restaurante.nombre} · ${restaurante.ciudad.nombre}`;
+const descripcion = `Dirección, teléfono, WhatsApp, Instagram y horario de ${restaurante.nombre} en ${restaurante.ciudad.nombre}, ${restaurante.ciudad.departamento}.`;
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <JsonLd slot="head" restaurante={restaurante} />
+  <Cabecera restaurante={restaurante} />
+  <main id="contenido">
+    <article class="contacto">
+      <header class="contacto__encabezado">
+        <p class="contacto__ojo">Contacto</p>
+        <h1>Cómo llegar a {restaurante.nombre}</h1>
+        <p class="contacto__entrada">
+          Dirección y referencia de llegada, teléfono, WhatsApp, Instagram y horario.
+        </p>
+      </header>
+
+      <section class="contacto__datos">
+        <h2>Dónde queda</h2>
+        <address class="contacto__direccion" data-direccion>{direccion}</address>
+        <p class="contacto__referencia" data-referencia>Referencia: {restaurante.referencia}.</p>
+        <p class="contacto__acciones">
+          <Boton href={whatsapp}>Escribir por WhatsApp</Boton>
+          <Boton href={telefono} variante="contorno">Llamar al {restaurante.telefono}</Boton>
+          <Boton href={restaurante.mapa.url} variante="contorno">Abrir el mapa</Boton>
+          <Boton href={restaurante.instagram} variante="contorno">Instagram</Boton>
+        </p>
+        <p class="contacto__nota">
+          El mapa abre en Google Maps y el enlace de WhatsApp abre el mensaje ya escrito.
+        </p>
+      </section>
+
+      <Horario horarios={restaurante.horarios} />
+    </article>
+  </main>
+  <Pie restaurante={restaurante} />
+</Base>

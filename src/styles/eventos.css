@@ -1,0 +1,79 @@
+/* Eventos (E1–E4). Hereda tokens y base; acá sólo vive la composición del
+   espacio y sus fotos. La cabecera, el pie y los botones son el shell
+   compartido (B3): ningún color, tipografía ni tratamiento de CTA se escribe en
+   este archivo.
+
+   Una columna de texto y, debajo, la rejilla de fotos: una columna en celular,
+   dos desde 30rem y tres desde 60rem, los mismos cortes que declara `sizes` en
+   la página. Las fotos están bajo el pliegue, así que van diferidas y sin
+   `fetchpriority`: no compiten con el texto por el primer pantallazo. */
+
+.eventos {
+  display: grid;
+  gap: var(--espacio-md);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-block: var(--espacio-xl);
+  padding-inline: var(--espacio-lg);
+}
+
+.eventos__encabezado {
+  display: grid;
+  gap: var(--espacio-sm);
+}
+
+.eventos__ojo {
+  color: var(--color-acento);
+  font-size: var(--texto-chico);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eventos__entrada {
+  color: var(--color-texto-tenue);
+  max-inline-size: var(--ancho-texto);
+}
+
+.eventos__fotos {
+  display: grid;
+  gap: var(--espacio-sm);
+}
+
+.eventos__foto {
+  margin: 0;
+}
+
+.eventos__foto img {
+  display: block;
+  inline-size: 100%;
+  /* `width`/`height` del build reservan la proporción: sin salto de layout. */
+  block-size: auto;
+  border-radius: var(--radio);
+  background-color: var(--color-borde);
+}
+
+.eventos__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm);
+  margin-block-start: var(--espacio-xs);
+}
+
+.eventos__nota {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-chico);
+  max-inline-size: var(--ancho-texto);
+}
+
+@media (min-width: 30rem) {
+  .eventos__fotos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .eventos__fotos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

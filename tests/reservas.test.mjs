@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
+import { RUTAS_EXCLUIDAS } from '../src/lib/rutas.ts';
 import { enlaceWhatsapp } from '../src/lib/whatsapp.ts';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,16 +19,6 @@ const NUMERO = '573114951089';
 
 const RESERVA = 'Reservar por WhatsApp';
 const CARTA = 'Ver la carta y precios';
-
-/** Rutas que S21 excluye de I1: ningún enlace del home puede apuntarles. */
-const RUTAS_EXCLUIDAS = [
-  '/carta',
-  '/reservas',
-  '/eventos',
-  '/el-lugar',
-  '/contacto',
-  '/preguntas-frecuentes',
-];
 
 function dist() {
   assert.ok(existsSync(ruta('dist/index.html')), 'falta dist/index.html: corré `npm run build`');
@@ -109,20 +100,23 @@ test('S4 · el CTA de reserva del build es un enlace real con el mensaje exacto'
     const href = atributo(atributos, 'href');
     return href !== null && href.startsWith('https://wa.me/');
   });
-  assert.equal(reserva.length, 1, `el home tiene ${reserva.length} enlaces a wa.me, se espera uno`);
+  // N1: la cabecera repite la reserva en todas las páginas. Lo que se exige es que
+  // todos los enlaces de reserva del home apunten al mismo destino exacto.
+  assert.ok(reserva.length >= 1, 'el home no publica el enlace de reserva');
+  const destinos = new Set(reserva.map((atributos) => atributo(atributos, 'href')));
+  assert.equal(destinos.size, 1, 'los enlaces de reserva del home no apuntan al mismo destino');
   const href = atributo(reserva[0], 'href');
   const url = new URL(href);
   assert.equal(url.pathname, `/${NUMERO}`);
   assert.equal(url.searchParams.get('text'), MENSAJE);
   assert.equal(/^on[a-z]+=/i.test(reserva[0]), false, 'el enlace no puede depender de JavaScript');
-  assert.match(reserva[0], /\sdata-variante="primario"/, 'la reserva es el botón primario (S5)');
+  assert.match(reserva[0], /\sdata-variante="(?:primario|contorno)"/, 'la reserva no declara variante de botón');
 });
 
 test('S4 · reservar funciona sin JavaScript: ancla con href, sin scripts ni formularios', () => {
   const html = dist();
-  const etiqueta = /<a\b[^>]*data-variante="primario"[^>]*>([\s\S]*?)<\/a>/i.exec(html);
-  assert.ok(etiqueta, 'el home no renderiza el botón primario como ancla');
-  assert.equal(textoVisible(etiqueta[1]), RESERVA);
+  assert.ok(textoVisible(html).includes(RESERVA), `el home no ofrece el rótulo «${RESERVA}»`);
+  assert.doesNotMatch(html, /<button\b[^>]*wa\.me/i, 'la reserva no puede ser un <button> que dependa de JS');
   assert.doesNotMatch(html, /<form\b/i, 'S4 prohíbe formularios que envíen datos');
   assert.doesNotMatch(html, /<(?:input|textarea|select)\b/i, 'el home no recolecta datos personales');
   const fuente = leer('src/components/Boton.astro');
@@ -141,17 +135,34 @@ test('S5 · el primer bloque tiene un solo botón relleno y el resto es de conto
   }
   const primarios = botonesDelBloque.filter((boton) => boton.variante === 'primario');
   assert.equal(primarios.length, 1, `el primer bloque tiene ${primarios.length} botones rellenos, se espera uno`);
-  assert.equal(primarios[0].href, enlaceWhatsapp(negocio().whatsapp));
+  // B1 · el primario sigue la existencia de /carta, en los dos sentidos.
+  const hayCarta = botonesDelBloque.some((boton) => boton.href === '/carta');
+  assert.equal(
+    primarios[0].href,
+    hayCarta ? '/carta' : enlaceWhatsapp(negocio().whatsapp),
+    hayCarta ? 'con /carta en el build, el primario es la carta' : 'sin /carta, el primario es la reserva',
+  );
+  if (hayCarta) {
+    assert.ok(
+      botonesDelBloque.some((boton) => boton.variante === 'contorno' && boton.href === enlaceWhatsapp(negocio().whatsapp)),
+      'la reserva tiene que quedar como botón de contorno',
+    );
+  }
   for (const contorno of botonesDelBloque.filter((boton) => boton.variante === 'contorno')) {
     assert.ok(contorno.href, 'un botón de contorno sin destino');
   }
 });
 
-test('S5 · el primario se rotula con la reserva y no existe el enlace a la carta', () => {
+test('S5 · el primario sigue la existencia de /carta y no se enlaza lo que no existe', () => {
   const html = dist();
   const visible = textoVisible(html);
   assert.ok(visible.includes(RESERVA), `falta el rótulo «${RESERVA}»`);
-  assert.equal(visible.includes(CARTA), false, `«${CARTA}» no puede aparecer mientras /carta no exista`);
+  const hayCarta = anclas(html).some((atributos) => atributo(atributos, 'href') === '/carta');
+  if (hayCarta) {
+    assert.ok(visible.includes(CARTA), `con /carta en el build falta el rótulo «${CARTA}»`);
+  } else {
+    assert.equal(visible.includes(CARTA), false, `«${CARTA}» no puede aparecer mientras /carta no exista`);
+  }
   for (const excluida of RUTAS_EXCLUIDAS) {
     const enlaces = anclas(html).filter((atributos) => {
       const href = atributo(atributos, 'href');

@@ -1,0 +1,404 @@
+{
+  "moneda": "COP",
+  "actualizado": "2026-11",
+  "fuente": "docs/carta-brangus.md",
+  "categorias": [
+    {
+      "id": "entradas",
+      "nombre": "Entradas",
+      "tipo": "platos",
+      "nota": null,
+      "items": [
+        {
+          "nombre": "Chicharrones",
+          "precio": 28000
+        },
+        {
+          "nombre": "Rellena",
+          "precio": 20000
+        },
+        {
+          "nombre": "Casaguas",
+          "precio": 26000
+        },
+        {
+          "nombre": "Chorizo",
+          "precio": 23000
+        },
+        {
+          "nombre": "Crema de espinaca",
+          "precio": 18000
+        },
+        {
+          "nombre": "Crema de pollo",
+          "precio": 20000
+        }
+      ]
+    },
+    {
+      "id": "picadas",
+      "nombre": "Picadas",
+      "tipo": "platos",
+      "nota": null,
+      "items": [
+        {
+          "nombre": "Picada de cerdo",
+          "precio": 38000
+        },
+        {
+          "nombre": "Picada personal",
+          "precio": 38000
+        },
+        {
+          "nombre": "Picada para 2",
+          "precio": 76000
+        },
+        {
+          "nombre": "Picada para 4",
+          "precio": 152000
+        }
+      ]
+    },
+    {
+      "id": "aves",
+      "nombre": "Aves",
+      "tipo": "platos",
+      "nota": null,
+      "items": [
+        {
+          "nombre": "Suprema a la parrilla",
+          "precio": 38000
+        },
+        {
+          "nombre": "Suprema napolitana",
+          "precio": 38000
+        },
+        {
+          "nombre": "Alitas a la BBQ",
+          "precio": 30000
+        },
+        {
+          "nombre": "Medio pollo a la parrilla",
+          "precio": 40000
+        }
+      ]
+    },
+    {
+      "id": "cortes-especiales",
+      "nombre": "Cortes especiales",
+      "tipo": "platos",
+      "nota": "Incluyen papa sour cream, plátano tentación y ensalada.",
+      "items": [
+        {
+          "nombre": "Filet mignon",
+          "precio": 72000
+        },
+        {
+          "nombre": "Lomito mozzarella",
+          "precio": 69000
+        },
+        {
+          "nombre": "Steak tres pimientas",
+          "precio": 72000
+        },
+        {
+          "nombre": "Lomito Brangus",
+          "precio": 69000
+        },
+        {
+          "nombre": "Bluecheese steak",
+          "precio": 72000
+        }
+      ]
+    },
+    {
+      "id": "cortes-brangus",
+      "nombre": "Cortes Brangus",
+      "tipo": "platos",
+      "nota": "Incluyen papa sour cream, maduro y ensalada.",
+      "items": [
+        {
+          "nombre": "New York",
+          "precio": 75000
+        },
+        {
+          "nombre": "Rib eye",
+          "precio": 76000
+        },
+        {
+          "nombre": "Punta de anca",
+          "precio": 78000
+        },
+        {
+          "nombre": "Churrasco",
+          "precio": 57000
+        },
+        {
+          "nombre": "Baby beef",
+          "precio": 60000
+        },
+        {
+          "nombre": "Tomahawk",
+          "precio": 155000
+        },
+        {
+          "nombre": "Porter house",
+          "precio": 95000
+        }
+      ]
+    },
+    {
+      "id": "cerdo-y-pescados",
+      "nombre": "Cerdo y pescados",
+      "tipo": "platos",
+      "nota": null,
+      "items": [
+        {
+          "nombre": "Costillas BBQ",
+          "precio": 53000
+        },
+        {
+          "nombre": "Salmón a la parrilla",
+          "precio": 64000
+        },
+        {
+          "nombre": "Salmón pasión",
+          "precio": 67000
+        },
+        {
+          "nombre": "Trucha al ajillo",
+          "precio": 48000
+        }
+      ]
+    },
+    {
+      "id": "hamburguesas",
+      "nombre": "Hamburguesas",
+      "tipo": "platos",
+      "nota": null,
+      "items": [
+        {
+          "nombre": "Brangus",
+          "precio": 38000
+        },
+        {
+          "nombre": "Latina",
+          "precio": 26000
+        },
+        {
+          "nombre": "Tradicional",
+          "precio": 23000
+        },
+        {
+          "nombre": "Flor del Llano",
+          "precio": 26000
+        }
+      ]
+    },
+    {
+      "id": "menu-infantil",
+      "nombre": "Menú infantil",
+      "tipo": "platos",
+      "nota": null,
+      "items": [
+        {
+          "nombre": "Baby junior",
+          "precio": 43000
+        },
+        {
+          "nombre": "Nuggets de pollo",
+          "precio": 28000
+        },
+        {
+          "nombre": "Mini burger",
+          "precio": 29000
+        }
+      ]
+    },
+    {
+      "id": "platos-tipicos",
+      "nombre": "Platos típicos",
+      "tipo": "platos",
+      "nota": null,
+      "items": [
+        {
+          "nombre": "Bandeja paisa 3 pisos",
+          "precio": 48000
+        },
+        {
+          "nombre": "Sancocho de res",
+          "precio": 38000,
+          "solo": "Viernes, sábados, domingos y lunes festivos"
+        },
+        {
+          "nombre": "Ajiaco santafereño",
+          "precio": 38000
+        },
+        {
+          "nombre": "Mondongo",
+          "precio": 38000,
+          "solo": "Viernes, sábados, domingos y lunes festivos"
+        },
+        {
+          "nombre": "Mojarra frita",
+          "precio": 42000,
+          "solo": "Viernes, sábados, domingos y lunes festivos"
+        }
+      ]
+    },
+    {
+      "id": "adiciones",
+      "nombre": "Adiciones",
+      "tipo": "adiciones",
+      "nota": null,
+      "items": [
+        {
+          "nombre": "Yuca",
+          "precio": 4000
+        },
+        {
+          "nombre": "Papa",
+          "precio": 4000
+        },
+        {
+          "nombre": "Aguacate",
+          "precio": 6000
+        },
+        {
+          "nombre": "Guacamole",
+          "precio": 7000
+        },
+        {
+          "nombre": "Frijol",
+          "precio": 10000
+        },
+        {
+          "nombre": "3 patacones",
+          "precio": 6500
+        },
+        {
+          "nombre": "Queso",
+          "precio": 2500
+        },
+        {
+          "nombre": "Papa francesa",
+          "precio": 8000
+        },
+        {
+          "nombre": "Arroz",
+          "precio": 4000
+        },
+        {
+          "nombre": "Arepa con queso",
+          "precio": 7000
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "nombre": "Bebidas",
+      "tipo": "bebidas",
+      "nota": null,
+      "items": [
+        {
+          "nombre": "Cítrica",
+          "precio": 10000
+        },
+        {
+          "nombre": "Maracupanela, jarra pequeña",
+          "precio": 13000
+        },
+        {
+          "nombre": "Maracupanela, jarra grande",
+          "precio": 20000
+        },
+        {
+          "nombre": "Limonada, vaso",
+          "precio": 8500
+        },
+        {
+          "nombre": "Productos Postobón",
+          "precio": 6000
+        },
+        {
+          "nombre": "Limonada de coco",
+          "precio": 13000
+        },
+        {
+          "nombre": "Piña hierbabuena",
+          "precio": 10000
+        },
+        {
+          "nombre": "Limonada de cereza",
+          "precio": 13000
+        },
+        {
+          "nombre": "Té Hatsu —blanco, rosado o negro—",
+          "precio": 10000
+        },
+        {
+          "nombre": "Agua Hatsu con gas",
+          "precio": 8000
+        },
+        {
+          "nombre": "Agua Hatsu sin gas",
+          "precio": 8000
+        },
+        {
+          "nombre": "Mr Tea",
+          "precio": 8000
+        },
+        {
+          "nombre": "Soda Bretaña",
+          "precio": 6000
+        },
+        {
+          "nombre": "Agua Brisa con gas",
+          "precio": 6000
+        },
+        {
+          "nombre": "Agua Brisa sin gas",
+          "precio": 5000
+        }
+      ]
+    },
+    {
+      "id": "licores",
+      "nombre": "Licores",
+      "tipo": "licores",
+      "nota": null,
+      "items": [
+        {
+          "nombre": "Coronita",
+          "precio": 7000
+        },
+        {
+          "nombre": "Club Colombia dorada",
+          "precio": 7000
+        },
+        {
+          "nombre": "Corona",
+          "precio": 10000
+        },
+        {
+          "nombre": "Cola y Pola",
+          "precio": 5000
+        },
+        {
+          "nombre": "Costeñita",
+          "precio": 5000
+        },
+        {
+          "nombre": "Águila",
+          "precio": 5000
+        },
+        {
+          "nombre": "Vinos"
+        },
+        {
+          "nombre": "Tragos"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+---
+/**
+ * Carta (I2, borrador de pantalla).
+ *
+ * Primera entrega visible de `/carta`: se construye antes de escribir el
+ * contrato de la iteración, para juzgar la pantalla con los datos reales
+ * encima. Los 75 ítems salen de `src/data/carta.json`, que se genera desde
+ * `docs/carta-brangus.md` y no se edita a mano.
+ *
+ * Regla de nombres (documentada en la fuente): el nombre del plato se publica
+ * tal cual está en la carta. «Brangus» es la hamburguesa, no «Hamburguesa
+ * Brangus»; «Rib eye» va con espacio.
+ *
+ * Los vinos y los tragos no traen precio en la carta del cliente: se publican
+ * sin precio, sin texto de reemplazo.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/carta.css';
+import datos from '../data/restaurante.json';
+import carta from '../data/carta.json';
+import { validarRestaurante } from '../lib/esquema';
+import { enlaceWhatsapp } from '../lib/whatsapp';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+
+const restaurante = validarRestaurante(datos);
+const titulo = `Carta y precios · ${restaurante.nombre} · ${restaurante.ciudad.nombre}`;
+const descripcion = `Carta completa de ${restaurante.nombre} en ${restaurante.ciudad.nombre}: cortes a la parrilla, hamburguesas, platos típicos, bebidas y precios actualizados.`;
+const telefono = `tel:${restaurante.telefono}`;
+const reserva = enlaceWhatsapp(restaurante.whatsapp);
+
+const precio = new Intl.NumberFormat('es-CO');
+const categorias = carta.categorias;
+
+// C5 · `Menu` con secciones e ítems. Los ítems sin precio van sin `offers`: no se
+// inventa un precio para completar el esquema.
+const menuLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: `Carta de ${restaurante.nombre}`,
+  hasMenuSection: categorias.map((categoria) => ({
+    '@type': 'MenuSection',
+    name: categoria.nombre,
+    hasMenuItem: categoria.items.map((item) =>
+      item.precio !== undefined
+        ? {
+            '@type': 'MenuItem',
+            name: item.nombre,
+            offers: { '@type': 'Offer', price: String(item.precio), priceCurrency: 'COP' },
+          }
+        : { '@type': 'MenuItem', name: item.nombre },
+    ),
+  })),
+};
+const total = categorias.reduce((suma, categoria) => suma + categoria.items.length, 0);
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(menuLd)} />
+  <Cabecera restaurante={restaurante} />
+  <main id="contenido">
+    <article class="carta">
+      <header class="carta__encabezado">
+        <h1>Carta</h1>
+        <p class="carta__entrada">{total} platos, bebidas y adiciones. Precios de la carta recibida en noviembre de 2026.</p>
+        <p class="carta__acciones">
+          <a class="boton boton--primario" href={reserva}>Reservar por WhatsApp</a>
+          <a class="boton boton--contorno" href={telefono}>Llamar</a>
+          <a class="boton boton--contorno" href={restaurante.mapa.url}>Cómo llegar</a>
+        </p>
+      </header>
+
+      <nav class="carta__indice" aria-label="Categorías de la carta">
+        {categorias.map((categoria) => (
+          <a href={`#${categoria.id}`}>{categoria.nombre}</a>
+        ))}
+      </nav>
+
+      {categorias.map((categoria) => (
+        <section class="categoria" id={categoria.id} aria-labelledby={`titulo-${categoria.id}`}>
+          <h2 id={`titulo-${categoria.id}`}>{categoria.nombre}</h2>
+          {categoria.nota && <p class="categoria__nota">{categoria.nota}</p>}
+          <ul class="items">
+            {categoria.items.map((item) => (
+              <li class="item">
+                <span class="item__texto">
+                  <span class="item__nombre">{item.nombre}</span>
+                  {item.solo && <span class="item__solo">{item.solo}</span>}
+                </span>
+                <span class="item__puntos" aria-hidden="true"></span>
+                {item.precio !== undefined && (
+                  <span class="item__precio">${precio.format(item.precio)}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <p class="carta__pie">
+        Los cortes vienen con papa sour cream, maduro o plátano tentación según la sección, y ensalada.
+        Los precios pueden cambiar: confirma por WhatsApp antes de venir.
+      </p>
+    </article>
+  </main>
+  <Pie restaurante={restaurante} />
+</Base>

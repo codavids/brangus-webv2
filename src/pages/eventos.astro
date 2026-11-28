@@ -1,0 +1,148 @@
+---
+/**
+ * Eventos (E1–E4). Reemplaza a la página «El lugar»: el bloque del home no se
+ * toca y esta página no rearma la cabecera, el pie ni los botones (B3).
+ *
+ * E2 · la descripción del espacio —«Terraza techada con techo de palma, salón
+ * con cava y mesas largas para grupos»— sale del inventario de fotos del
+ * cliente (`src/imagenes.json`): «terraza-mesa-larga-y-plantas», «terraza-
+ * nocturna-luces-calidas» y «salon-mesa-decorada-y-cava» documentan el techo de
+ * palma, la mesa larga y la cava del salón. Es lo único que se afirma del
+ * espacio: no hay capacidad, cantidad de personas, precios, menús ni paquetes
+ * porque ninguna fuente los sostiene (E1, B5).
+ *
+ * Las tres fotos de ambiente son las que ya se publican en «El lugar», con el
+ * mismo `alt` declarado; el arreglo se repite acá porque esta tarea no puede
+ * editar `ElLugar.astro` y `tests/eventos.test.mjs` compara ambos lugares para
+ * que no se separen. La foto del salón con cava acredita la descripción pero no
+ * se publica: es la única toma con el logo encima, y una pieza con logo no es
+ * ambiente del sitio.
+ *
+ * E3 · un solo CTA de WhatsApp, con un mensaje de eventos distinto del de
+ * reservas, más el teléfono. Sin `<form>`: el evento se cierra conversando. El
+ * mensaje se arma con el nombre canónico de `restaurante.json` (B2) y el número
+ * sale del mismo archivo por `enlaceWhatsapp`.
+ *
+ * E4 · `WebPage` con el `Restaurant` enlazado en `about`. Sin `Event`, sin
+ * `capacity`, sin `offers`: no hay dato que los respalde.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/eventos.css';
+import { Picture } from 'astro:assets';
+import datos from '../data/restaurante.json';
+import { validarRestaurante } from '../lib/esquema';
+import { enlaceWhatsapp } from '../lib/whatsapp';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import exteriorGuirnaldas from '../assets/fotos/exterior-guirnaldas.jpeg';
+import terrazaMesa from '../assets/fotos/terraza-mesa-larga.jpeg';
+import terrazaNocturna from '../assets/fotos/terraza-nocturna.jpeg';
+
+const restaurante = validarRestaurante(datos);
+const titulo = `Eventos · ${restaurante.nombre} · ${restaurante.ciudad.nombre}`;
+const descripcion = `Espacio para eventos en ${restaurante.nombre}, ${restaurante.ciudad.nombre}: terraza techada con techo de palma, salón con cava y mesas largas para grupos. Se consulta por WhatsApp.`;
+const telefono = `tel:${restaurante.telefono}`;
+
+// E3 · mensaje propio de eventos: no es el saludo de reservas de S4.
+const mensajeEvento = `Hola, quiero consultar por un evento en ${restaurante.nombre}.`;
+const evento = enlaceWhatsapp({ numero: restaurante.whatsapp.numero, mensaje: mensajeEvento });
+
+// Mismos cortes y mismos anchos que `fotos.css` y que el bloque «El lugar»: la
+// rejilla pasa a dos columnas a 30rem y a tres a 60rem, el contenedor mide como
+// mucho 72rem y lleva 1.5rem de padding. Los anchos de `sizes` siguen esos
+// cortes para que el navegador no baje un candidato de más.
+const SIZES =
+  '(min-width: 72rem) 22.5rem, (min-width: 60rem) calc(33.33vw - 1.5rem), (min-width: 30rem) calc(50vw - 1.875rem), calc(100vw - 3rem)';
+const ANCHOS = [360, 480, 640, 828, 960];
+
+// E2 · las tres fotos de ambiente publicadas, con el `alt` de ElLugar.astro.
+const fotos = [
+  {
+    id: 'terraza-mesa-larga',
+    src: terrazaMesa,
+    alt: 'Terraza techada con techo de palma, una mesa larga de madera, sillas verdes y plantas altas.',
+  },
+  {
+    id: 'terraza-nocturna',
+    src: terrazaNocturna,
+    alt: 'Terraza de noche bajo techo de palma, con mesas y sillas de madera y guirnaldas de luces cálidas.',
+  },
+  {
+    id: 'exterior-guirnaldas',
+    src: exteriorGuirnaldas,
+    alt: 'Patio al aire libre al atardecer, con guirnaldas de bombillas encendidas entre los árboles.',
+  },
+];
+
+const sitio = Astro.site;
+if (sitio === undefined) {
+  throw new Error('astro.config.mjs: falta «site», el origen que publica el JSON-LD (E4)');
+}
+const paginaLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: titulo,
+  description: descripcion,
+  url: new URL(Astro.url.pathname, sitio).href,
+  inLanguage: 'es',
+  about: {
+    '@type': 'Restaurant',
+    name: restaurante.nombre,
+    url: new URL('/', sitio).href,
+  },
+  isPartOf: {
+    '@type': 'WebSite',
+    name: restaurante.nombre,
+    url: new URL('/', sitio).href,
+  },
+};
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(paginaLd)} />
+  <Cabecera restaurante={restaurante} />
+  <main id="contenido">
+    <article class="eventos">
+      <header class="eventos__encabezado">
+        <p class="eventos__ojo">Eventos</p>
+        <h1>Eventos en {restaurante.nombre}</h1>
+        <p class="eventos__entrada">
+          Terraza techada con techo de palma, salón con cava y mesas largas para grupos.
+        </p>
+      </header>
+
+      <div class="eventos__fotos" data-fotos>
+        {
+          fotos.map((foto) => (
+            <figure class="eventos__foto" data-foto={foto.id}>
+              <Picture
+                src={foto.src}
+                alt={foto.alt}
+                widths={ANCHOS}
+                sizes={SIZES}
+                formats={['avif', 'webp']}
+                fallbackFormat="jpeg"
+                quality={55}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))
+        }
+      </div>
+
+      <p class="eventos__acciones">
+        <a class="boton boton--primario" href={evento}>Consultar por WhatsApp</a>
+        <a class="boton boton--contorno" href={telefono}>Llamar al restaurante</a>
+      </p>
+
+      <p class="eventos__nota">
+        Los eventos se cierran conversando: el enlace abre WhatsApp con el mensaje escrito y ahí se
+        acuerdan los detalles.
+      </p>
+    </article>
+  </main>
+  <Pie restaurante={restaurante} />
+</Base>

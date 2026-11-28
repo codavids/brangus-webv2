@@ -1,0 +1,32 @@
+---
+/**
+ * Pie compartido (B3).
+ *
+ * Publica los datos de contacto que salen de `restaurante.json`: marca,
+ * dirección completa, teléfono, mapa e Instagram. No escribe ningún dato de
+ * negocio y no anticipa páginas futuras: los enlaces de navegación son de la
+ * cabecera. Su estilo vive en `src/styles/shell.css`, así que ninguna página
+ * rearma el pie ni redefine su color o tipografía.
+ */
+import { formatearDireccion } from '../lib/esquema.ts';
+import type { Restaurante } from '../lib/esquema.ts';
+
+interface Props {
+  restaurante: Restaurante;
+}
+
+const { restaurante } = Astro.props;
+
+const direccion = formatearDireccion(restaurante);
+const telefono = `tel:${restaurante.telefono}`;
+---
+
+<footer class="pie">
+  <p class="pie__marca">{restaurante.nombre}</p>
+  <address class="pie__direccion">{direccion}</address>
+  <p class="pie__acciones">
+    <a href={telefono}>Llamar al restaurante</a>
+    <a href={restaurante.mapa.url}>Cómo llegar</a>
+    <a href={restaurante.instagram}>Instagram</a>
+  </p>
+</footer>

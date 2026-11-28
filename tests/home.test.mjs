@@ -157,9 +157,11 @@ test('S23 · el horario completo sigue al primer bloque y se alcanza con un salt
   const horario = /<section\b[^>]*\sid="horario"[^>]*>/i.exec(html);
   assert.ok(horario, 'la tabla de horarios no tiene id="horario"');
   assert.ok(horario.index > hero, 'el horario debe venir después del primer bloque');
-  const salto = anclas(html).find(({ atributos }) => atributo(atributos, 'href') === '#horario');
-  assert.ok(salto, 'la navegación no enlaza el horario');
-  assert.equal(salto.texto, 'Horario');
+  // N1 (revisado): la cabecera es la misma en las seis páginas y ya no lleva
+  // anclas de sección. El horario sigue en su lugar, con su id, a un scroll.
+  const cabecera = /<header class="cabecera"[^>]*>([\s\S]*?)<\/header>/.exec(html);
+  assert.ok(cabecera, 'el home no renderiza la cabecera compartida');
+  assert.doesNotMatch(cabecera[1], /href="#/, 'la cabecera del home volvió a llevar anclas de sección');
   assert.doesNotMatch(html, /<section\b[^>]*\sid="horario"[^>]*>[^<]*<script/i, 'el horario no debe depender de JS');
 });
 

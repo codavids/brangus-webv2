@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -21,6 +21,11 @@ import {
  * de `dist/`, sin red y sin comprimir: lo que el navegador recibe del servidor
  * local es el archivo tal cual.
  *
+ * S22 acota las imágenes del primer pantallazo al **archivo que el navegador
+ * pide**, es decir al mayor candidato emitido del `srcset`, y nunca a la suma de
+ * todos los candidatos: sumarlos cuenta archivos que ningún navegador descarga.
+ * La portada de S24 es la única imagen de ese rubro y acá se lee por candidato.
+ *
  * El LCP no se mide acá —necesita navegador y red simulada— y se documenta con
  * su protocolo en `docs/verificacion-home.md`; el test sólo exige que ese
  * número exista, declare el método y siga por debajo de 2,5 s.
@@ -38,12 +43,18 @@ function build() {
 
 const rubro = (medido, id) => evaluarPresupuesto(medido).find((r) => r.id === id);
 
-/** Primera imagen emitida al build, para armar casos sintéticos con bytes reales. */
-function imagenDelBuild() {
-  const imagen = archivos('dist', raiz).find((archivo) => /\.(?:avif|webp|jpe?g)$/.test(archivo));
-  assert.ok(imagen, 'el build no emitió ninguna imagen: S15 necesita fotos en dist/');
-  return `/${imagen.replace(/^dist\//, '')}`;
+/** Imágenes emitidas al build, para armar casos sintéticos con bytes reales. */
+function imagenesDelBuild() {
+  const encontradas = archivos('dist', raiz).filter((archivo) => /\.(?:avif|webp|jpe?g)$/.test(archivo));
+  assert.ok(encontradas.length >= 2, 'el build no emitió las imágenes de S15/S24 en dist/');
+  return encontradas.map((archivo) => `/${archivo.replace(/^dist\//, '')}`);
 }
+
+function imagenDelBuild() {
+  return imagenesDelBuild()[0];
+}
+
+const bytesDeURL = (url) => statSync(path.join(raiz, 'dist', url.replace(/^\//, ''))).size;
 
 const htmlSintetico = (dentro, fuera = '') =>
   `<main><section class="hero" data-bloque-primario>${dentro}</section>${fuera}</main>`;
@@ -72,15 +83,40 @@ test('S22 · el JavaScript propio, inline incluido, pesa ≤ 3 KB', () => {
   );
 });
 
-test('S22 · el primer pantallazo no baja imágenes y las fotos se declaran diferidas', () => {
+test('S22 · el primer pantallazo baja una sola foto y se mide por candidato, no por suma', () => {
   const construido = build();
   const imagenes = construido.imagenes;
-  assert.equal(imagenes.primerPantallazo.bytes, 0, 'hay imágenes en el primer bloque: S23 y S22 las acotan');
+  assert.equal(imagenes.primerPantallazo.cantidad, 1, 'el primer bloque publica una sola foto (S24)');
+
+  const [portada] = imagenes.primerPantallazo.imagenes;
+  assert.equal(portada.enPrimerBloque, true, 'la portada no se contó en el primer bloque');
+  assert.equal(portada.diferida, false, 'la portada está diferida y es el LCP del primer bloque');
+  assert.ok(portada.archivos.length > 1, 'la portada emite un srcset: el rubro no puede leerse de un solo archivo');
+  assert.ok(portada.rango[0] > 0, `la portada no emitió candidatos: ${portada.alt}`);
+  assert.ok(
+    portada.rango[1] <= LIMITES.imagenesPrimerPantallazo,
+    `el mayor candidato de la portada pesa ${portada.rango[1]} B (> ${LIMITES.imagenesPrimerPantallazo} B)`,
+  );
+
   assert.equal(imagenes.ansiosasFueraDelPliegue.length, 0, 'alguna foto fuera del pliegue se pide sin loading="lazy"');
   assert.equal(imagenes.diferidas.length, 3, 'se esperan las tres fotos de «El lugar» diferidas');
   for (const foto of imagenes.diferidas) {
     assert.ok(foto.rango[0] > 0, `la foto diferida sin candidatos emitidos: ${foto.alt}`);
   }
+});
+
+test('S22 · con srcset, el rubro de imágenes es el mayor candidato y no la suma', () => {
+  const porTamano = imagenesDelBuild().sort((a, b) => bytesDeURL(a) - bytesDeURL(b));
+  const primera = porTamano[0];
+  const segunda = porTamano[porTamano.length - 1];
+  assert.ok(bytesDeURL(segunda) > bytesDeURL(primera), 'el build no tiene dos candidatos de distinto peso para el caso sintético');
+  const img = `<img src="${primera}" srcset="${primera} 480w, ${segunda} 980w" alt="Foto de prueba" width="980" height="588">`;
+  const medido = medirImagenes(htmlSintetico(img), raiz);
+  const [portada] = medido.primerPantallazo.imagenes;
+
+  assert.equal(portada.rango[1], Math.max(bytesDeURL(primera), bytesDeURL(segunda)), 'el rango no informa el mayor candidato');
+  assert.equal(portada.bytes, bytesDeURL(primera) + bytesDeURL(segunda), 'la suma del srcset cuenta archivos que el navegador no pide');
+  assert.ok(portada.bytes > portada.rango[1], 'el caso sintético no distingue suma de candidato');
 });
 
 test('S22 · sólo las imágenes del primer bloque cuentan para el primer pantallazo', () => {
@@ -110,7 +146,9 @@ test('S22 · el auditor marca excedido cualquier rubro por encima de su límite'
   const veredictos = evaluarPresupuesto(medido);
   assert.equal(veredictos[0].ok, false, 'un byte por encima del límite debe fallar');
   assert.equal(veredictos[1].ok, true, 'exactamente el límite está dentro del presupuesto');
-  assert.equal(veredictos[2].ok, true);
+  // T10: el rubro de imágenes no se certifica con bytes estáticos, ni siquiera 0.
+  assert.equal(veredictos[2].estado, 'fuera-de-cobertura', 'el rubro de imágenes se verificó sin evidencia de navegador');
+  assert.equal(veredictos[2].ok, null, 'un rubro fuera de cobertura no puede reportarse como pase');
 });
 
 test('S19 · el build no carga iframes ni recursos de terceros', () => {
@@ -148,7 +186,21 @@ test('S21 · el build no enlaza rutas fuera de I1 ni publica relleno', () => {
     assert.ok(!auditado.enlacesInternos.includes(ruta), `el home enlaza ${ruta}`);
   }
   assert.deepEqual(auditado.marcadoresDeRelleno, [], `texto de relleno publicado: ${auditado.marcadoresDeRelleno.join(', ')}`);
-  assert.deepEqual(auditado.enlacesInternos, ['/'], 'los enlaces internos del home se reducen a la raíz');
+  // La navegación primaria enlaza cada página generada además del CTA del
+  // primer bloque: el conjunto de destinos internos es el de las páginas del
+  // build, en los dos sentidos de B1 —al existir `/reservas` su enlace entra, y
+  // una ruta que el build no generó no puede entrar—. La lista no se codifica
+  // acá: se descubre, así que T2–T6 no tienen que reescribir este bloque.
+  const paginasDelBuild = archivos('dist', raiz)
+    .filter((archivo) => archivo.endsWith('/index.html'))
+    .map((archivo) => `/${archivo.replace(/^dist\//, '').replace(/index\.html$/, '')}`)
+    .map((rutaPublica) => rutaPublica.replace(/\/$/, '') || '/')
+    .sort();
+  assert.deepEqual(
+    [...new Set(auditado.enlacesInternos)].sort(),
+    paginasDelBuild,
+    'el home enlaza exactamente las páginas que el build generó',
+  );
 });
 
 test('S22 · la medición de LCP queda documentada con número, equipo y protocolo', () => {

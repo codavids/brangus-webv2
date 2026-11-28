@@ -1,0 +1,133 @@
+/* Carta (I2). Hereda tokens y base; acá sólo vive la composición de la lista.
+   Densidad alta a propósito: la carta se escanea, no se lee. La cabecera y el
+   pie son el shell compartido de shell.css (B3). */
+
+.carta {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--espacio-lg);
+}
+
+.carta {
+  padding-block: var(--espacio-xl);
+}
+
+.carta__encabezado {
+  display: grid;
+  gap: var(--espacio-sm);
+  border-block-end: 1px solid var(--color-borde);
+  padding-block-end: var(--espacio-md);
+}
+
+.carta__entrada {
+  color: var(--color-texto-tenue);
+  max-inline-size: 46ch;
+}
+
+.carta__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm);
+  margin-block-start: var(--espacio-xs);
+}
+
+/* Índice de categorías: pastillas desplazables, no un menú desplegable. */
+.carta__indice {
+  display: flex;
+  gap: var(--espacio-xs);
+  overflow-x: auto;
+  padding-block: var(--espacio-md);
+  border-block-end: 1px solid var(--color-borde);
+  scrollbar-width: thin;
+}
+
+.carta__indice a {
+  flex: none;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  color: var(--color-texto-tenue);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.carta__indice a:hover {
+  color: var(--color-texto);
+  border-color: var(--color-acento);
+}
+
+.categoria {
+  padding-block: var(--espacio-lg);
+  border-block-end: 1px solid var(--color-borde);
+}
+
+.categoria h2 {
+  font-size: var(--texto-titulo-3);
+  font-weight: var(--peso-titulo);
+  margin-block-end: var(--espacio-xs);
+}
+
+.categoria__nota {
+  color: var(--color-acento);
+  font-size: 0.875rem;
+  margin-block-end: var(--espacio-sm);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Nombre, puntos guía y precio en la misma línea: el precio se alinea a la
+   derecha para que se pueda comparar de un vistazo. */
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-block: 0.4375rem;
+}
+
+.item__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.item__nombre {
+  color: var(--color-texto);
+}
+
+.item__solo {
+  color: var(--color-texto-tenue);
+  font-size: 0.75rem;
+}
+
+.item__puntos {
+  flex: 1;
+  border-block-end: 1px dotted var(--color-borde);
+  transform: translateY(-0.25rem);
+  min-inline-size: 1rem;
+}
+
+.item__precio {
+  color: var(--color-texto);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.carta__pie {
+  padding-block-start: var(--espacio-md);
+  color: var(--color-texto-tenue);
+  font-size: 0.875rem;
+  max-inline-size: 60ch;
+}
+
+@media (min-width: 60rem) {
+  .carta__indice {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}

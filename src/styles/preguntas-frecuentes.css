@@ -1,0 +1,71 @@
+/* Preguntas frecuentes (F1–F4). Hereda tokens y base; acá sólo vive la
+   composición de las respuestas. La cabecera, el pie y los botones son las
+   piezas compartidas (B3): ningún color, tipografía ni tratamiento de CTA se
+   escribe en este archivo.
+
+   Una columna de lectura: la respuesta se escanea de arriba abajo y el enlace
+   de acción cierra cada bloque. La nota del parqueadero se separa del FAQ
+   porque no es una respuesta confirmada. */
+
+.preguntas-frecuentes {
+  display: grid;
+  gap: var(--espacio-xl);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-block: var(--espacio-xl);
+  padding-inline: var(--espacio-lg);
+}
+
+.preguntas-frecuentes__encabezado {
+  display: grid;
+  gap: var(--espacio-sm);
+}
+
+.preguntas-frecuentes__ojo {
+  color: var(--color-acento);
+  font-size: var(--texto-chico);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.preguntas-frecuentes__entrada {
+  color: var(--color-texto-tenue);
+  max-inline-size: var(--ancho-texto);
+}
+
+.preguntas {
+  display: grid;
+}
+
+.pregunta {
+  padding-block: var(--espacio-lg);
+  border-block-end: 1px solid var(--color-borde);
+}
+
+.pregunta__titulo {
+  font-size: var(--texto-titulo-3);
+}
+
+.pregunta__respuesta {
+  margin-block-start: var(--espacio-xs);
+  color: var(--color-texto-tenue);
+  max-inline-size: var(--ancho-texto);
+}
+
+.sin-dato {
+  display: grid;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-md);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.sin-dato__titulo {
+  font-size: var(--texto-titulo-3);
+}
+
+.sin-dato p {
+  color: var(--color-texto-tenue);
+  max-inline-size: var(--ancho-texto);
+}
