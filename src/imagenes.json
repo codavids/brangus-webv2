@@ -1,0 +1,308 @@
+{
+  "descripcion": "Imágenes recibidas y fotografías de comida extraídas de la carta, separadas por origen.",
+  "imagenes_recibidas": [
+    {
+      "archivo": "imagenes-recibidas/pieza-horarios-y-reservas.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.27.26 PM.jpeg",
+      "ruta_original_relativa": "WhatsApp Image 2026-11-19 at 5.27.26 PM.jpeg",
+      "categoria": "pieza_promocional",
+      "descripcion": "Pieza promocional vertical con marca, horarios, ubicación y teléfono; contiene texto superpuesto.",
+      "observaciones": "Verificar vigencia de horarios y teléfono.",
+      "ancho_px": 736,
+      "alto_px": 1600,
+      "sha256": "e346bdab6476ccfea97232f77aa3e85aac6a06bad51d3e1e14cc0db0c034ef91"
+    },
+    {
+      "archivo": "imagenes-recibidas/exterior-guirnaldas-atardecer.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.33.06 PM (1).jpeg",
+      "ruta_original_relativa": "WhatsApp Image 2026-11-19 at 5.33.06 PM (1).jpeg",
+      "categoria": "exterior",
+      "descripcion": "Exterior al atardecer con guirnaldas de bombillas cálidas y vehículo en primer plano.",
+      "observaciones": null,
+      "ancho_px": 960,
+      "alto_px": 1280,
+      "sha256": "8a855086007f786e0eaad66d839179a5ffc6e037d86cb4d02a7455a75745e877"
+    },
+    {
+      "archivo": "imagenes-recibidas/terraza-techada-espacios-promocional.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.33.06 PM (2).jpeg",
+      "ruta_original_relativa": "WhatsApp Image 2026-11-19 at 5.33.06 PM (2).jpeg",
+      "categoria": "pieza_promocional",
+      "descripcion": "Pieza promocional con terraza techada de palma, mesas de madera, sillas verdes y plantas.",
+      "observaciones": null,
+      "ancho_px": 720,
+      "alto_px": 1280,
+      "sha256": "cb87636ab6ad9567f4b97b858471bad6c21c9924f975bcf552fe3ba4a2edd8bb"
+    },
+    {
+      "archivo": "imagenes-recibidas/terraza-mesa-larga-y-plantas.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.33.06 PM (3).jpeg",
+      "ruta_original_relativa": "WhatsApp Image 2026-11-19 at 5.33.06 PM (3).jpeg",
+      "categoria": "interior",
+      "descripcion": "Terraza bajo techo de palma con mesa larga de madera, sillas verdes y plantas.",
+      "observaciones": null,
+      "ancho_px": 960,
+      "alto_px": 1280,
+      "sha256": "8aca070fe64bc1196291c84eeb9cffb433af2839682c04d100980cf5d3841178"
+    },
+    {
+      "archivo": "imagenes-recibidas/terraza-nocturna-luces-calidas.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.33.06 PM (4).jpeg",
+      "ruta_original_relativa": "WhatsApp Image 2026-11-19 at 5.33.06 PM (4).jpeg",
+      "categoria": "interior",
+      "descripcion": "Terraza nocturna bajo techo de palma con mesas y luces cálidas.",
+      "observaciones": null,
+      "ancho_px": 960,
+      "alto_px": 1280,
+      "sha256": "aaaa52c36e7472c414808a4c35ec98b925cd1c3ffc85881ce7c1fa8970417163"
+    },
+    {
+      "archivo": "imagenes-recibidas/terraza-espacios-unicos-promocional.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.33.06 PM.jpeg",
+      "ruta_original_relativa": "WhatsApp Image 2026-11-19 at 5.33.06 PM.jpeg",
+      "categoria": "pieza_promocional",
+      "descripcion": "Pieza publicitaria vertical con texto y vista de terraza con techo de palma.",
+      "observaciones": null,
+      "ancho_px": 853,
+      "alto_px": 1280,
+      "sha256": "3683a94756dd89e194300280375ff71d2c66137579e8bab72bffc6e1ebe35c7b"
+    },
+    {
+      "archivo": "imagenes-recibidas/salon-mesa-decorada-y-cava.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.33.24 PM.jpeg",
+      "ruta_original_relativa": "WhatsApp Image 2026-11-19 at 5.33.24 PM.jpeg",
+      "categoria": "interior",
+      "descripcion": "Salón con cava iluminada, mesa larga, copas y decoración de temporada; lleva logo.",
+      "observaciones": null,
+      "ancho_px": 1280,
+      "alto_px": 1600,
+      "sha256": "1a5b277d89854ab56c621e4359e72dda35bb5bfadcee4043ea6329762c215884"
+    },
+    {
+      "archivo": "imagenes-recibidas/Plato_navideño.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.07 PM (1).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.07 PM (1).jpeg",
+      "categoria": "platos",
+      "descripcion": "Dos preparaciones de carne con salsas, puré, guarnición colorida y copa de vino.",
+      "observaciones": "Cortes y salsas sin identificar.",
+      "ancho_px": 1086,
+      "alto_px": 1448,
+      "sha256": "c0d4cf0a3138a6105239c499ff804426b5f5c06a38497d4df8b9fd5af3a12766"
+    },
+    {
+      "archivo": "imagenes-recibidas/Casaguas.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.07 PM (2).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.07 PM (2).jpeg",
+      "categoria": "platos",
+      "descripcion": "Tres canastitas doradas rellenas con carne y salsas de varios colores.",
+      "observaciones": "Base y salsas sin confirmar; no asignar a plato del menú sin verificar.",
+      "ancho_px": 1086,
+      "alto_px": 1448,
+      "sha256": "1107e4b2c192c0f5be0a34270235a0d85e6e0313e6052cade3c163cad664668c"
+    },
+    {
+      "archivo": "imagenes-recibidas/fachada-iluminada-atardecer.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.07 PM (3).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.07 PM (3).jpeg",
+      "categoria": "exterior",
+      "descripcion": "Fachada iluminada de restaurante con techo de palma y letrero de Brangus.",
+      "observaciones": null,
+      "ancho_px": 960,
+      "alto_px": 1280,
+      "sha256": "ab40c905f2980f3ec25b8014e531669ef46197408618df5dee78fa07390b22a7"
+    },
+    {
+      "archivo": "imagenes-recibidas/Salmon_pasion.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.07 PM.jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.07 PM.jpeg",
+      "categoria": "platos",
+      "descripcion": "Filete de pescado con salsa amarilla, puré y vegetales.",
+      "observaciones": "Especie y salsa sin confirmar.",
+      "ancho_px": 1086,
+      "alto_px": 1448,
+      "sha256": "ce6202ee70e3b4295706ed3b6e1675d50e1fd2336cc737f3f2dbfa5328781ab1"
+    },
+    {
+      "archivo": "imagenes-recibidas/Tomahawk.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.08 PM (1).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.08 PM (1).jpeg",
+      "categoria": "platos",
+      "descripcion": "Carne sobre plancha, papa envuelta, papa dorada y canastitas con acompañamientos.",
+      "observaciones": "Corte y preparaciones sin identificar con seguridad.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "fda4fa6399ff228bee06f4e0ba665c8440a1c3e4a2bec27b3b8a41c4e1332536"
+    },
+    {
+      "archivo": "imagenes-recibidas/Bluecheese.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.08 PM (2).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.08 PM (2).jpeg",
+      "categoria": "platos",
+      "descripcion": "Bistec con salsa cremosa, papas fritas, plátano y copa de vino; aparece logo Brangus The Steak Place.",
+      "observaciones": "Corte y salsa exactos no confirmados; marca visible The Steak Place.",
+      "ancho_px": 1179,
+      "alto_px": 1190,
+      "sha256": "698357e6cacf61afcfdc964b629e50bc5ec128f576f22731c06682b822e095bd"
+    },
+    {
+      "archivo": "imagenes-recibidas/hamburguesa-queso-cebolla-morada.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.08 PM (3).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.08 PM (3).jpeg",
+      "categoria": "platos",
+      "descripcion": "Hamburguesa con carne, queso, cebolla morada y hojas verdes sobre una tabla.",
+      "observaciones": null,
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "eabdf1b5daaa86461b365a42ceb6563044bbf8c8616d9e93af87bfa90f43ebd9"
+    },
+    {
+      "archivo": "imagenes-recibidas/hamburguesa-queso-tomate-pepinillos.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.08 PM (4).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.08 PM (4).jpeg",
+      "categoria": "platos",
+      "descripcion": "Hamburguesa con carne, queso, lechuga, tomate, cebolla morada y rodajas que parecen pepinillos.",
+      "observaciones": "Rodajas verdes pendientes de confirmar.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "e2bc2c220e3409225ad53b0900504bf09bab9b6d16814a4e7fb3646c78901bb2"
+    },
+    {
+      "archivo": "imagenes-recibidas/pescado-crujiente-vegetales.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.08 PM (5).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.08 PM (5).jpeg",
+      "categoria": "platos",
+      "descripcion": "Pieza de pescado crujiente con salsa y vegetales, junto a una guarnición clara.",
+      "observaciones": "Especie, salsa y guarnición sin confirmar.",
+      "ancho_px": 1179,
+      "alto_px": 1450,
+      "sha256": "58d35adb6e98950ef1e690ce02ba6ca2ad24edbc6398fd46ee0626b7540af38b"
+    },
+    {
+      "archivo": "imagenes-recibidas/Hamburguesa_tradicional.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.08 PM.jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.08 PM.jpeg",
+      "categoria": "platos",
+      "descripcion": "Hamburguesa con queso, tomate y cebolla morada sobre tabla.",
+      "observaciones": null,
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "4088aa01377faee83b2e1de39c04c11da283361049518bd5220a9e79101652d6"
+    },
+    {
+      "archivo": "imagenes-recibidas/Punta_de_anca.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.09 PM (1).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.09 PM (1).jpeg",
+      "categoria": "platos",
+      "descripcion": "Tabla con carnes en rodajas, papa envuelta con crema y un recipiente de salsa verde.",
+      "observaciones": "No se identifican cortes ni salsa exactos.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "0ca9ca6521289e3201a4ba1f6f2898474800b349b8efeba589d796254e0fc2ef"
+    },
+    {
+      "archivo": "imagenes-recibidas/tabla-carnes-papa-angulo-cercano.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.09 PM (2).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.09 PM (2).jpeg",
+      "categoria": "platos",
+      "descripcion": "Vista cercana de carnes en rodajas y papa envuelta con crema.",
+      "observaciones": "Podría ser otra toma de una preparación similar; no confirmado.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "38bfc8cb307341f6f61f8d4a3e68552d947eda4b160abfd86b64db24d5e59054"
+    },
+    {
+      "archivo": "imagenes-recibidas/Filet_mignon.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.09 PM (3).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.09 PM (3).jpeg",
+      "categoria": "platos",
+      "descripcion": "Bistec con salsa cremosa, papas doradas y plátano maduro.",
+      "observaciones": "Corte y salsa sin confirmar.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "575e5be932ab7de9a7a556bafb89524670806ef8c8c22fdd829f5a7fe8035d28"
+    },
+    {
+      "archivo": "imagenes-recibidas/Hamburguesa_brangus.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.09 PM (4).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.09 PM (4).jpeg",
+      "categoria": "platos",
+      "descripcion": "Hamburguesa con dos porciones de carne, queso y tocineta; capas oscuras entre el pan.",
+      "observaciones": "La preparación exacta de las capas oscuras no está confirmada.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "c5054415150735a668f5fe641551931491108b7fac8c2f7d266a1c5fb1d24709"
+    },
+    {
+      "archivo": "imagenes-recibidas/Hamburgesa_latina.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.09 PM (5).jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.09 PM (5).jpeg",
+      "categoria": "platos",
+      "descripcion": "Hamburguesa con carne, queso, tocineta y una cobertura dorada.",
+      "observaciones": "La cobertura dorada podría ser fruta o vegetal; sin confirmar.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "4abbd20ea595f1ea1126af7affacc5c132cbe5b104501c64ee1901172c79fbd4"
+    },
+    {
+      "archivo": "imagenes-recibidas/carne-salsa-arroz-pure-vegetales.jpeg",
+      "nombre_original": "WhatsApp Image 2026-11-19 at 5.32.09 PM.jpeg",
+      "ruta_original_relativa": "WhatsApp Unknown 2026-11-26 at 6.41.40 PM/WhatsApp Image 2026-11-19 at 5.32.09 PM.jpeg",
+      "categoria": "platos",
+      "descripcion": "Carne con salsa marrón, arroz blanco, puré y vegetales salteados.",
+      "observaciones": "Corte y salsa sin identificar.",
+      "ancho_px": 1179,
+      "alto_px": 1460,
+      "sha256": "81b277ccea7e8069075dddcb8edb06e274e3197f970f12fecac4b9022c829654"
+    }
+  ],
+  "imagenes_del_menu": [
+    {
+      "archivo": "imagenes-del-menu/carne-salsa-papas-y-maduro.jpg",
+      "pagina_origen": 4,
+      "descripcion": "Carne con salsa cremosa, papas doradas y plátano; canastitas al fondo.",
+      "observaciones": "La correspondencia con un plato específico de la carta no está confirmada."
+    },
+    {
+      "archivo": "imagenes-del-menu/carne-salsa-papas-y-vino.jpg",
+      "pagina_origen": 4,
+      "descripcion": "Carne con salsa clara, papas fritas, maduro y copa de vino.",
+      "observaciones": "La correspondencia con un plato específico de la carta no está confirmada."
+    },
+    {
+      "archivo": "imagenes-del-menu/carne-parrilla-canastitas.jpg",
+      "pagina_origen": 5,
+      "descripcion": "Corte a la parrilla con papa y canastitas en tabla.",
+      "observaciones": "La correspondencia con un plato específico de la carta no está confirmada."
+    },
+    {
+      "archivo": "imagenes-del-menu/tabla-carnes-papa-rellena.jpg",
+      "pagina_origen": 5,
+      "descripcion": "Tabla con carnes en rodajas y papa envuelta con crema.",
+      "observaciones": "La correspondencia con un plato específico de la carta no está confirmada."
+    },
+    {
+      "archivo": "imagenes-del-menu/pescado-salsa-vegetales.jpg",
+      "pagina_origen": 6,
+      "descripcion": "Filete de pescado con salsa, vegetales y guarnición clara.",
+      "observaciones": "La correspondencia con un plato específico de la carta no está confirmada."
+    },
+    {
+      "archivo": "imagenes-del-menu/hamburguesa-queso-tocineta.jpg",
+      "pagina_origen": 7,
+      "descripcion": "Hamburguesa con carne, queso y tocineta.",
+      "observaciones": "La correspondencia con un plato específico de la carta no está confirmada."
+    },
+    {
+      "archivo": "imagenes-del-menu/hamburguesa-queso-tomate.jpg",
+      "pagina_origen": 7,
+      "descripcion": "Hamburguesa con carne, queso, tomate y cebolla morada.",
+      "observaciones": "La correspondencia con un plato específico de la carta no está confirmada."
+    },
+    {
+      "archivo": "imagenes-del-menu/hamburguesa-doble-queso.jpg",
+      "pagina_origen": 7,
+      "descripcion": "Hamburguesa doble con queso y otros acompañamientos.",
+      "observaciones": "La correspondencia con un plato específico de la carta no está confirmada."
+    }
+  ]
+}

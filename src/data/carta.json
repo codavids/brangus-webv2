@@ -1,0 +1,428 @@
+{
+  "moneda": "COP",
+  "actualizado": "2026-12",
+  "fuente": "Carta oficial «Carta Brangus Campestre (3)» enviada por el restaurante el 1 de diciembre de 2026.",
+  "categorias": [
+    {
+      "id": "entradas",
+      "nombre": "Entradas",
+      "tipo": "platos",
+      "items": [
+        {
+          "nombre": "Chicharrones",
+          "descripcion": "200 g de chicharrón ahumado con papa criolla, ají y chimichurri.",
+          "precio": 28000
+        },
+        {
+          "nombre": "Rellena",
+          "descripcion": "Porción de rellena con papa criolla y ají.",
+          "precio": 20000
+        },
+        {
+          "nombre": "Casaguas",
+          "descripcion": "3 canastillas de plátano rellenas de carne desmechada, guacamole, hogao y sour cream.",
+          "precio": 26000
+        },
+        {
+          "nombre": "Chorizo",
+          "descripcion": "Con papa criolla y limón.",
+          "precio": 23000
+        },
+        {
+          "nombre": "Crema de pollo",
+          "precio": 23000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "ensaladas",
+      "nombre": "Ensaladas",
+      "tipo": "platos",
+      "items": [
+        {
+          "nombre": "Ensalada César",
+          "descripcion": "Lechuga romana con pechuga de pollo a la plancha, crutones de pan tostado y queso parmesano, en salsa César con un toque de ajo y limón.",
+          "precio": 38000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "picadas",
+      "nombre": "Picadas de mamona o mixta",
+      "tipo": "platos",
+      "items": [
+        {
+          "nombre": "Picada de cerdo",
+          "descripcion": "Lomo de cerdo asado en vara con papa salada, yuca al vapor, ají y guacamole.",
+          "precio": 38000
+        },
+        {
+          "nombre": "Picada personal",
+          "descripcion": "Mamona, papa salada, plátano asado, yuca al vapor y guacamole. Pídela solo res o con cerdo.",
+          "precio": 38000
+        },
+        {
+          "nombre": "Picada para 2",
+          "descripcion": "Mamona, papa salada, plátano asado, yuca al vapor, morcilla, arepa con queso y guacamole.",
+          "precio": 76000
+        },
+        {
+          "nombre": "Picada para 4",
+          "descripcion": "Mamona, papa salada, yuca al vapor, arepa con queso, morcilla y guacamole.",
+          "precio": 152000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "platos-tipicos",
+      "nombre": "Sancocho",
+      "tipo": "platos",
+      "items": [
+        {
+          "nombre": "Sancocho de res",
+          "descripcion": "Cocinado en leña, con costilla guisada, arroz y aguacate.",
+          "precio": 38000,
+          "solo": "Sábados, domingos y lunes festivos"
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "aves",
+      "nombre": "Aves",
+      "tipo": "platos",
+      "items": [
+        {
+          "nombre": "Suprema a la parrilla",
+          "descripcion": "338 g de filete asado a la parrilla, con papa francesa o puré de papa y ensalada.",
+          "precio": 38000
+        },
+        {
+          "nombre": "Suprema napolitana",
+          "descripcion": "338 g de filete de pechuga con queso gratinado y salsa napolitana, con papa francesa y ensalada.",
+          "precio": 38000
+        },
+        {
+          "nombre": "Alitas BBQ",
+          "descripcion": "6 alitas en salsa BBQ con papa a la francesa.",
+          "precio": 30000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "cortes-especiales",
+      "nombre": "Cortes especiales",
+      "tipo": "platos",
+      "nota": "Incluyen papa sour cream, plátano tentación y ensalada.",
+      "items": [
+        {
+          "nombre": "Filet mignon",
+          "descripcion": "300 g de lomo fino en medallones, envuelto en tocineta y bañado en salsa de champiñones.",
+          "precio": 72000
+        },
+        {
+          "nombre": "Lomito mozzarella",
+          "descripcion": "300 g de lomo fino tipo baby con queso gratinado, rodajas de tomate y salsa pesto.",
+          "precio": 69000
+        },
+        {
+          "nombre": "Steak tres pimientas",
+          "descripcion": "300 g de bife de lomo angosto cubierto con salsa de tres pimientas.",
+          "precio": 72000
+        },
+        {
+          "nombre": "Lomito Brangus",
+          "descripcion": "300 g de lomo fino tipo baby con queso gratinado, hogao y maíz dulce.",
+          "precio": 69000
+        },
+        {
+          "nombre": "Bluecheese steak",
+          "descripcion": "300 g de bife de lomo angosto en salsa de queso azul, de sabor fuerte.",
+          "precio": 72000
+        }
+      ]
+    },
+    {
+      "id": "cortes-brangus",
+      "nombre": "Cortes Brangus",
+      "tipo": "platos",
+      "nota": "Incluyen papa sour cream, maduro y ensalada.",
+      "items": [
+        {
+          "nombre": "New York",
+          "descripcion": "400 g de bife de lomo ancho: excelente marmoleo, suavidad, terneza y jugosidad.",
+          "precio": 75000
+        },
+        {
+          "nombre": "Rib eye",
+          "descripcion": "400 g de lomo angosto, de extraordinario marmoleo, suavidad y jugosidad.",
+          "precio": 76000
+        },
+        {
+          "nombre": "Punta de anca",
+          "descripcion": "400 g de bife del anca, de excelente sabor, jugosidad y cobertura de grasa lateral.",
+          "precio": 78000
+        },
+        {
+          "nombre": "Churrasco",
+          "descripcion": "350 g de corte grueso de lomo ancho, de excelente sabor, jugosidad y cobertura de grasa lateral.",
+          "precio": 57000
+        },
+        {
+          "nombre": "Baby beef",
+          "descripcion": "300 g de lomo fino, de excelente suavidad, jugosidad y terneza.",
+          "precio": 60000
+        },
+        {
+          "nombre": "Tomahawk",
+          "descripcion": "1.000 g, corte tipo americano de excelente marmoleo, jugosidad y terneza: lomo angosto con el hueso de costilla al lado.",
+          "precio": 155000
+        },
+        {
+          "nombre": "Porter house",
+          "descripcion": "600 g, corte americano con hueso al medio: lomo ancho y lomo fino en un solo plato, tierno, jugoso y de gran sabor.",
+          "precio": 95000
+        }
+      ]
+    },
+    {
+      "id": "cerdo",
+      "nombre": "Cerdo",
+      "tipo": "platos",
+      "items": [
+        {
+          "nombre": "Costillas BBQ",
+          "descripcion": "500 g de costilla especial en salsa BBQ de la casa, con papa a la francesa.",
+          "precio": 53000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "pescados",
+      "nombre": "Pescados",
+      "tipo": "platos",
+      "items": [
+        {
+          "nombre": "Salmón a la parrilla",
+          "descripcion": "250 g de filete de salmón a la parrilla, con puré de papa y verduras al wok.",
+          "precio": 64000
+        },
+        {
+          "nombre": "Salmón pasión",
+          "descripcion": "250 g de filete de salmón en salsa de fruto de la pasión, con verduras al wok y puré.",
+          "precio": 67000
+        },
+        {
+          "nombre": "Trucha al ajillo",
+          "descripcion": "500 g de filete de trucha en salsa al ajillo, con papa criolla y vegetales al wok.",
+          "precio": 48000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "pastas",
+      "nombre": "Pastas",
+      "tipo": "platos",
+      "items": [
+        {
+          "nombre": "Pasta boloñesa",
+          "descripcion": "Pasta con salsa boloñesa tradicional de carne molida, tomate y especias, cocinada lentamente.",
+          "precio": 39500
+        },
+        {
+          "nombre": "Pasta tres quesos",
+          "descripcion": "Pasta en salsa cremosa de tres quesos, de sabores suaves e intensos.",
+          "precio": 42000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "hamburguesas",
+      "nombre": "Hamburguesas",
+      "tipo": "platos",
+      "items": [
+        {
+          "nombre": "Brangus",
+          "descripcion": "Doble carne de 150 g cada una, doble queso mozzarella, cebolla caramelizada, tocineta crocante, jamón, piña caramelizada, salsa de la casa, tomate y lechuga.",
+          "precio": 38000
+        },
+        {
+          "nombre": "Latina",
+          "descripcion": "Carne de 150 g, cebolla caramelizada, queso mozzarella, jamón ahumado, piña caramelizada, tomate y lechuga.",
+          "precio": 26000
+        },
+        {
+          "nombre": "Tradicional",
+          "descripcion": "Carne de 150 g con queso mozzarella, tomate, cebolla y lechuga.",
+          "precio": 23000
+        },
+        {
+          "nombre": "Flor del Llano",
+          "descripcion": "Carne de 150 g 100 % madurada, cebolla caramelizada, tocineta, queso mozzarella, queso cheddar y salsa de la casa.",
+          "precio": 26000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "menu-infantil",
+      "nombre": "Menú infantil",
+      "tipo": "platos",
+      "items": [
+        {
+          "nombre": "Baby junior",
+          "descripcion": "150 g de lomo fino con papa francesa y jugo natural.",
+          "precio": 43000
+        },
+        {
+          "nombre": "Nuggets de pollo",
+          "descripcion": "6 nuggets con papa francesa y jugo natural.",
+          "precio": 28000
+        },
+        {
+          "nombre": "Mini burger",
+          "descripcion": "80 g de nuestra carne Brangus con papa francesa y jugo natural.",
+          "precio": 29000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "adiciones",
+      "nombre": "Adiciones",
+      "tipo": "adiciones",
+      "items": [
+        {
+          "nombre": "Yuca",
+          "precio": 4000
+        },
+        {
+          "nombre": "Papa",
+          "precio": 4000
+        },
+        {
+          "nombre": "Aguacate",
+          "precio": 6000
+        },
+        {
+          "nombre": "Guacamole",
+          "precio": 7000
+        },
+        {
+          "nombre": "3 patacones",
+          "precio": 6500
+        },
+        {
+          "nombre": "Queso",
+          "precio": 2500
+        },
+        {
+          "nombre": "Papa francesa",
+          "precio": 8000
+        },
+        {
+          "nombre": "Arroz",
+          "precio": 4000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "bebidas",
+      "nombre": "Bebidas",
+      "tipo": "bebidas",
+      "items": [
+        {
+          "nombre": "Cítrica",
+          "precio": 10000
+        },
+        {
+          "nombre": "Maracupanela, jarra pequeña",
+          "precio": 13000
+        },
+        {
+          "nombre": "Maracupanela, jarra grande",
+          "precio": 20000
+        },
+        {
+          "nombre": "Limonada, vaso",
+          "precio": 8500
+        },
+        {
+          "nombre": "Productos Postobón",
+          "precio": 6000
+        },
+        {
+          "nombre": "Té Hatsu —blanco, rosado o negro—",
+          "precio": 10000
+        },
+        {
+          "nombre": "Agua Hatsu con gas",
+          "precio": 8000
+        },
+        {
+          "nombre": "Agua Hatsu sin gas",
+          "precio": 8000
+        },
+        {
+          "nombre": "Soda Bretaña",
+          "precio": 6000
+        },
+        {
+          "nombre": "Agua Brisa con gas",
+          "precio": 6000
+        },
+        {
+          "nombre": "Agua Brisa sin gas",
+          "precio": 5000
+        }
+      ],
+      "nota": null
+    },
+    {
+      "id": "licores",
+      "nombre": "Licores",
+      "tipo": "licores",
+      "items": [
+        {
+          "nombre": "Coronita",
+          "precio": 7000
+        },
+        {
+          "nombre": "Club Colombia dorada",
+          "precio": 7000
+        },
+        {
+          "nombre": "Corona",
+          "precio": 10000
+        },
+        {
+          "nombre": "Cola y Pola",
+          "precio": 5000
+        },
+        {
+          "nombre": "Costeñita",
+          "precio": 5000
+        },
+        {
+          "nombre": "Águila",
+          "precio": 5000
+        },
+        {
+          "nombre": "Vinos"
+        },
+        {
+          "nombre": "Tragos"
+        }
+      ],
+      "nota": null
+    }
+  ]
+}

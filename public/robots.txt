@@ -1,0 +1,25 @@
+# Rastreo permitido (S17).
+#
+# Permite explícitamente a los rastreadores de asistentes que pueden citar el
+# sitio y apunta al sitemap del build. El origen es el de prueba
+# (https://branguscampestre.test) hasta que exista un dominio; la validación con
+# origen público queda bloqueada y anotada.
+#
+# Estas directivas no son prueba de rastreo, posicionamiento ni recomendación de
+# ningún buscador o asistente: sólo declaran la política del sitio.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://branguscampestre.test/sitemap.xml

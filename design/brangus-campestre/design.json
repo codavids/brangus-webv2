@@ -1,0 +1,34 @@
+{
+  "title": "Brangus Campestre — Home",
+  "brief": "Home de un restaurante de carnes a la parrilla en Villavicencio (Colombia), con dos conversiones: ir al local y reservar por WhatsApp prellenado. Tres direcciones visuales con la misma estructura de contenido y el mismo sistema de CTA; cambia solo el lenguaje visual. Las fotos de platos no se asocian a un plato puntual porque la correspondencia plato-foto todavía no está confirmada por el cliente.",
+  "artboards": [
+    {
+      "file": "01-parrilla-editorial.html",
+      "title": "A · Parrilla editorial",
+      "tradeoff": "Alto valor percibido y marca sólida; el fondo oscuro pierde legibilidad en celular a pleno sol y pesa más la primera pantalla.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-campestre-calido.html",
+      "title": "B · Campestre cálido",
+      "tradeoff": "Representa la terraza y el plan familiar, el más cercano a lo que el cliente ya promociona; menos premium y con más elementos decorativos que mantener.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-carta-primero.html",
+      "title": "C · Carta primero",
+      "tradeoff": "La mejor conversión para quien llega desde Maps con apuro y hambre; la menos emocional, con la fotografía relegada a una franja.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "04-explorador-a.html",
+      "title": "A+ · Explorador: tipografía y movimiento",
+      "tradeoff": "Un solo archivo con dos tipografías y tres niveles de movimiento para elegir mirando; la versión elegida hay que implementarla, el panel desaparece.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

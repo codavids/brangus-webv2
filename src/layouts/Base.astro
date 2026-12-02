@@ -1,0 +1,72 @@
+---
+/**
+ * Documento común del sitio (S1, S14, B3).
+ *
+ * El layout arma el documento —idioma, `viewport`, `charset`, `title`,
+ * descripción, el salto al contenido y la hoja del shell compartido— y deja el
+ * cuerpo a la página. La cabecera y el pie son piezas comunes que cada página
+ * monta con sus datos de `restaurante.json`; acá no se fija ningún landmark
+ * de contenido ni encabezado, así que una página nueva aporta su `main` con
+ * `id="contenido"` y nada más.
+ *
+ * Hooks para las tareas siguientes: el slot `head` recibe metadatos (JSON-LD,
+ * canonical) sin abrir otro layout, y el slot por defecto es el cuerpo completo
+ * de la página.
+ */
+import '../styles/shell.css';
+
+interface Props {
+  /** Título único de la página; S2 exige que incluya la ciudad. */
+  titulo: string;
+  /** Descripción única de la página; T9 la completa en el head. */
+  descripcion?: string;
+  /** Imagen para compartir (ruta desde la raíz). */
+  imagen?: string;
+}
+
+// T11: precargar las dos tipografías evita el intercambio tardío; con
+// `font-display: optional` no hay reflow posterior al primer pintado.
+// Variante sin brief: Big Shoulders Display (titulares) + Inter (texto).
+import titulosUrl from '../assets/fonts/big-shoulders-display-latin-var.woff2?url';
+import interUrl from '../assets/fonts/inter-latin-var.woff2?url';
+
+const { titulo, descripcion, imagen = '/og-brangus.jpg' } = Astro.props;
+
+// SEO: URL canónica y tarjeta para compartir (WhatsApp, Facebook, X) con el
+// origen de `astro.config.mjs`. Cambiar `site` allí actualiza todo.
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const imagenAbsoluta = new URL(imagen, Astro.site).href;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={titulosUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <title>{titulo}</title>
+    {descripcion !== undefined && <meta name="description" content={descripcion} />}
+    <link rel="canonical" href={canonica} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0C0A09" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Brangus Campestre" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={titulo} />
+    {descripcion !== undefined && <meta property="og:description" content={descripcion} />}
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagenAbsoluta} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Sin JavaScript el video nunca carga: se oculta para que quede la imagen fija. -->
+    <noscript><style>.sb-video video,.sb-fondo video{display:none}</style></noscript>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>

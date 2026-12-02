@@ -1,0 +1,102 @@
+---
+/**
+ * Primer bloque del home (S5, S14, S16, S23, S24).
+ *
+ * Resuelve en el build todo lo que S23 exige ver sin hacer scroll en 390 × 844:
+ * el estado de apertura (badge de T5, oculto hasta que el script lo resuelve),
+ * la dirección completa y el CTA primario. Nada de eso depende de JavaScript:
+ * el HTML ya trae el texto y los tres destinos. La foto de portada va después de
+ * esos datos en el documento, así que no los empuja fuera del primer pantallazo.
+ *
+ * S24 · la portada es una foto de producto derivada del material del cliente,
+ * recortada con la caja declarada en `src/assets/fotos/inventario.json` y
+ * servida por `astro:assets` en AVIF y WebP con `srcset` y `sizes="100vw"`,
+ * `loading="eager"` y `fetchpriority="high"`. Es el LCP del primer bloque, así
+ * que no se difiere; las tres fotos de «El lugar» sí siguen diferidas. El `alt`
+ * describe lo que se ve y no nombra ningún plato de la carta: la correspondencia
+ * plato-foto sigue sin confirmar (S15, bloqueo 3).
+ *
+ * S16 · AEO del hero: el `<h1>` nombra producto y ciudad —la marca vive en la
+ * cabecera— y el párrafo `data-respuesta` responde en una frase qué es y cómo
+ * llegar. No afirma nada que no esté en `restaurante.json`.
+ *
+ * Las tres acciones de I1 (S14) son enlaces reales: reservar por WhatsApp con
+ * el texto prellenado de S4, llamar al teléfono del archivo de datos y abrir el
+ * mapa en Google Maps. El único relleno de color de acción es la reserva (S5);
+ * las otras dos van de contorno.
+ *
+ * La sección no lleva `aria-labelledby`: el `<h1>` ya nombra el contenido y una
+ * `<section>` etiquetada se expone como un landmark `region` que aquí repetiría
+ * el titular (guía de accesibilidad: no abusar de landmarks).
+ */
+import { Picture } from 'astro:assets';
+import { formatearDireccion } from '../lib/esquema.ts';
+import type { Restaurante } from '../lib/esquema.ts';
+import { enlaceWhatsapp } from '../lib/whatsapp.ts';
+import portada from '../assets/fotos/portada-parrilla.jpeg';
+import Boton from './Boton.astro';
+import Estado from './Estado.astro';
+
+interface Props {
+  restaurante: Restaurante;
+}
+
+const { restaurante } = Astro.props;
+
+const reserva = enlaceWhatsapp(restaurante.whatsapp);
+const telefono = `tel:${restaurante.telefono}`;
+const direccion = formatearDireccion(restaurante);
+
+// Rótulo exacto de S5 mientras `/carta` no exista en el build.
+// S5 + B1: el CTA primario depende de si `/carta` existe en el build. Prueba de
+// doble sentido: si la ruta existe, el primario es la carta y la reserva queda de
+// contorno; si no existe, el primario es la reserva y no se enlaza la carta.
+const hayCarta = Object.keys(import.meta.glob('../pages/carta.astro')).length > 0;
+
+// Producto + ciudad (S16); ningún dato de negocio se escribe acá.
+const titulo = `Carne a la parrilla en ${restaurante.ciudad.nombre}`;
+const respuesta = `Carne a la parrilla en ${restaurante.ciudad.nombre}, ${restaurante.ciudad.departamento}. Reserva por WhatsApp, llama o abre el mapa para llegar a ${restaurante.direccion.calle}.`;
+
+// S24: anchos del recorte real (980 × 588) para `sizes="100vw"`. No se agranda.
+const ANCHOS_PORTADA = [480, 640, 828, 980];
+const ALT_PORTADA = 'Cortes de carne asada en rodajas, jugosos y dorados, sobre una tabla oscura, con papa al horno en el borde.';
+---
+
+<section class="hero" data-bloque-primario>
+  <div class="hero__in">
+    <div class="hero__copia">
+      <h1>{titulo}</h1>
+      <p class="hero__respuesta" data-respuesta>{respuesta}</p>
+      <p class="hero__acciones">
+        {hayCarta ? (
+          <>
+            <Boton href="/carta/" variante="primario">Ver la carta y precios</Boton>
+            <Boton href={reserva} variante="contorno">Reservar por WhatsApp</Boton>
+          </>
+        ) : (
+          <Boton href={reserva} variante="primario">Reservar por WhatsApp</Boton>
+        )}
+        <Boton href={telefono} variante="contorno">Llamar</Boton>
+        <Boton href={restaurante.mapa.url} variante="contorno">Cómo llegar</Boton>
+      </p>
+    </div>
+    <div class="hero__datos">
+      <Estado horarios={restaurante.horarios} />
+      <p class="hero__direccion" data-direccion>{direccion}</p>
+    </div>
+    <figure class="hero__foto" data-portada>
+      <Picture
+        src={portada}
+        alt={ALT_PORTADA}
+        widths={ANCHOS_PORTADA}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpeg"
+        quality={55}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</section>

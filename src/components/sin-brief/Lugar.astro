@@ -1,0 +1,41 @@
+---
+/**
+ * El lugar · fotos en capas con parallax (isla `parallax`). Sin la isla, las
+ * capas quedan quietas y superpuestas; el contenido es el mismo.
+ */
+import { Picture } from 'astro:assets';
+import type { Restaurante } from '../../lib/esquema.ts';
+import exterior from '../../assets/fotos/exterior-guirnaldas.jpeg';
+import mesa from '../../assets/fotos/terraza-mesa-larga.jpeg';
+import noche from '../../assets/fotos/terraza-nocturna.jpeg';
+interface Props {
+  restaurante: Restaurante;
+}
+const { restaurante } = Astro.props;
+const capas = [
+  { src: noche, clase: 'a', vel: 0.06, alt: 'Terraza de noche bajo techo de palma, con mesas de madera y guirnaldas de luces cálidas.' },
+  { src: mesa, clase: 'b', vel: 0.16, alt: 'Terraza techada con techo de palma, una mesa larga de madera, sillas verdes y plantas altas.' },
+  { src: exterior, clase: 'c', vel: -0.1, alt: 'Patio al aire libre al atardecer, con guirnaldas de bombillas encendidas entre los árboles.' },
+];
+---
+
+<section class="sb-lugar" id="el-lugar" aria-labelledby="sb-lugar-titulo" data-isla="parallax" data-movimiento="si">
+  <div class="sb-lugar__fotos">
+    {
+      capas.map((c) => (
+        <figure class={`sb-lugar__capa sb-lugar__capa--${c.clase}`} data-velocidad={c.vel}>
+          <Picture src={c.src} alt={c.alt} widths={[480, 720, 960]} sizes="(min-width: 60rem) 40vw, 90vw" formats={['avif', 'webp']} fallbackFormat="jpeg" quality={55} loading="lazy" decoding="async" />
+        </figure>
+      ))
+    }
+  </div>
+  <div class="sb-lugar__texto">
+    <p class="sb-ojo">El lugar</p>
+    <h2 id="sb-lugar-titulo">Techo de palma, mesas de madera y <em>luces cálidas</em></h2>
+    <p>Salón con cava, terraza techada y mesas largas para grupos.</p>
+    <p class="sb-lugar__acciones">
+      <a class="sb-boton sb-boton--lleno" href="/eventos/">Eventos y grupos</a>
+      <a class="sb-boton" href={restaurante.mapa.url}>Cómo llegar</a>
+    </p>
+  </div>
+</section>

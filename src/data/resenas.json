@@ -1,0 +1,12 @@
+{
+  "fuente": "Google Maps · Brangus Campestre. Reseñas reales de 5 estrellas, copiadas el 1 de diciembre de 2026 (solo se corrigieron dos errores de tecleo en la primera).",
+  "calificacion": 4.2,
+  "total": 158,
+  "resenas": [
+    { "autor": "Quike Picón", "texto": "Excelente servicio a la mesa. Dedicación en la preparación de carnes. Tienen una bebida de maracuya y panela que es una delicia refrescante. Recomendadísimo para almuerzos familiares. Gran espacio y con el estilo de techo alto muy bonito y fresco." },
+    { "autor": "Manuela Galvez", "texto": "Delicioso todo, pedí el plato nuevo de carne llanera con papa yuca guacamole y mi mamá un salmón delicioso, me gusta por su variedad de platos" },
+    { "autor": "Samuel Elias Betancur Garzon", "texto": "Excelente lugar para almorzar. Tranquilo, muy elegante, música acorde al lugar, muy buena la atención. Para un plan romántico está genial." },
+    { "autor": "Ángela M Quiñones García", "texto": "Un lugar hermoso, tranquilo con buen ambiente y una comida deliciosa. La hamburguesa Brangus la mejor." },
+    { "autor": "Jorge Alvarez", "texto": "Excelentes cortes, un precio justo y lo mejor muy delicioso. La atención es muy buena" }
+  ]
+}

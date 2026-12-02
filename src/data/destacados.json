@@ -1,0 +1,10 @@
+{
+  "cartaRecibida": "noviembre de 2026",
+  "publicacion": "preview-local",
+  "platos": [
+    { "nombre": "Tomahawk", "precio": 155000 },
+    { "nombre": "Rib eye", "precio": 76000 },
+    { "nombre": "Churrasco", "precio": 57000 },
+    { "nombre": "Brangus", "precio": 38000 }
+  ]
+}

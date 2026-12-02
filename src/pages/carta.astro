@@ -1,0 +1,243 @@
+---
+/**
+ * Carta (I2, borrador de pantalla).
+ *
+ * Primera entrega visible de `/carta`: se construye antes de escribir el
+ * contrato de la iteración, para juzgar la pantalla con los datos reales
+ * encima. Los 75 ítems salen de `src/data/carta.json`, que se genera desde
+ * `docs/carta-brangus.md` y no se edita a mano.
+ *
+ * Regla de nombres (documentada en la fuente): el nombre del plato se publica
+ * tal cual está en la carta. «Brangus» es la hamburguesa, no «Hamburguesa
+ * Brangus»; «Rib eye» va con espacio.
+ *
+ * Los vinos y los tragos no traen precio en la carta del cliente: se publican
+ * sin precio, sin texto de reemplazo.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/sin-brief.css';
+import '../styles/sin-brief-paginas.css';
+import '../styles/sin-brief-ajustes.css';
+import { getImage } from 'astro:assets';
+import { fotoDePlato } from '../lib/fotos-platos';
+import Marquesina from '../components/sin-brief/Marquesina.astro';
+import FondoAncho from '../components/sin-brief/FondoAncho.astro';
+import CabezaPagina from '../components/sin-brief/CabezaPagina.astro';
+import portada from '../assets/fotos/tomahawk.jpeg';
+import datos from '../data/restaurante.json';
+import carta from '../data/carta.json';
+import { validarRestaurante } from '../lib/esquema';
+import { enlaceWhatsapp } from '../lib/whatsapp';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/sin-brief/CabeceraSB.astro';
+import BarraAcciones from '../components/sin-brief/BarraAcciones.astro';
+import Separador from '../components/sin-brief/Separador.astro';
+import Pie from '../components/sin-brief/PieSB.astro';
+
+const restaurante = validarRestaurante(datos);
+const titulo = `Carta y precios · ${restaurante.nombre} · ${restaurante.ciudad.nombre}`;
+const descripcion = `Carta completa de ${restaurante.nombre} en ${restaurante.ciudad.nombre}: cortes a la parrilla, picadas, hamburguesas, pastas, pescados, bebidas y precios.`;
+const telefono = `tel:${restaurante.telefono}`;
+const reserva = enlaceWhatsapp(restaurante.whatsapp);
+
+const precio = new Intl.NumberFormat('es-CO');
+const categorias = carta.categorias;
+
+// C5 · `Menu` con secciones e ítems. Los ítems sin precio van sin `offers`: no se
+// inventa un precio para completar el esquema.
+const menuLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: `Carta de ${restaurante.nombre}`,
+  hasMenuSection: categorias.map((categoria) => ({
+    '@type': 'MenuSection',
+    name: categoria.nombre,
+    hasMenuItem: categoria.items.map((item) =>
+      item.precio !== undefined
+        ? {
+            '@type': 'MenuItem',
+            name: item.nombre,
+            ...(item.descripcion ? { description: item.descripcion } : {}),
+            offers: { '@type': 'Offer', price: String(item.precio), priceCurrency: 'COP' },
+          }
+        : { '@type': 'MenuItem', name: item.nombre },
+    ),
+  })),
+};
+const total = categorias.reduce((suma, categoria) => suma + categoria.items.length, 0);
+
+// Previa flotante: sólo platos con foto autorizada (inventario `categoria: plato`).
+const previas = new Map<string, string>();
+for (const categoria of categorias) {
+  for (const item of categoria.items) {
+    const foto = fotoDePlato(item.nombre);
+    if (foto) previas.set(item.nombre, (await getImage({ src: foto.src, width: 360, format: 'webp', quality: 60 })).src);
+  }
+}
+import { contacto } from '../lib/contacto';
+
+// Seis grupos en vez de doce pestañas: caben en la pantalla de un celular.
+const GRUPOS = [
+  { id: 'para-compartir', nombre: 'Compartir', categorias: ['entradas', 'ensaladas', 'picadas'] },
+  { id: 'cortes', nombre: 'Cortes', categorias: ['cortes-brangus', 'cortes-especiales'] },
+  { id: 'aves-y-mar', nombre: 'Aves, cerdo y mar', categorias: ['aves', 'cerdo', 'pescados'] },
+  { id: 'hamburguesas-grupo', nombre: 'Hamburguesas', categorias: ['hamburguesas', 'menu-infantil'] },
+  { id: 'tipicos', nombre: 'Pastas y más', categorias: ['pastas', 'platos-tipicos', 'adiciones'] },
+  { id: 'bebidas-grupo', nombre: 'Bebidas', categorias: ['bebidas', 'licores'] },
+];
+const porId = new Map(categorias.map((c) => [c.id, c]));
+const grupos = GRUPOS.map((g) => ({ ...g, cats: g.categorias.map((id) => porId.get(id)!).filter(Boolean) }));
+if (grupos.reduce((n, g) => n + g.cats.length, 0) !== categorias.length) throw new Error('carta: una categoría quedó sin grupo');
+
+// Miniaturas para todas las filas con foto autorizada (también en celular).
+const miniaturas = new Map<string, string>();
+const favoritos: { nombre: string; descripcion?: string; categoria: string; precio: number; foto: string; alt: string; reservar: string }[] = [];
+for (const categoria of categorias) {
+  for (const item of categoria.items) {
+    const foto = fotoDePlato(item.nombre);
+    if (!foto) continue;
+    miniaturas.set(item.nombre, (await getImage({ src: foto.src, width: 128, height: 128, fit: 'cover', format: 'webp', quality: 55 })).src);
+    favoritos.push({
+      nombre: item.nombre,
+      descripcion: item.descripcion,
+      categoria: categoria.nombre,
+      precio: item.precio!,
+      foto: (await getImage({ src: foto.src, width: 560, height: 700, fit: 'cover', format: 'webp', quality: 55 })).src,
+      alt: foto.alt,
+      reservar: contacto.reservas.whatsapp(`Hola, quiero reservar una mesa en Brangus Campestre. Me interesa el plato ${item.nombre}. Personas y fecha: `),
+    });
+  }
+}
+const BANNERS: Record<string, string> = {
+  'para-compartir': 'Casaguas', cortes: 'Tomahawk', 'aves-y-mar': 'Salmón pasión', 'hamburguesas-grupo': 'Brangus',
+};
+const banners = new Map<string, string>();
+for (const g of GRUPOS) {
+  const plato = BANNERS[g.id];
+  if (plato) banners.set(g.id, (await getImage({ src: fotoDePlato(plato)!.src, width: 1400, height: 520, fit: 'cover', format: 'webp', quality: 55 })).src);
+}
+banners.set('tipicos', '/video/banner-pastas.jpg');
+banners.set('bebidas-grupo', '/video/banner-bebidas.jpg');
+const preguntarVinos = contacto.reservas.whatsapp('Hola, ¿me pueden compartir la carta de vinos y tragos de Brangus Campestre?');
+
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(menuLd)} />
+  <div class="sb">
+    <Cabecera restaurante={restaurante} />
+    <main id="contenido">
+      <CabezaPagina tira="carta" video={{ src: '/video/carta.mp4', poster: '/video/carta-poster.webp', etiqueta: 'Platos de Brangus Campestre: cortes a la plancha, picada llanera y parrilla' }} ojo="Cortes · Parrilla · Sabor llanero" foto={portada} posicion="50% 70%" entrada="Cortes a la parrilla, hamburguesas, platos típicos, bebidas y licores.">
+        La <em>carta</em>
+        <p class="sb-cabeza__acciones" slot="acciones">
+          <a class="sb-boton sb-boton--lleno" href={reserva}>Reservar por WhatsApp</a>
+          <a class="sb-boton" href="#carta-completa">Ver la carta completa</a>
+          <a class="sb-boton" href="/carta-brangus-campestre.pdf" download>Descargar en PDF</a>
+        </p>
+      </CabezaPagina>
+
+      <section class="sb-favoritos" aria-labelledby="sb-fav-t">
+        <div class="sb-favoritos__cabeza">
+          <h2 id="sb-fav-t">Para <em>antojarse</em></h2>
+        </div>
+        <p class="sb-desliza" aria-hidden="true" data-desliza><span>Desliza para ver más</span><span class="sb-desliza__mano">→</span></p>
+    <ul class="sb-favoritos__fila" data-fila-deslizable>
+          {favoritos.map((f) => (
+            <li class="sb-fav">
+              <img src={f.foto} alt={f.alt} width="280" height="350" loading="lazy" decoding="async" />
+              <div class="sb-fav__texto">
+                <p class="sb-fav__cat">{f.categoria}</p>
+                <h3>{f.nombre}</h3>
+                {f.descripcion && <p class="sb-fav__desc">{f.descripcion}</p>}
+                <p class="sb-fav__precio">${precio.format(f.precio)}</p>
+                <a class="sb-fav__accion" href={f.reservar} aria-label={`Reservar con este plato: ${f.nombre}`}>Reservar con este plato →</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Marquesina />
+      <nav class="sb-indice" id="carta-completa" aria-label="Secciones de la carta" data-isla="pestanas">
+        {grupos.map((g) => <a href={`#${g.id}`}>{g.nombre}</a>)}
+        <a href="#todo" data-todo>Toda la carta</a>
+      </nav>
+
+      <article class="sb-carta" data-isla="previa" data-movimiento="si">
+        {grupos.map((g, gi) => (
+          <>
+            {gi > 0 && <Separador />}
+            <section class="sb-grupo" id={g.id} aria-labelledby={`grupo-${g.id}`}>
+              <header class="sb-grupo__banner">
+                {g.id === 'bebidas-grupo' ? <FondoAncho nombre="vinos" siempre /> : <img src={banners.get(g.id)} alt="" loading="lazy" decoding="async" />}
+                <p class="sb-grupo__num" aria-hidden="true">{String(gi + 1).padStart(2, '0')} / {String(grupos.length).padStart(2, '0')}</p>
+                <h2 class="sb-grupo__titulo" id={`grupo-${g.id}`}>{g.nombre}</h2>
+              </header>
+              {g.cats.map((categoria) => (
+                <section class="sb-categoria" id={categoria.id} aria-labelledby={`titulo-${categoria.id}`}>
+                  <header class="sb-categoria__cabeza">
+                    <h3 id={`titulo-${categoria.id}`}>{categoria.nombre}</h3>
+                    {categoria.nota && <p class="sb-categoria__nota">{categoria.nota}</p>}
+                  </header>
+                  <ul class="sb-items">
+                    {categoria.items.map((item, n) => (
+                      <li style={`--n:${n}`} class:list={['sb-item', { 'sb-item--foto': miniaturas.has(item.nombre), 'sb-item--desc': item.descripcion }]} data-foto={previas.get(item.nombre)}>
+                        {miniaturas.has(item.nombre) && <img class="sb-item__mini" src={miniaturas.get(item.nombre)} alt="" width="56" height="56" loading="lazy" decoding="async" />}
+                        <span class="sb-item__nombre">
+                          {item.nombre}
+                          {item.descripcion && <span class="sb-item__desc">{item.descripcion}</span>}
+                          {item.solo && <span class="sb-item__solo">{item.solo}</span>}
+                        </span>
+                        <span class="sb-item__puntos" aria-hidden="true"></span>
+                        {item.precio !== undefined
+                          ? <span class="sb-item__precio">${precio.format(item.precio)}</span>
+                          : <a class="sb-item__preguntar" href={preguntarVinos}>Preguntar por WhatsApp</a>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </section>
+            {g.id === 'cortes' && (
+              <aside class="sb-aviso-grupo">
+                <p><strong>¿Vienes con un grupo o un evento?</strong> Te armamos la propuesta por WhatsApp.</p>
+                <a class="sb-boton" href="/eventos/">Eventos y grupos →</a>
+              </aside>
+            )}
+          </>
+        ))}
+        <section class="sb-pdf" aria-labelledby="sb-pdf-t">
+          <a class="sb-pdf__portada" href="/carta-brangus-campestre.pdf" download aria-hidden="true" tabindex="-1">
+            <img src="/video/carta-pdf-portada.webp" alt="" width="360" height="466" loading="lazy" decoding="async" />
+          </a>
+          <div class="sb-pdf__texto">
+            <p class="sb-pdf__ojo">Carta en PDF</p>
+            <h2 id="sb-pdf-t">Llévate la <em>carta</em></h2>
+            <p>Descárgala al celular y compártela con quien viene contigo para que lleguen con el pedido pensado.</p>
+            <p class="sb-pdf__nota">Los cortes vienen con papa sour cream, maduro o plátano tentación según la sección, y ensalada.</p>
+            <div class="sb-pdf__botones">
+              <a class="sb-boton sb-boton--lleno" href="/carta-brangus-campestre.pdf" download>Descargar PDF</a>
+              <a class="sb-boton" href={reserva}>Reservar por WhatsApp</a>
+            </div>
+          </div>
+        </section>
+      </article>
+      <Separador />
+    </main>
+    <Pie restaurante={restaurante} />
+    <script>
+      // Oculta la pista «Desliza» en cuanto la persona mueve la fila.
+      for (const fila of document.querySelectorAll<HTMLElement>('[data-fila-deslizable]')) {
+        const aviso = fila.parentElement?.querySelector<HTMLElement>('[data-desliza]');
+        if (!aviso) continue;
+        fila.addEventListener('scroll', () => { if (fila.scrollLeft > 24) aviso.classList.add('sb-desliza--visto'); }, { passive: true });
+      }
+    </script>
+    <BarraAcciones />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/islas/cargador.ts';
+</script>

@@ -1,0 +1,49 @@
+---
+/**
+ * Portada · variante sin brief.
+ *
+ * Foto a sangre con zoom atado al scroll (CSS `animation-timeline`, sin JS) y
+ * titular en tres líneas que entran con un barrido al cargar. El `<h1>` sigue
+ * nombrando producto y ciudad: romper el brief no rompe el SEO.
+ */
+import { Picture } from 'astro:assets';
+import type { Restaurante } from '../../lib/esquema.ts';
+import { formatearDireccion } from '../../lib/esquema.ts';
+import { enlaceWhatsapp } from '../../lib/whatsapp.ts';
+import { fotoDePlato } from '../../lib/fotos-platos.ts';
+import Estado from '../Estado.astro';
+import marca from '../../data/marca.json';
+import VideoPanel from './VideoPanel.astro';
+import FondoAncho from './FondoAncho.astro';
+
+interface Props {
+  restaurante: Restaurante;
+}
+const { restaurante } = Astro.props;
+const foto = fotoDePlato('Punta de anca')!;
+const reserva = enlaceWhatsapp(restaurante.whatsapp);
+---
+
+<section class="sb-hero" data-bloque-primario>
+  <FondoAncho nombre="inicio" />
+  <div class="sb-hero__in">
+    <p class="sb-hero__ojo">{marca.descripcion} · Since {marca.desde}</p>
+    <h1 class="sb-hero__titulo">
+      <span style="--i: 0">Carne a la</span>
+      <span style="--i: 1"><em>parrilla</em> en</span>
+      <span style="--i: 2">{restaurante.ciudad.nombre}</span>
+    </h1>
+    <div class="sb-hero__pie">
+      <div class="sb-hero__datos">
+        <Estado horarios={restaurante.horarios} />
+        <p data-direccion>{formatearDireccion(restaurante)}</p>
+        <p class="sb-hero__enlaces"><a href="#horario">Ver horario</a><a href={`tel:${restaurante.telefono}`}>Llamar</a><a href={restaurante.mapa.url}>Cómo llegar</a></p>
+      </div>
+      <p class="sb-hero__acciones">
+        <a class="sb-boton sb-boton--lleno" href={reserva}>Reservar por WhatsApp</a>
+        <a class="sb-boton" href="/carta/">Ver la carta</a>
+      </p>
+    </div>
+  </div>
+  <VideoPanel src="/video/parrilla.mp4" poster="/video/parrilla-poster.webp" prioridad etiqueta="La parrilla de Brangus: cortes sobre la brasa, carne a la llanera y la entrada de noche" clase="sb-video--hero" />
+</section>

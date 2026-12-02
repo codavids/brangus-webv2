@@ -1,0 +1,58 @@
+/*
+ * Tokens del sitio (S12) — dirección visual A · Parrilla editorial.
+ *
+ * Único archivo donde viven los valores de color, tipografía y espacio. Los
+ * componentes consumen `var(--token)` y no escriben valores literales.
+ *
+ * Las capas se declaran acá, que es la primera hoja que carga el home: `base`
+ * pierde contra los estilos sueltos de los componentes Astro, así que la capa
+ * nunca gana una discusión de especificidad que no le toca.
+ */
+@layer tokens, base;
+
+@layer tokens {
+  :root {
+    /* Paleta: sólo los colores del logo (rojo, verde y blanco) sobre fondo oscuro.
+       El rojo y el verde se aclaran apenas donde van como texto sobre negro,
+       para que se lean (contraste AA). */
+    --color-carbon: #0C0A09;
+    --color-crema: #FFFFFF; /* blanco del logo */
+    --color-rojo: #E31E24; /* rojo del logo */
+    --color-verde: #136B35; /* verde del logo */
+    --color-brasa: #ED2A2F; /* rojo del logo, como texto sobre fondo oscuro */
+    --color-verde-claro: #1A8A45; /* verde del logo, como fondo con texto blanco */
+    --color-accion: var(--color-rojo);
+
+    /* Semánticos derivados: ningún componente inventa un tono propio. */
+    --color-fondo: var(--color-carbon);
+    --color-texto: var(--color-crema);
+    --color-acento: var(--color-brasa);
+    --color-texto-tenue: color-mix(in oklab, var(--color-crema) 76%, var(--color-carbon));
+    --color-texto-sobre-accion: #FFFFFF;
+    --color-borde: color-mix(in oklab, var(--color-crema) 20%, transparent);
+
+    /* Tipografía: Fraunces para titulares, Inter para texto (S11). */
+    --fuente-titulos: 'Big Shoulders Display', 'Titulos Respaldo Angosto', 'Titulos Respaldo', sans-serif;
+    --fuente-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --texto-chico: 0.875rem;
+    --texto-base: 1rem;
+    --texto-titulo-1: clamp(2rem, 1.2rem + 3vw, 3.5rem);
+    --texto-titulo-2: 1.5rem;
+    --texto-titulo-3: 1.125rem;
+    --interlineado-texto: 1.6;
+    --interlineado-titulo: 1.15;
+    --peso-titulo: 800;
+
+    /* Espacio y foco. */
+    --espacio-xs: 0.5rem;
+    --espacio-sm: 0.75rem;
+    --espacio-md: 1rem;
+    --espacio-lg: 1.5rem;
+    --espacio-xl: 2.5rem;
+    --ancho-texto: 60ch;
+    --radio: 6px;
+    --radio-boton: 999px;
+    --foco-grosor: 3px;
+    --foco-desplazamiento: 3px;
+  }
+}

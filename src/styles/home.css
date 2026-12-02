@@ -1,0 +1,262 @@
+/*
+ * Ritmo y layout del home (S13, S14, S23, S24).
+ *
+ * Todo el layout del primer pantallazo es estático: no hay medición por
+ * JavaScript, ni `100vh`, ni recálculo al cargar. A 390 × 844 px entran la
+ * marca, el estado, la dirección completa y el CTA primario sin scroll, y la
+ * tabla de horarios queda inmediatamente después. La foto de portada va después
+ * de esos datos en el orden del documento: reserva su espacio con el
+ * `width`/`height` reales del recorte y no los desplaza.
+ *
+ * La cabecera, el pie y el salto al contenido no viven acá: son el shell
+ * compartido de `src/styles/shell.css` (B3), que cargan todas las páginas.
+ *
+ * Ningún color literal: los tonos salen de tokens.css. Tampoco hay animación
+ * fuera del revelado de los destacados, que vive al final del archivo dentro de
+ * `prefers-reduced-motion: no-preference`. La portada no se anima (S13).
+ */
+
+.hero,
+.horario,
+.destacados,
+.lugar {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+/* Primer bloque: una columna en celular, dos desde tablet horizontal. */
+.hero {
+  padding-block: var(--espacio-lg);
+  padding-inline: var(--espacio-lg);
+}
+
+.hero__in {
+  display: grid;
+  gap: var(--espacio-lg);
+  align-items: start;
+}
+
+.hero__copia {
+  display: grid;
+  gap: var(--espacio-md);
+}
+
+.hero h1 {
+  max-inline-size: 22ch;
+}
+
+.hero__respuesta {
+  color: var(--color-texto-tenue);
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-sm);
+}
+
+.hero__datos {
+  display: grid;
+  gap: var(--espacio-xs);
+  align-content: start;
+}
+
+.hero__direccion {
+  color: var(--color-texto-tenue);
+  font-style: normal;
+}
+
+/*
+ * Portada de S24: ocupa el ancho de su contenedor —el `sizes="100vw"` del
+ * componente es el techo— y reserva la proporción real del recorte (980 × 588)
+ * con el `width`/`height` que emite `astro:assets`, así que no hay salto de
+ * layout cuando la imagen llega. Sin sombra, sin transición y sin recorte.
+ */
+.hero__foto {
+  margin: 0;
+}
+
+.hero__foto img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radio);
+  background-color: var(--color-borde);
+}
+
+/* Badge de estado (S6/S7): oculto hasta que el script lo completa. */
+.estado {
+  width: fit-content;
+  padding: var(--espacio-xs) var(--espacio-sm);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  color: var(--color-texto);
+  font-size: var(--texto-chico);
+  font-weight: 600;
+}
+
+.estado[hidden] {
+  display: none;
+}
+
+.horario {
+  padding-block: var(--espacio-lg);
+  padding-inline: var(--espacio-lg);
+  border-block-start: 1px solid var(--color-borde);
+}
+
+.horario__tabla {
+  display: grid;
+  gap: var(--espacio-sm);
+  max-inline-size: 34rem;
+  margin-block: var(--espacio-md);
+}
+
+.horario__fila {
+  display: grid;
+  gap: var(--espacio-xs) var(--espacio-md);
+  padding-block-end: var(--espacio-xs);
+  border-block-end: 1px solid var(--color-borde);
+}
+
+.horario__dias {
+  font-weight: 600;
+}
+
+.horario__horas {
+  margin-inline: 0;
+  color: var(--color-texto-tenue);
+}
+
+.horario__aviso {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-chico);
+}
+
+.destacados {
+  padding-block: var(--espacio-xl);
+  padding-inline: var(--espacio-lg);
+  border-block-start: 1px solid var(--color-borde);
+}
+
+.destacados__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--espacio-md);
+  margin-block: var(--espacio-md);
+  padding: 0;
+  list-style: none;
+}
+
+.destacados__plato {
+  display: grid;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-md);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.destacados__nombre {
+  font-size: var(--texto-titulo-3);
+}
+
+.destacados__precio {
+  color: var(--color-acento);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.destacados__vigencia {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-chico);
+}
+
+.lugar {
+  padding-block: var(--espacio-xl);
+  padding-inline: var(--espacio-lg);
+  border-block-start: 1px solid var(--color-borde);
+}
+
+.lugar__in {
+  display: grid;
+  gap: var(--espacio-lg);
+}
+
+.lugar__copia {
+  display: grid;
+  gap: var(--espacio-sm);
+}
+
+.lugar__ojo {
+  color: var(--color-acento);
+  font-size: var(--texto-chico);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lugar__referencia {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-chico);
+}
+
+@media (min-width: 30rem) {
+  .horario__fila {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .horario__horas {
+    text-align: end;
+  }
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    padding-block: var(--espacio-xl);
+  }
+
+  .hero__in {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--espacio-xl);
+    align-items: end;
+  }
+
+  .hero__foto {
+    grid-column: 1 / -1;
+  }
+
+  .hero__datos {
+    justify-self: end;
+    border-inline-start: 1px solid var(--color-acento);
+    padding-inline-start: var(--espacio-md);
+  }
+
+  .lugar__in {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+  }
+}
+
+/*
+ * Único movimiento del sitio (S13): revelado de los destacados, sin escalonado.
+ * Se activa sólo si el script marcó el documento y el usuario no pidió menos
+ * movimiento. Sin JavaScript o con movimiento reducido no se oculta nada.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-revelar] .destacados__plato:not([data-visible]) {
+    opacity: 0;
+    transition: opacity 400ms ease-out;
+  }
+
+  [data-revelar] .destacados__plato[data-visible] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destacados__plato {
+    opacity: 1;
+    transition: none;
+  }
+}

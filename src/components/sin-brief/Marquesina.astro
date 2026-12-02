@@ -1,0 +1,26 @@
+---
+/**
+ * Marquesina de platos con precio. Pura CSS: la lista se duplica (la copia va
+ * con `aria-hidden`) y se desplaza en bucle. Con movimiento reducido queda
+ * quieta y envuelve en varias líneas.
+ */
+import { formatearPrecio } from '../../lib/destacados.ts';
+import { precioDe } from '../../lib/fotos-platos.ts';
+
+interface Props { frases?: string[]; invertida?: boolean }
+const { frases, invertida = false } = Astro.props;
+const NOMBRES = ['Tomahawk', 'Punta de anca', 'Rib eye', 'New York', 'Porter house', 'Bluecheese steak', 'Salmón pasión', 'Brangus', 'Casaguas'];
+const platos = NOMBRES.map((nombre) => ({ nombre, precio: formatearPrecio(precioDe(nombre)) }));
+---
+
+<section class:list={['sb-marquesina', { 'sb-marquesina--inv': invertida }]} aria-label={frases ? 'Brangus Campestre' : 'Algunos platos de la carta y su precio'}>
+  <div class="sb-marquesina__pista">
+    {[false, true].map((copia) => (
+      <ul aria-hidden={copia ? 'true' : undefined}>
+        {frases
+          ? frases.map((f) => <li><span>{f}</span></li>)
+          : platos.map((p) => <li><span data-plato={copia ? undefined : ''}>{p.nombre}</span> <b>{p.precio}</b></li>)}
+      </ul>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,61 @@
+---
+/**
+ * Home · variante sin brief (mismo stack: Astro estático, CSS propio).
+ *
+ * Rompe a propósito: movimiento atado al scroll, islas de JS para la vitrina
+ * fijada, el parallax y el botón magnético, copy con voz propia y paleta de
+ * brasa viva. Mantiene: datos de restaurante.json y carta.json, `<h1>` con
+ * producto y ciudad, JSON-LD, carta en HTML sin JS, foco visible y
+ * `prefers-reduced-motion`.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/sin-brief.css';
+import '../styles/sin-brief-ajustes.css';
+import datos from '../data/restaurante.json';
+import { validarRestaurante } from '../lib/esquema';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/sin-brief/CabeceraSB.astro';
+import BarraAcciones from '../components/sin-brief/BarraAcciones.astro';
+import Separador from '../components/sin-brief/Separador.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Pie from '../components/sin-brief/PieSB.astro';
+import Hero from '../components/sin-brief/Hero.astro';
+import Marquesina from '../components/sin-brief/Marquesina.astro';
+import Vitrina from '../components/sin-brief/Vitrina.astro';
+import HorarioHoy from '../components/sin-brief/HorarioHoy.astro';
+import Resenas from '../components/sin-brief/Resenas.astro';
+import Lugar from '../components/sin-brief/Lugar.astro';
+import BurgerMaster from '../components/sin-brief/BurgerMaster.astro';
+
+const restaurante = validarRestaurante(datos);
+const titulo = `${restaurante.nombre} · Parrilla en ${restaurante.ciudad.nombre}`;
+const descripcion = `Carne a la parrilla en ${restaurante.ciudad.nombre}, ${restaurante.ciudad.departamento}. Horarios, cómo llegar y reservas por WhatsApp en ${restaurante.nombre}.`;
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <JsonLd slot="head" restaurante={restaurante} />
+  <div class="sb">
+    <Cabecera restaurante={restaurante} />
+    <main id="contenido">
+      <Hero restaurante={restaurante} />
+      <Marquesina />
+      <Vitrina />
+      <Separador />
+      <BurgerMaster />
+      <Separador />
+      <HorarioHoy horarios={restaurante.horarios} />
+      <Separador />
+      <Resenas />
+      <Separador />
+      <Lugar restaurante={restaurante} />
+      <Separador />
+    </main>
+    <Pie restaurante={restaurante} />
+    <BarraAcciones />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/islas/cargador.ts';
+</script>

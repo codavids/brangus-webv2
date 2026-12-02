@@ -1,0 +1,70 @@
+---
+/**
+ * JSON-LD `Restaurant` del home (S16).
+ *
+ * Se arma en el build con `restaurante.json`: nombre, teléfono, dirección
+ * oficial, coordenadas, los tres bloques de horario, Instagram y la ficha de
+ * Google Maps. La dirección estructurada sale de `direccionEstructurada`, así
+ * que la referencia «al lado del barrio…» nunca entra acá (S3).
+ *
+ * Lo que S16 deja afuera y este componente no agrega: `priceRange` (no hay
+ * fuente autorizada), `hasMenu`/`menu` (llegan con `/carta`), `alternateName`
+ * (S2 retira el nombre anterior) y cualquier estado de apertura en vivo (S7).
+ * Tampoco hay calificación ni reseñas: las 146 viven en la ficha anterior.
+ *
+ * `is:inline` mantiene el bloque en el documento tal como se genera: no es
+ * JavaScript del navegador y no entra en el presupuesto de S22.
+ */
+import { direccionEstructurada } from '../lib/esquema.ts';
+import type { Restaurante } from '../lib/esquema.ts';
+
+interface Props {
+  restaurante: Restaurante;
+}
+
+const { restaurante } = Astro.props;
+
+/** Nombres de día que usa schema.org para `dayOfWeek`. */
+const DIAS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+// S16 fija el valor de `servesCuisine` y es el único texto de negocio que no
+// vive en `restaurante.json`.
+const COCINA = 'Carnes a la parrilla';
+
+const origen = Astro.site ?? new URL(Astro.url.origin);
+
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  '@id': new URL('/#restaurante', origen).href,
+  name: restaurante.nombre,
+  url: new URL('/', origen).href,
+  image: new URL('/og-brangus.jpg', origen).href,
+  menu: new URL('/carta/', origen).href,
+  acceptsReservations: true,
+  telephone: restaurante.telefono,
+  address: {
+    '@type': 'PostalAddress',
+    ...direccionEstructurada(restaurante),
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: restaurante.coordenadas.latitud,
+    longitude: restaurante.coordenadas.longitud,
+  },
+  hasMap: restaurante.mapa.url,
+  openingHoursSpecification: restaurante.horarios.map((bloque) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: bloque.dias.map((dia) => `https://schema.org/${DIAS[dia - 1]}`),
+    opens: bloque.apertura,
+    closes: bloque.cierre,
+  })),
+  sameAs: [restaurante.instagram],
+  servesCuisine: COCINA,
+};
+
+// `<` escapado: ni un dato futuro con esa forma puede cerrar el bloque.
+const serializado = JSON.stringify(datos, null, 2).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" is:inline set:html={serializado} />

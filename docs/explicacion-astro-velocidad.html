@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por qué Astro y por qué 200 KB — Brangus Campestre</title>
+<style>
+  :root{
+    --carbon:#100E0C; --carbon-2:#191512; --carbon-3:#221D18;
+    --crema:#F7F2EA; --crema-tenue:#C6B9A8; --crema-muda:#8D8073;
+    --brasa:#D06B36; --brasa-suave:#E08A5C; --accion:#1B7A4B; --rojo:#B4462F;
+    --linea:#2E2823; --radio:2px;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--carbon);color:var(--crema);font-family:var(--sans);
+    line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+  .hoja{max-width:60rem;margin:0 auto;padding:0 1.5rem 6rem}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.1;margin:0}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:1.25rem}
+  h2{font-size:clamp(1.5rem,3.2vw,2.2rem);margin-bottom:.5rem}
+  h3{font-size:1.15rem;margin-bottom:.35rem}
+  p{margin:0 0 1rem}
+  a{color:var(--brasa-suave)}
+  .ojo{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brasa-suave);
+    font-weight:600;margin:0 0 1rem}
+  .seccion{padding-top:4rem;border-top:1px solid var(--linea);margin-top:4rem}
+  .seccion:first-of-type{border-top:0;margin-top:0}
+  .entrada{color:var(--crema-tenue);max-width:46rem}
+  .cifra{font-family:var(--serif);color:var(--brasa-suave)}
+  .una-frase{margin-top:1.5rem;padding:.9rem 1.1rem;border-left:2px solid var(--brasa);
+    background:var(--carbon-2);color:var(--crema);font-size:.95rem}
+  .una-frase b{color:var(--brasa-suave);font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.92rem}
+  th,td{text-align:left;padding:.65rem .6rem;border-bottom:1px solid var(--linea);vertical-align:top}
+  th{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crema-muda);font-weight:600}
+  td.si{color:#3FC483} td.no{color:var(--rojo)}
+  .tarjetas{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:1.5rem 0}
+  .tarjeta{background:var(--carbon-2);border:1px solid var(--linea);padding:1.25rem 1.2rem}
+  .tarjeta .valor{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--crema);display:block;margin-bottom:.4rem}
+  .tarjeta .etiqueta{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--crema-muda)}
+  .tarjeta .nota{font-size:.88rem;color:var(--crema-tenue);margin:.5rem 0 0}
+  /* barras */
+  .barras{margin:1.75rem 0}
+  .barra{display:grid;grid-template-columns:11rem 1fr 5.5rem;align-items:center;gap:.9rem;margin-bottom:.85rem}
+  .barra__nombre{font-size:.88rem;color:var(--crema-tenue)}
+  .barra__pista{background:var(--carbon-3);height:1.9rem;position:relative;border-radius:var(--radio);overflow:hidden}
+  .barra__relleno{height:100%;display:flex;align-items:center;padding-left:.6rem;
+    font-size:.74rem;font-weight:600;color:#0B0908;white-space:nowrap}
+  .barra__valor{font-family:var(--serif);font-size:1rem;text-align:right;color:var(--crema)}
+  .r-ok{background:#3FC483} .r-medio{background:var(--brasa-suave)} .r-malo{background:var(--rojo)}
+  @media(max-width:40rem){
+    .barra{grid-template-columns:1fr;gap:.35rem}
+    .barra__valor{text-align:left}
+  }
+  /* lectores */
+  .lectores{display:grid;gap:1px;background:var(--linea);margin:1.75rem 0;
+    grid-template-columns:1fr 1fr 1fr}
+  .lector{background:var(--carbon-2);padding:1rem}
+  .lector h3{font-family:var(--sans);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--crema-muda);margin-bottom:.6rem}
+  .lector p{font-size:.88rem;margin:0 0 .5rem;color:var(--crema-tenue)}
+  .lector .marca{font-size:1.4rem;line-height:1}
+  .lector .marca.si{color:#3FC483} .lector .marca.no{color:var(--rojo)}
+  @media(max-width:44rem){.lectores{grid-template-columns:1fr}}
+  .aviso{background:#1D1512;border:1px solid #4A2A20;padding:1.1rem 1.2rem;margin:1.5rem 0}
+  .aviso h3{font-family:var(--sans);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--brasa-suave);margin-bottom:.5rem}
+  .pie-doc{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+    font-size:.82rem;color:var(--crema-muda);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+  code{background:var(--carbon-3);padding:.1rem .35rem;border-radius:2px;font-size:.88em}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+  <header style="padding-top:4rem">
+    <p class="ojo">Documento de decisión técnica</p>
+    <h1>Por qué <span class="cifra">Astro</span> y por qué <span class="cifra">200 KB</span></h1>
+    <p class="entrada">Este documento explica, con números medidos en este proyecto, por qué el sitio
+      se construyó con Astro en lugar de una plantilla animada o un framework de aplicación, y qué
+      significa exactamente el presupuesto de 200 kilobytes. Está escrito para leerse en una reunión.</p>
+    <p class="entrada" style="font-size:.9rem;color:var(--crema-muda)">Y una demostración en sí mismo:
+      esta página no carga JavaScript, ni fuentes remotas, ni imágenes. Es un solo archivo.</p>
+  </header>
+
+  <section class="seccion">
+    <h2>1 · «Rápido» no es una sensación: son tres números</h2>
+    <p class="entrada">Google mide la experiencia del visitante con tres métricas. Las tres tienen
+      umbrales públicos, y una de ellas pondera en el posicionamiento local.</p>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <span class="valor">LCP</span>
+        <span class="etiqueta">Cuánto tarda en verse lo principal</span>
+        <p class="nota">Bueno ≤ 2,5 s · Malo &gt; 4 s. En un restaurante: el tiempo hasta que se ve
+          la foto y el nombre.</p>
+      </div>
+      <div class="tarjeta">
+        <span class="valor">CLS</span>
+        <span class="etiqueta">Cuánto salta el contenido</span>
+        <p class="nota">Bueno ≤ 0,1. Es lo que pasa cuando la página se reacomoda y tocás «Reservar»
+          justo cuando se movió.</p>
+      </div>
+      <div class="tarjeta">
+        <span class="valor">INP</span>
+        <span class="etiqueta">Cuánto tarda en responder</span>
+        <p class="nota">Bueno ≤ 200 ms. Si tocás un botón y tarda, el visitante cree que no funcionó.</p>
+      </div>
+    </div>
+    <div class="una-frase"><b>En una frase:</b> «rápido» acá significa que la página se ve en menos de
+      2,5 segundos, no se mueve sola y responde al toque.</div>
+  </section>
+
+  <section class="seccion">
+    <h2>2 · La cuenta del peso</h2>
+    <p class="entrada">Cada kilobyte que la página necesita para verse es tiempo que el visitante
+      espera. En una conexión móvil real en Villavicencio, un megabyte son varios segundos. Esta es
+      la comparación de lo que baja el navegador antes del primer contenido:</p>
+
+    <div class="barras">
+      <div class="barra">
+        <span class="barra__nombre">Este sitio (medido)</span>
+        <div class="barra__pista"><div class="barra__relleno r-ok" style="width:8%">160 KB</div></div>
+        <span class="barra__valor">1,6 s</span>
+      </div>
+      <div class="barra">
+        <span class="barra__nombre">Landing en React</span>
+        <div class="barra__pista"><div class="barra__relleno r-medio" style="width:30%">600 KB</div></div>
+        <span class="barra__valor">3,4 s</span>
+      </div>
+      <div class="barra">
+        <span class="barra__nombre">Plantilla animada</span>
+        <div class="barra__pista"><div class="barra__relleno r-malo" style="width:100%">3,2 MB</div></div>
+        <span class="barra__valor">7,8 s</span>
+      </div>
+    </div>
+    <p style="font-size:.85rem;color:var(--crema-muda)">Los dos rangos de la derecha son estimaciones
+      típicas del rubro, no mediciones de este proyecto. La primera fila es nuestra y está medida con
+      Lighthouse en perfil móvil.</p>
+
+    <div class="tarjetas">
+      <div class="tarjeta"><span class="valor">16,8</span><span class="etiqueta">KB de HTML</span></div>
+      <div class="tarjeta"><span class="valor">9,1</span><span class="etiqueta">KB de CSS</span></div>
+      <div class="tarjeta"><span class="valor">84,9</span><span class="etiqueta">KB de tipografías</span></div>
+      <div class="tarjeta"><span class="valor">2,0</span><span class="etiqueta">KB de JavaScript</span></div>
+    </div>
+
+    <div class="una-frase"><b>En una frase:</b> la página entera, con su tipografía y su foto, pesa
+      menos que una sola imagen que otras webs usan de fondo.</div>
+  </section>
+
+  <section class="seccion">
+    <h2>3 · ¿Y si pesa más de 200 KB? Qué pasa exactamente</h2>
+    <p class="entrada">Nada explota. No hay una multa ni un error. Lo que pasa es que se paga en
+      tres monedas distintas, y las tres son del restaurante.</p>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3>Se pierde gente antes de ver nada</h3>
+        <p class="nota">Un estudio de Google de 2017 encontró que más de la mitad de los visitantes
+          móviles abandona una página que tarda más de 3 segundos. A 4 segundos, ese abandono crece.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Baja en el buscador</h3>
+        <p class="nota">La velocidad es un criterio de posicionamiento, y el LCP forma parte de los
+          Core Web Vitals. Para un restaurante que compite por «dónde comer carne en Villavicencio»,
+          es competir con lastre.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Los asistentes de IA no la leen</h3>
+        <p class="nota">Un asistente que tiene que esperar 8 segundos para leer una página,
+          simplemente no la usa, y cita al competidor que respondió rápido.</p>
+      </div>
+    </div>
+
+    <div class="aviso">
+      <h3>La parte honesta</h3>
+      <p>200 KB es un <b>presupuesto para la primera pantalla</b>, no una ley de la física. Es un
+        número que elegimos porque deja margen para cumplir los 2,5 segundos en una conexión mala.
+        Si mañana el cliente pide un video de fondo, no se rompe nada: se decide qué se cambia a
+        cambio. Lo que no se puede es creer que el peso es gratis.</p>
+    </div>
+    <div class="una-frase"><b>En una frase:</b> pasarse del presupuesto no rompe la página, rompe la
+      cantidad de gente que llega a verla.</div>
+  </section>
+
+  <section class="seccion">
+    <h2>4 · El punto que casi nadie tiene en cuenta: quién lee la página</h2>
+    <p class="entrada">El visitante humano no es el único. Cuando alguien pregunta «¿dónde como carne
+      en Villavicencio?» a Google, a Siri o a ChatGPT, hay tres lectores distintos intentando entender
+      el sitio. Y no todos ejecutan JavaScript.</p>
+
+    <table>
+      <thead>
+        <tr><th>Quién lee</th><th>Qué hace</th><th>¿Ejecuta JavaScript?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>El visitante</b></td>
+          <td>Abre la página y decide en segundos</td>
+          <td class="no">Sí, pero si tarda se va</td>
+        </tr>
+        <tr>
+          <td><b>Googlebot</b></td>
+          <td>Indexa el contenido. Puede renderizar, pero en una cola aparte y con retraso</td>
+          <td>Parcial: mejor no depender de él</td>
+        </tr>
+        <tr>
+          <td><b>Asistentes de voz y respuestas</b></td>
+          <td>Extraen frases cortas: horario, dirección, si está abierto</td>
+          <td class="no">Casi nunca</td>
+        </tr>
+        <tr>
+          <td><b>Rastreadores de IA</b> (ChatGPT, Claude, Perplexity)</td>
+          <td>Leen el HTML para poder citar precios, horarios y platos</td>
+          <td class="no">La mayoría, no</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="aviso">
+      <h3>La consecuencia práctica</h3>
+      <p>Si la carta de un restaurante se pinta con JavaScript en el navegador, el HTML que llega
+        dice «cargando» y nada más. El visitante con buena señal la ve igual. <b>El asistente de IA
+        no.</b> Y cuando alguien pregunta por un plato o un precio, el asistente responde con la web
+        que sí pudo leer.</p>
+    </div>
+    <div class="una-frase"><b>En una frase:</b> no alcanza con que la página se vea: tiene que poder
+      ser leída por máquinas que no ejecutan JavaScript.</div>
+  </section>
+
+  <section class="seccion">
+    <h2>5 · Por qué Astro, entonces</h2>
+    <p class="entrada">Astro hace una cosa que el resto no hace por defecto: <b>genera el HTML
+      completo en el momento de construir el sitio</b> y no manda JavaScript para dibujar el
+      contenido. El resultado es que la carta, los precios, la dirección y el horario ya están en el
+      archivo cuando el navegador lo recibe.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Opción</th><th>Contenido en el HTML</th><th>JS de entrada</th>
+          <th>SEO / AEO / GEO</th><th>Mantenimiento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Astro</b><br><span style="color:var(--crema-muda);font-size:.85rem">lo que usamos</span></td>
+          <td class="si">Sí, completo, por defecto</td>
+          <td class="si">2 KB</td>
+          <td class="si">Los cuatro lectores leen todo</td>
+          <td class="si">Sin plugins, sin base de datos</td>
+        </tr>
+        <tr>
+          <td><b>React / Vue en SPA</b><br><span style="color:var(--crema-muda);font-size:.85rem">Next, Nuxt sin configurar</span></td>
+          <td class="no">Parcial: el cliente lo arma</td>
+          <td class="no">200 KB o más</td>
+          <td class="no">Depende del renderizado</td>
+          <td>Mucho ecosistema, mucha rotación</td>
+        </tr>
+        <tr>
+          <td><b>WordPress / Wix con plantilla</b></td>
+          <td class="si">Sí, lo arma el servidor</td>
+          <td class="no">1 a 3 MB con plugins</td>
+          <td>Bueno en texto, flojo en datos estructurados</td>
+          <td class="no">Plugins que se rompen y se actualizan</td>
+        </tr>
+        <tr>
+          <td><b>Plantilla animada</b><br><span style="color:var(--crema-muda);font-size:.85rem">los «motion sites»</span></td>
+          <td class="no">Casi siempre en JavaScript</td>
+          <td class="no">500 KB a 3 MB</td>
+          <td class="no">El rastreador de IA no lee los precios</td>
+          <td class="no">Se reemplaza, no se mantiene</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="entrada">Hay una aclaración honesta: <b>WordPress también entrega HTML del servidor</b>.
+      Su problema no es cómo renderiza, es el peso de las plantillas y el mantenimiento de plugins.
+      Y <b>Next.js puede ser rapidísimo</b> si se configura con generación estática: su costo es el
+      JavaScript de base que arrastra. No elegimos Astro porque las otras sean incapaces. Lo elegimos
+      porque es la única que <b>entrega HTML liviano sin tener que pelear contra el framework</b>.</p>
+
+    <div class="una-frase"><b>En una frase:</b> con Astro el contenido está en el archivo desde el
+      principio; con las otras hay que configurarlo para que eso pase, y se puede olvidar.</div>
+  </section>
+
+  <section class="seccion">
+    <h2>6 · Qué cuesta elegir Astro (la parte que no se suele contar)</h2>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3>No es para aplicaciones</h3>
+        <p class="nota">Si el cliente necesitara un panel, un carrito o cuentas de usuario, Astro
+          sería el lugar equivocado. Para seis páginas de contenido, es el lugar correcto.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Cada efecto se paga aparte</h3>
+        <p class="nota">Una animación con librería se declara explícitamente y se paga en bytes de
+          esa página. Es más trabajo que importar un componente, y por eso mismo nadie mete peso
+          sin darse cuenta.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Menos componentes de adorno</h3>
+        <p class="nota">No hay un catálogo enorme de bloques listos. Cada componente se escribe, y
+          por eso se ve distinto a las otras webs de restaurantes.</p>
+      </div>
+    </div>
+    <div class="una-frase"><b>En una frase:</b> Astro cobra el trabajo de escribir cada pieza a mano,
+      y devuelve una página que carga rápido y no se rompe sola.</div>
+  </section>
+
+  <section class="seccion">
+    <h2>7 · Los números de este proyecto, medidos</h2>
+    <table>
+      <thead><tr><th>Medición</th><th>Resultado</th><th>Límite</th></tr></thead>
+      <tbody>
+        <tr><td>HTML + CSS + fuentes</td><td>108.076 B</td><td>204.800 B</td></tr>
+        <tr><td>JavaScript propio</td><td>2.030 B</td><td>3.072 B</td></tr>
+        <tr><td>Imagen del primer pantallazo</td><td>95.382 B</td><td>153.600 B</td></tr>
+        <tr><td>LCP, tres corridas</td><td>2,03 s · 1,65 s · 1,66 s</td><td>2,5 s</td></tr>
+        <tr><td>CLS</td><td>0,0005 a 0,024</td><td>0,1</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--crema-muda)">Medido con Lighthouse en perfil móvil, caché
+      fría, red 4G simulada y CPU ralentizada 4×.</p>
+  </section>
+
+  <div class="pie-doc">
+    <span>Brangus Campestre · documento de decisión técnica</span>
+    <span>Sin JavaScript · sin fuentes remotas · un solo archivo</span>
+  </div>
+</div>
+</body>
+</html>

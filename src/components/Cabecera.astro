@@ -1,0 +1,72 @@
+---
+/**
+ * Cabecera compartida (B3, N1).
+ *
+ * Muestra la marca y la navegación primaria. Los enlaces no se escriben acá:
+ * salen de `PAGINAS` (`src/lib/rutas.ts`, el orden de N1) filtradas por los
+ * archivos de `src/pages/` que Astro resuelve en el build. Esa es la prueba de
+ * doble sentido de B1: una ruta generada se enlaza, una que no existe no se
+ * ofrece, y una página nueva aparece sola en su lugar sin tocar este archivo
+ * (T2–T6).
+ *
+ * La página actual queda visible en la navegación como texto con
+ * `aria-current="page"`, nunca como enlace a sí misma (N1). Es HTML puro: sin
+ * `<script>`, sin hidratación y sin `tabindex`, así que con JavaScript apagado
+ * los enlaces se recorren con Tab en el orden del documento.
+ *
+ * `secciones` publica los enlaces internos de la página actual —el home usa
+ * «Horario» y «El lugar»— en un segundo `nav` con su propio nombre accesible.
+ */
+import { paginasDisponibles, rutaNormalizada } from '../lib/rutas.ts';
+import { enlaceWhatsapp } from '../lib/whatsapp.ts';
+import type { Restaurante } from '../lib/esquema.ts';
+
+interface Seccion {
+  href: string;
+  etiqueta: string;
+}
+
+interface Props {
+  restaurante: Restaurante;
+  /** Enlaces a secciones de esta página; nunca a páginas del sitio. */
+  secciones?: readonly Seccion[];
+  /** Nombre accesible del `nav` de secciones. */
+  etiquetaSecciones?: string;
+}
+
+const { restaurante, secciones = [], etiquetaSecciones = 'En esta página' } = Astro.props;
+
+// El CTA de la cabecera es el mismo en las seis páginas: la conversión del sitio
+// no depende de en qué página esté el visitante. Sin JavaScript y sin estado.
+const reserva = enlaceWhatsapp(restaurante.whatsapp);
+
+// Autodiscovery en el build: la cabecera no declara qué páginas existen.
+const archivos = Object.keys(import.meta.glob('../pages/*.astro'));
+const paginas = paginasDisponibles(archivos);
+const actual = rutaNormalizada(Astro.url.pathname);
+---
+
+<header class="cabecera">
+  <a class="cabecera__marca" data-marca href="/">{restaurante.nombre}</a>
+  <nav class="cabecera__nav" aria-label="Principal">
+    {
+      paginas.map((pagina) =>
+        pagina.ruta === actual ? (
+          <span class="cabecera__actual" aria-current="page">{pagina.etiqueta}</span>
+        ) : (
+          <a href={pagina.ruta}>{pagina.etiqueta}</a>
+        ),
+      )
+    }
+  </nav>
+  <a class="cabecera__cta" href={reserva} data-variante="primario">Reservar</a>
+  {
+    secciones.length > 0 && (
+      <nav class="cabecera__nav" aria-label={etiquetaSecciones}>
+        {secciones.map((seccion) => (
+          <a href={seccion.href}>{seccion.etiqueta}</a>
+        ))}
+      </nav>
+    )
+  }
+</header>

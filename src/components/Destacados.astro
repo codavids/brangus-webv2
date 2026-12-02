@@ -1,0 +1,42 @@
+---
+/**
+ * Platos destacados del home (S9, S20).
+ *
+ * Nombre y precio salen de `destacados.json`, que marca la selección como vista
+ * previa local. El nombre de cada plato va envuelto en `data-plato`: es el
+ * marcador con el que el auditor de S2 distingue el nombre de un plato del
+ * nombre de la marca.
+ */
+import { formatearPrecio, textoDeVigencia, validarDestacados } from '../lib/destacados';
+import datos from '../data/destacados.json';
+
+const destacados = validarDestacados(datos);
+---
+
+<section class="destacados" aria-labelledby="destacados-titulo">
+  <h2 id="destacados-titulo">Destacados de la carta</h2>
+  {
+    /*
+     * S13: el único movimiento del sitio es este revelado, sin escalonado. El
+     * script se ejecuta durante el parseo, antes de que existan las tarjetas,
+     * así que no hay parpadeo: marca el documento y, al terminar el parseo,
+     * observa cada tarjeta. Sin `IntersectionObserver`, con movimiento reducido
+     * o con JavaScript apagado no se marca nada y todo el contenido queda
+     * visible de entrada. Minificado a mano para quedar por debajo de 1 KB.
+     */
+  }
+  <script is:inline>
+    (() => {const I = window.IntersectionObserver;if (!I || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;document.documentElement.setAttribute('data-revelar', 'si');addEventListener('DOMContentLoaded', () => {const o = new I((entradas) => {for (const e of entradas) if (e.isIntersecting) {e.target.setAttribute('data-visible', '');o.unobserve(e.target);}});for (const plato of document.querySelectorAll('.destacados__plato')) o.observe(plato);});})();
+  </script>
+  <ul class="destacados__lista">
+    {
+      destacados.platos.map((plato) => (
+        <li class="destacados__plato">
+          <h3 class="destacados__nombre"><span data-plato>{plato.nombre}</span></h3>
+          <p class="destacados__precio">{formatearPrecio(plato.precio)}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="destacados__vigencia">{textoDeVigencia(destacados)}</p>
+</section>

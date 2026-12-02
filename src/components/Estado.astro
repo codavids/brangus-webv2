@@ -1,0 +1,41 @@
+---
+/**
+ * Badge del estado de apertura (S6, S7, S10).
+ *
+ * Nace con `hidden` y sin texto: el estado no se publica en el marcado. El
+ * script del componente recibe los horarios ya presentes en el HTML
+ * (`data-horarios`), calcula el estado localmente con `estadoDeApertura` y
+ * recién entonces muestra el texto. No hay `fetch`, ni hidratación de contenido
+ * editorial: la única excepción declarada de S10.
+ *
+ * Si no hay dato (día sin horario o próxima apertura desconocida) el badge
+ * queda oculto: nunca muestra «Cerrado» por falta de dato (S6).
+ */
+import type { BloqueHorario } from '../lib/esquema.ts';
+
+interface Props {
+  horarios: readonly BloqueHorario[];
+}
+
+const { horarios } = Astro.props;
+---
+
+<p class="estado" data-estado data-horarios={JSON.stringify(horarios)} hidden></p>
+
+<script>
+  import { estadoDeApertura } from '../lib/estado.ts';
+
+  // Todos los indicadores de la página, y se repinta cada minuto y al volver a
+  // la pestaña: quien deja la página abierta no lee «Abierto» después del cierre.
+  const pintar = (): void => {
+    for (const badge of document.querySelectorAll<HTMLElement>('[data-estado]')) {
+      const horarios = JSON.parse(badge.dataset.horarios ?? '[]');
+      const { texto } = estadoDeApertura(new Date(), horarios);
+      badge.hidden = texto === null;
+      if (texto !== null) badge.textContent = texto;
+    }
+  };
+  pintar();
+  setInterval(pintar, 60_000);
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && pintar());
+</script>

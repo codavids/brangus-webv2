@@ -1,0 +1,73 @@
+---
+/**
+ * Cabecera · variante sin brief.
+ *
+ * Escritorio: logo, cinco enlaces y el botón de acción.
+ * Celular: logo, botón de acción y «Menú», que abre un panel a pantalla
+ * completa con el API nativo `popover` (sin JavaScript): enlaces grandes,
+ * las tres acciones (WhatsApp, llamar, mapa) y el horario.
+ *
+ * En /eventos el botón de acción cambia a «Cotizar evento» (WhatsApp 313).
+ */
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo-brangus-sin-circulo.png';
+import { paginasDisponibles, rutaNormalizada } from '../../lib/rutas.ts';
+import { formatearRangoHorario } from '../../lib/esquema.ts';
+import type { Restaurante } from '../../lib/esquema.ts';
+import { contacto } from '../../lib/contacto.ts';
+
+interface Props {
+  restaurante: Restaurante;
+}
+const { restaurante } = Astro.props;
+const archivos = Object.keys(import.meta.glob('../../pages/*.astro'));
+const paginas = paginasDisponibles(archivos).filter((p) => p.ruta !== '/');
+const actual = rutaNormalizada(Astro.url.pathname);
+const enEventos = actual === '/eventos';
+const cta = enEventos
+  ? { href: contacto.eventos.whatsapp(), texto: 'Cotizar evento' }
+  : { href: contacto.reservas.whatsapp(), texto: 'Reservar' };
+---
+
+<header class="sb-cab">
+  <a class="sb-cab__marca" href="/" aria-label={`${restaurante.nombre}, inicio`}>
+    <Image class="sb-cab__logo" src={logo} alt="" width={84} height={48} densities={[1, 2]} loading="eager" />
+    <span>{restaurante.nombre}</span>
+  </a>
+  <nav class="sb-cab__nav" aria-label="Principal">
+    {
+      paginas.map((p) =>
+        p.ruta === actual ? (
+          <span aria-current="page">{p.etiqueta}</span>
+        ) : (
+          <a href={p.ruta === '/' ? '/' : `${p.ruta}/`}>{p.etiqueta}</a>
+        ),
+      )
+    }
+  </nav>
+  <a class="sb-cab__cta" href={cta.href}>{cta.texto}</a>
+  <button class="sb-cab__menu" type="button" popovertarget="sb-menu" aria-label="Abrir el menú">
+    <span aria-hidden="true"></span>Menú
+  </button>
+</header>
+
+<div id="sb-menu" class="sb-menu" popover>
+  <div class="sb-menu__cabeza">
+    <p class="sb-ojo">Brangus Campestre · Villavicencio</p>
+    <button type="button" class="sb-menu__cerrar" popovertarget="sb-menu" popovertargetaction="hide" aria-label="Cerrar el menú">✕</button>
+  </div>
+  <nav aria-label="Menú del sitio">
+    <ul class="sb-menu__lista">
+      <li><a href="/" aria-current={actual === '/' ? 'page' : undefined}>Inicio</a></li>
+      {paginas.map((p) => <li><a href={p.ruta === '/' ? '/' : `${p.ruta}/`} aria-current={p.ruta === actual ? 'page' : undefined}>{p.etiqueta}</a></li>)}
+    </ul>
+  </nav>
+  <div class="sb-menu__acciones">
+    <a class="sb-boton sb-boton--lleno" href={contacto.reservas.whatsapp()}>Reservar por WhatsApp</a>
+    <a class="sb-boton" href={contacto.reservas.tel}>Llamar · {contacto.reservas.numero}</a>
+    <a class="sb-boton" href={contacto.mapa}>Cómo llegar</a>
+  </div>
+  <dl class="sb-menu__horario">
+    {restaurante.horarios.map((b) => <div><dt>{b.etiqueta}</dt><dd>{formatearRangoHorario(b)}</dd></div>)}
+  </dl>
+</div>

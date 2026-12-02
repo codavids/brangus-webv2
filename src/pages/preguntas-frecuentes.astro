@@ -1,0 +1,179 @@
+---
+/**
+ * Preguntas frecuentes (F1–F4).
+ *
+ * Sólo se responde lo que sostienen `restaurante.json` y `carta.json`: horario,
+ * cómo reservar, cómo llegar, menú infantil y grupos. Cada respuesta empieza
+ * por la respuesta —la marca `data-respuesta-directa` conserva esa primera
+ * frase— y termina en una sola acción del sitio: carta, reservas o contacto
+ * (F4). El FAQPage se arma de la misma lista que el HTML, así que las dos
+ * versiones no pueden separarse (F3).
+ *
+ * Parqueadero: el dueño del sitio confirmó el 29 de noviembre de 2026 que el
+ * restaurante tiene parqueadero para clientes. Se responde «sí» y entra al FAQPage.
+ *
+ * La página no rearma el shell (B3) y no lleva JavaScript propio: es HTML
+ * estático, legible sin JS y citable por un asistente.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/sin-brief.css';
+import '../styles/sin-brief-paginas.css';
+import '../styles/sin-brief-ajustes.css';
+import Marquesina from '../components/sin-brief/Marquesina.astro';
+import CabezaPagina from '../components/sin-brief/CabezaPagina.astro';
+import { contacto } from '../lib/contacto';
+import datos from '../data/restaurante.json';
+import carta from '../data/carta.json';
+import { formatearDireccion, formatearRangoHorario, validarRestaurante } from '../lib/esquema';
+import { CAMPOS_RESERVA } from '../lib/reserva';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/sin-brief/CabeceraSB.astro';
+import BarraAcciones from '../components/sin-brief/BarraAcciones.astro';
+import Separador from '../components/sin-brief/Separador.astro';
+import Pie from '../components/sin-brief/PieSB.astro';
+
+const restaurante = validarRestaurante(datos);
+const direccion = formatearDireccion(restaurante);
+
+const infantil = carta.categorias.find((categoria) => categoria.id === 'menu-infantil');
+if (infantil === undefined) {
+  throw new Error('carta.json: falta la categoría «menu-infantil», que responde F1');
+}
+
+const titulo = `Preguntas frecuentes · ${restaurante.nombre} · ${restaurante.ciudad.nombre}`;
+const descripcion = `Horario, cómo llegar, reservas, menú infantil, eventos y música en ${restaurante.nombre}, ${restaurante.ciudad.nombre}.`;
+
+/** Rango de un bloque por su id: el orden de la fuente no se da por supuesto. */
+function rango(id: string): string {
+  const bloque = restaurante.horarios.find((horario) => horario.id === id);
+  if (bloque === undefined) {
+    throw new Error(`restaurante.json: falta el bloque de horario «${id}», que responde F1`);
+  }
+  return formatearRangoHorario(bloque);
+}
+
+/** «a, b y c»: la lista se arma con los nombres de la fuente, no a mano. */
+function enumerar(items: readonly string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`;
+}
+
+/**
+ * Las tres acciones de F4, con etiqueta única por destino. Dos respuestas que
+ * llevan al mismo lugar lo nombran igual (accesibilidad del enlace).
+ */
+// Cada respuesta termina en la acción que la resuelve, no en «ver contacto».
+const A = {
+  whatsapp: { etiqueta: 'Reservar por WhatsApp', href: contacto.reservas.whatsapp() },
+  preguntar: { etiqueta: 'Preguntar por WhatsApp', href: contacto.reservas.whatsapp('Hola, tengo una pregunta sobre Brangus Campestre.') },
+  eventos: { etiqueta: 'Cotizar por WhatsApp', href: contacto.eventos.whatsapp() },
+  llamar: { etiqueta: `Llamar al ${contacto.reservas.numero}`, href: contacto.reservas.tel },
+  mapa: { etiqueta: 'Abrir en Google Maps', href: contacto.mapa },
+  carta: { etiqueta: 'Ver la carta y precios', href: '/carta/' },
+  infantil: { etiqueta: 'Ver el menú infantil', href: '/carta/#menu-infantil' },
+  reservar: { etiqueta: 'Reservar una mesa', href: '/reservas/' },
+};
+
+interface Pregunta {
+  id: string;
+  pregunta: string;
+  directa: string;
+  detalle: string;
+  acciones: { etiqueta: string; href: string }[];
+  /** Sólo lo confirmado por el restaurante (datos o su Instagram) va al FAQPage. */
+  enLd: boolean;
+}
+
+const temas: { tema: string; preguntas: Pregunta[] }[] = [
+  {
+    tema: 'Antes de venir',
+    preguntas: [
+      { id: 'horario', pregunta: '¿Qué días abren y a qué hora?', directa: `Abrimos los siete días: lunes a jueves de ${rango('lunes-a-jueves')}, viernes y sábado de ${rango('viernes-y-sabado')} y domingo de ${rango('domingo')}`, acciones: [A.llamar, A.preguntar], enLd: true },
+      { id: 'llegar', pregunta: '¿Dónde quedan y cómo llego?', directa: `Estamos en ${direccion}.`, detalle: `${restaurante.referencia}.`, acciones: [A.mapa, A.llamar], enLd: true },
+      { id: 'parqueadero', pregunta: '¿Hay parqueadero?', directa: 'Sí, tenemos parqueadero para clientes.', detalle: 'Llega tranquilo: parqueas en el restaurante.', acciones: [A.mapa], enLd: true },
+    ],
+  },
+  {
+    tema: 'Reservas',
+    preguntas: [
+      { id: 'reservas', pregunta: '¿Cómo reservo una mesa?', directa: `Por WhatsApp al ${contacto.reservas.numero}: dinos ${enumerar(CAMPOS_RESERVA.map((c) => c.etiqueta.toLowerCase()))}.`, detalle: 'Te respondemos y confirmamos tu mesa.', acciones: [A.reservar, A.whatsapp], enLd: true },
+      { id: 'sin-reserva', pregunta: '¿Puedo ir sin reservar?', directa: '¡Claro que sí! No es obligatorio reservar: puedes llegar cuando quieras y te atendemos con gusto.', detalle: 'Si vienes en grupo grande o quieres una mesa en particular, puedes reservar por WhatsApp para tenerla lista.', acciones: [A.whatsapp, A.llamar], enLd: false },
+    ],
+  },
+  {
+    tema: 'Familia, grupos y celebraciones',
+    preguntas: [
+      { id: 'menu-infantil', pregunta: '¿Hay menú para niños?', directa: `Sí: el menú infantil trae ${enumerar(infantil.items.map((plato) => plato.nombre))}.`, detalle: 'Los tres vienen con papa francesa y jugo natural.', acciones: [A.infantil], enLd: true },
+      { id: 'grupos', pregunta: '¿Hacen eventos y reciben grupos?', directa: `Sí. Eventos y grupos se cotizan por WhatsApp al ${contacto.eventos.numero}.`, detalle: 'Cuéntanos cuántas personas, la fecha, la ocasión y si necesitas espacio privado o música.', acciones: [A.eventos, { etiqueta: 'Ver eventos', href: '/eventos/' }], enLd: true },
+      { id: 'musica', pregunta: '¿Hay música?', directa: 'Sí, en Brangus se vive la música llanera.', detalle: 'Si quieres saber si hay música en vivo el día de tu visita o tu evento, pregúntanos.', acciones: [A.preguntar], enLd: true },
+    ],
+  },
+];
+const preguntas = temas.flatMap((t) => t.preguntas);
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntas.filter((p) => p.enLd).map((p) => ({
+    '@type': 'Question',
+    name: p.pregunta,
+    acceptedAnswer: { '@type': 'Answer', text: `${p.directa} ${p.detalle}` },
+  })),
+};
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <div class="sb">
+    <Cabecera restaurante={restaurante} />
+    <main id="contenido">
+      <CabezaPagina tira="preguntas" video={{ src: '/video/preguntas.mp4', poster: '/video/preguntas-poster.webp', etiqueta: 'Las luces bajo el techo de palma' }} ojo="Antes de venir" entrada="Lo que necesitas saber antes de venir.">
+        Preguntas <em>frecuentes</em>
+        <p class="sb-cabeza__acciones" slot="acciones">
+          {temas.map((t) => <a class="sb-boton" href={`#tema-${temas.indexOf(t)}`}>{t.tema}</a>)}
+        </p>
+      </CabezaPagina>
+      <Marquesina frases={["Donde la carne se convierte en experiencia", "Brangus Campestre", "Since 2000", "Espacios que enamoran", "#MeEncantaBrangus", "Restaurante campestre", "Villavicencio"]} />
+      {temas.map((t, ti) => (
+        <>
+          {ti > 0 && <Separador />}
+          <section class="sb-preguntas" id={`tema-${ti}`} aria-labelledby={`tema-${ti}-t`}>
+            <h2 class="sb-preguntas__tema" id={`tema-${ti}-t`}>{t.tema}</h2>
+            {t.preguntas.map((pregunta, i) => (
+              <details class="sb-pregunta" data-pregunta={pregunta.id} open={ti === 0 && i === 0}>
+                <summary>
+                  <h3 class="sb-pregunta__titulo">{pregunta.pregunta}</h3>
+                  <span class="sb-pregunta__signo" aria-hidden="true"></span>
+                </summary>
+                <div class="sb-pregunta__respuesta">
+                  {pregunta.id === 'horario' ? (
+                    <>
+                    <p>Abrimos los siete días.</p>
+                    <dl class="sb-pregunta__horario">
+                      {restaurante.horarios.map((b) => <div><dt>{b.etiqueta}</dt><dd>{formatearRangoHorario(b)}</dd></div>)}
+                    </dl>
+                    </>
+                  ) : (
+                    <p><span data-respuesta-directa>{pregunta.directa}</span> {pregunta.detalle}</p>
+                  )}
+                  {pregunta.id === 'horario' && <p>{pregunta.detalle}</p>}
+                  <p class="sb-pregunta__acciones">
+                    {pregunta.acciones.map((a, k) => <a class:list={['sb-boton', { 'sb-boton--lleno': k === 0 }]} href={a.href}>{a.etiqueta}</a>)}
+                  </p>
+                </div>
+              </details>
+            ))}
+          </section>
+        </>
+      ))}
+      <Separador />
+    </main>
+    <Pie restaurante={restaurante} />
+    <BarraAcciones />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/islas/cargador.ts';
+</script>

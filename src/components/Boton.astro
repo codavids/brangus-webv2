@@ -1,0 +1,82 @@
+---
+/**
+ * Botón del sitio (S5, S14).
+ *
+ * Es un enlace real: `<a href>` sin JavaScript, sin `onclick` y sin hidratar.
+ * Así la reserva por WhatsApp funciona con el JS apagado y el mismo componente
+ * puede recibir `disabled`-free atributos extra (`aria-label`, `rel`) desde la
+ * página que lo usa.
+ *
+ * `variante` sólo cambia el tratamiento visual: `primario` lleva relleno con el
+ * color de acción y `contorno` no lleva fondo. El home usa un único primario en
+ * su primer bloque y deja el resto en contorno (S5).
+ *
+ * Los colores salen de los tokens (S12): acá no se escribe ningún valor.
+ */
+interface Props {
+  href: string;
+  variante?: 'primario' | 'contorno';
+  [atributo: string]: unknown;
+}
+
+const { href, variante = 'primario', ...resto } = Astro.props;
+---
+
+<a class:list={['boton', `boton--${variante}`]} href={href} data-variante={variante} {...resto}>
+  <slot />
+</a>
+
+<style>
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-xs);
+    /* Objetivo de toque de 44 px sin fijar el ancho del texto. */
+    min-block-size: 2.75rem;
+    padding-block: var(--espacio-sm);
+    padding-inline: var(--espacio-lg);
+    border: 1px solid transparent;
+    border-radius: var(--radio-boton, var(--radio));
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-base);
+    font-weight: 600;
+    line-height: var(--interlineado-titulo);
+    text-align: center;
+    text-decoration: none;
+    /* S13: transición sólo para cambios de estado, nunca para animar el layout. */
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+
+  .boton--primario {
+    background-color: var(--color-accion);
+    border-color: var(--color-accion);
+    color: var(--color-texto-sobre-accion);
+  }
+
+  .boton--primario:hover {
+    background-color: color-mix(in oklab, var(--color-accion) 88%, var(--color-carbon));
+    border-color: color-mix(in oklab, var(--color-accion) 88%, var(--color-carbon));
+    color: var(--color-texto-sobre-accion);
+  }
+
+  .boton--contorno {
+    background-color: transparent;
+    border-color: var(--color-borde);
+    color: var(--color-texto);
+  }
+
+  .boton--contorno:hover {
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boton {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+/**
+ * Eventos (E1–E4). Reemplaza a la página «El lugar»: el bloque del home no se
+ * toca y esta página no rearma la cabecera, el pie ni los botones (B3).
+ *
+ * E2 · la descripción del espacio —«Terraza techada con techo de palma, salón
+ * con cava y mesas largas para grupos»— sale del inventario de fotos del
+ * cliente (`src/imagenes.json`): «terraza-mesa-larga-y-plantas», «terraza-
+ * nocturna-luces-calidas» y «salon-mesa-decorada-y-cava» documentan el techo de
+ * palma, la mesa larga y la cava del salón. Es lo único que se afirma del
+ * espacio: no hay capacidad, cantidad de personas, precios, menús ni paquetes
+ * porque ninguna fuente los sostiene (E1, B5).
+ *
+ * Las tres fotos de ambiente son las que ya se publican en «El lugar», con el
+ * mismo `alt` declarado; el arreglo se repite acá porque esta tarea no puede
+ * editar `ElLugar.astro` y `tests/eventos.test.mjs` compara ambos lugares para
+ * que no se separen. La foto del salón con cava acredita la descripción pero no
+ * se publica: es la única toma con el logo encima, y una pieza con logo no es
+ * ambiente del sitio.
+ *
+ * E3 · un solo CTA de WhatsApp, con un mensaje de eventos distinto del de
+ * reservas, más el teléfono. Sin `<form>`: el evento se cierra conversando. El
+ * mensaje se arma con el nombre canónico de `restaurante.json` (B2) y el número
+ * sale del mismo archivo por `enlaceWhatsapp`.
+ *
+ * E4 · `WebPage` con el `Restaurant` enlazado en `about`. Sin `Event`, sin
+ * `capacity`, sin `offers`: no hay dato que los respalde.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/sin-brief.css';
+import '../styles/sin-brief-paginas.css';
+import '../styles/sin-brief-ajustes.css';
+import Marquesina from '../components/sin-brief/Marquesina.astro';
+import FondoAncho from '../components/sin-brief/FondoAncho.astro';
+import CabezaPagina from '../components/sin-brief/CabezaPagina.astro';
+import marca from '../data/marca.json';
+import { contacto } from '../lib/contacto';
+const plantilla = contacto.eventos.whatsapp('Hola, quiero cotizar un evento en Brangus Campestre.\n• Personas: \n• Fecha y hora: \n• Ocasión (cumpleaños, empresa, familia…): \n• ¿Necesitan espacio privado o música?');
+import datos from '../data/restaurante.json';
+import { validarRestaurante } from '../lib/esquema';
+import { enlaceWhatsapp } from '../lib/whatsapp';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/sin-brief/CabeceraSB.astro';
+import BarraAcciones from '../components/sin-brief/BarraAcciones.astro';
+import Separador from '../components/sin-brief/Separador.astro';
+import Pie from '../components/sin-brief/PieSB.astro';
+import { Image } from 'astro:assets';
+import fRomantica from '../assets/eventos/cena-romantica.jpeg';
+import fGradoAtardecer from '../assets/eventos/grado-atardecer.jpeg';
+import fPostre from '../assets/eventos/postre-cumpleanos.jpeg';
+
+const restaurante = validarRestaurante(datos);
+const titulo = `Eventos · ${restaurante.nombre} · ${restaurante.ciudad.nombre}`;
+const descripcion = `Espacio para eventos en ${restaurante.nombre}, ${restaurante.ciudad.nombre}: terraza techada con techo de palma, salón con cava y mesas largas para grupos. Cotiza por WhatsApp.`;
+const telefono = `tel:${restaurante.telefono}`;
+
+// E3 · mensaje propio de eventos: no es el saludo de reservas de S4.
+const mensajeEvento = `Hola, quiero consultar por un evento en ${restaurante.nombre}.`;
+// El restaurante pide cotizar eventos al 313 (Instagram: post y reel con ícono de WhatsApp).
+const evento = enlaceWhatsapp({ numero: marca.telefonoReservas2.replace('+', ''), mensaje: mensajeEvento });
+
+
+
+const sitio = Astro.site;
+if (sitio === undefined) {
+  throw new Error('astro.config.mjs: falta «site», el origen que publica el JSON-LD (E4)');
+}
+const paginaLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: titulo,
+  description: descripcion,
+  url: new URL(Astro.url.pathname, sitio).href,
+  inLanguage: 'es',
+  about: {
+    '@type': 'Restaurant',
+    name: restaurante.nombre,
+    url: new URL('/', sitio).href,
+  },
+  isPartOf: {
+    '@type': 'WebSite',
+    name: restaurante.nombre,
+    url: new URL('/', sitio).href,
+  },
+};
+const celebrados = [
+  { titulo: 'Grados', texto: 'Mesas largas bajo la palma, al atardecer.', foto: fGradoAtardecer, alt: 'Mesa larga decorada para un grado bajo el techo de palma al atardecer' },
+  { titulo: 'Cenas románticas', texto: 'Rosas, velas y una mesa solo para dos.', foto: fRomantica, alt: 'Mesa para dos con rosas, velas y letrero de neón Feliz Día' },
+  { titulo: 'Cumpleaños', texto: 'El detalle que hace la diferencia.', foto: fPostre, alt: 'Postre con Feliz Cumpleaños escrito en chocolate' },
+  { titulo: 'Fiestas', texto: 'Luces, música y pista hasta tarde.', video: 'ev-fiesta', alt: 'Fiesta con luces en el salón de Brangus' },
+];
+const espacios = [
+  { titulo: 'Terraza techada', texto: 'Techo de palma, rodeada de naturaleza.', video: 'lugar', alt: 'Mesa con flores bajo el techo de palma de la terraza' },
+  { titulo: 'Salón con cava', texto: 'Para cenas y celebraciones bajo techo.', video: 'ancho-vinos', alt: 'La repisa de vinos del salón' },
+  { titulo: 'Mesas largas', texto: 'Pensadas para grupos, familias y empresas.', video: 'ev-salon', alt: 'El salón lleno de comensales en mesas largas' },
+  { titulo: 'Música llanera', texto: 'El llano se vive con música, en vivo.', video: 'ev-musica', alt: 'Músicos llaneros tocando bajo el techo de palma' },
+];
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(paginaLd)} />
+  <div class="sb">
+    <Cabecera restaurante={restaurante} />
+    <main id="contenido">
+      <CabezaPagina tira="eventos" ojo="Eventos y grupos" video={{ src: '/video/eventos.mp4', poster: '/video/eventos-poster.webp', etiqueta: 'Eventos en Brangus: música llanera, joropo y el salón lleno' }} entrada="Cumpleaños, grados, reuniones de empresa o la fiesta de la familia: nosotros ponemos el espacio, la comida y la música llanera. Tú solo llegas a celebrar.">
+        Eventos en <em>{restaurante.nombre}</em>
+        <p class="sb-cabeza__acciones" slot="acciones">
+          <a class="sb-boton sb-boton--lleno" href={plantilla}>Cotizar por WhatsApp</a>
+          <a class="sb-boton" href={contacto.eventos.tel}>Llamar · {contacto.eventos.numero}</a>
+          <a class="sb-boton" href="/carta-brangus-campestre.pdf">Carta en PDF</a>
+        </p>
+      </CabezaPagina>
+      <Marquesina frases={["Cumpleaños","Cenas de empresa","Reuniones familiares","Música llanera","Espacios que enamoran","Brangus Campestre"]} />
+      <section class="sb-ev3 sb-ev3--0" data-movil="a" aria-labelledby="sb-ev3-t0">
+        <div class="sb-ev3__cab">
+          <p class="sb-ojo">Montajes reales</p>
+          <h2 id="sb-ev3-t0">Así hemos <em>celebrado</em></h2>
+        </div>
+        <ul class="sb-ev3__tarjetas">
+          {celebrados.map((e, n) => (
+            <li>
+              <figure class:list={['sb-ev3__tarjeta', { 'sb-ev3__tarjeta--abajo': e.abajo }]} data-isla={e.video ? 'video' : undefined} data-movimiento={e.video ? 'si' : undefined}>
+                {e.foto ? <Image src={e.foto} alt={e.alt} widths={[360, 640]} sizes="(min-width: 900px) 25vw, 50vw" format="webp" quality={60} loading="lazy" /> : <img src={`/video/${e.video}-poster.webp`} alt={e.alt} loading="lazy" decoding="async" />}
+                {e.video && <video data-src={`/video/${e.video}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video>}
+                <figcaption>
+                  <span class="sb-ev3__num">{String(n + 1).padStart(2, '0')}</span>
+                  <strong>{e.titulo}</strong>
+                  <span>{e.texto}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+      {/* Espacios: tarjetas con video (2×2 en celular). */}
+      <section class="sb-ev3 sb-ev3--1" data-movil="a" aria-labelledby="sb-ev3-t1">
+        <div class="sb-ev3__cab">
+          <p class="sb-ojo">Tu evento en Brangus</p>
+          <h2 id="sb-ev3-t1">Lo que tenemos para <em>tu evento</em></h2>
+        </div>
+        <ul class="sb-ev3__tarjetas" data-fila-deslizable>
+          {espacios.map((e, n) => (
+            <li>
+              <figure class="sb-ev3__tarjeta" data-isla="video" data-movimiento="si">
+                <img src={`/video/${e.video}-poster.webp`} alt={e.alt} loading="lazy" decoding="async" />
+                <video data-src={`/video/${e.video}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video>
+                <figcaption>
+                  <span class="sb-ev3__num">{String(n + 1).padStart(2, '0')}</span>
+                  <strong>{e.titulo}</strong>
+                  <span>{e.texto}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <div class="sb-ev3__frase-video">
+          <FondoAncho nombre="celebra" siempre />
+          <p class="sb-ev3__grande">Tú pones la ocasión, <em>nosotros la fiesta.</em></p>
+          <a class="sb-ev3__btn sb-ev3__btn--rojo" href={plantilla}>Cotizar por WhatsApp</a>
+        </div>
+      </section>
+      <Separador />
+
+    </main>
+    <Pie restaurante={restaurante} />
+    <BarraAcciones />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/islas/cargador.ts';
+</script>

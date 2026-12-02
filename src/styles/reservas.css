@@ -1,0 +1,117 @@
+/* Reservas (R1, R2). Hereda tokens y base; acá sólo vive la composición del
+   formulario. La cabecera, el pie y los botones son el shell compartido (B3):
+   ningún color, tipografía ni tratamiento de CTA se escribe en este archivo.
+
+   Una sola columna: el formulario se llena de arriba abajo y el enlace queda al
+   final, en el orden en que se leen los cinco campos. */
+
+.reserva {
+  display: grid;
+  gap: var(--espacio-md);
+  max-inline-size: 46rem;
+  margin-inline: auto;
+  padding-block: var(--espacio-xl);
+  padding-inline: var(--espacio-lg);
+}
+
+.reserva__entrada {
+  color: var(--color-texto-tenue);
+  max-inline-size: var(--ancho-texto);
+}
+
+/* El grupo con su leyenda; el borde es el mismo de las secciones de la carta. */
+.reserva__campos {
+  display: grid;
+  gap: var(--espacio-md);
+  margin: 0;
+  padding: var(--espacio-md);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+/* Sin JavaScript los campos llegan con `hidden` y este `display` no puede
+   pisarlo: el formulario no se muestra hasta que el script puede operar. */
+.reserva__campos[hidden] {
+  display: none;
+}
+
+.reserva__campos legend {
+  padding-inline: var(--espacio-xs);
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-chico);
+}
+
+/* Etiqueta pegada a su control y más aire entre grupos (proximidad). */
+.reserva__campo {
+  display: grid;
+  gap: var(--espacio-xs);
+  margin: 0;
+}
+
+.reserva__campo label {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-chico);
+}
+
+/* `1rem` mínimo: por debajo, iOS hace zoom al enfocar y el foco se pierde. */
+.reserva__campo input,
+.reserva__campo select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 3rem;
+  padding-block: var(--espacio-xs);
+  padding-inline: var(--espacio-sm);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: transparent;
+  color: var(--color-texto);
+  box-sizing: border-box;
+  inline-size: 100%;
+}
+
+/* Foco: el esquema de `:focus-visible` lo trae base.css; acá sólo el borde. */
+.reserva__campo input:focus-visible,
+.reserva__campo select:focus-visible {
+  border-color: var(--color-acento);
+}
+
+/* Aviso de fecha u hora fuera de servicio: ocupa la fila completa del grupo. */
+.reserva__error {
+  margin: 0;
+  color: var(--color-acento);
+  font-size: var(--texto-chico);
+}
+
+/* El estado inválido se pinta con el mismo borde que el foco: no depende sólo
+   del texto y no aparece hasta que la persona escribió la fecha o la hora. */
+.reserva__campo input[aria-invalid='true'],
+.reserva__campo select[aria-invalid='true'] {
+  border-color: var(--color-acento);
+}
+
+.reserva__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm);
+  margin-block-start: var(--espacio-xs);
+}
+
+.reserva__nota {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-chico);
+  max-inline-size: var(--ancho-texto);
+}
+
+@media (min-width: 34rem) {
+  .reserva__campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Nombre, el enlace y la leyenda ocupan la fila completa. */
+  .reserva__campos legend,
+  .reserva__campo:first-of-type,
+  .reserva__error,
+  .reserva__acciones {
+    grid-column: 1 / -1;
+  }
+}

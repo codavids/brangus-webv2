@@ -1,0 +1,51 @@
+---
+/**
+ * Pie con el video de la parrilla de fondo: logo, estado, botones de reserva y
+ * eventos, dirección y horario. En /eventos el botón principal es el de eventos.
+ */
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo-brangus-sin-circulo.png';
+import type { Restaurante } from '../../lib/esquema.ts';
+import { formatearDireccion, formatearRangoHorario } from '../../lib/esquema.ts';
+import { contacto } from '../../lib/contacto.ts';
+import marca from '../../data/marca.json';
+import Estado from '../Estado.astro';
+import FondoAncho from './FondoAncho.astro';
+
+interface Props {
+  restaurante: Restaurante;
+}
+const { restaurante } = Astro.props;
+const enEventos = Astro.url.pathname.includes('eventos');
+const legal = `© ${new Date().getFullYear()} ${restaurante.nombre} · ${restaurante.ciudad.nombre}, ${restaurante.ciudad.departamento}`;
+---
+
+<footer class="sb-pie2 sb-pie2--b">
+  <FondoAncho nombre="inicio" siempre />
+  <div class="sb-pie2__centro" data-isla="hoy">
+    <Image class="sb-pie2__logo sb-pie2__logo--grande" src={logo} alt={`Logo de ${restaurante.nombre}, since ${marca.desde}`} width={220} height={126} densities={[1, 2]} />
+    <Estado horarios={restaurante.horarios} />
+    <p class="sb-pie2__titulo">Carne a la brasa desde el 2000.</p>
+    <div class="sb-pie2__botones">
+      {enEventos ? (
+        <>
+          <a class="sb-pie2__btn sb-pie2__btn--rojo" href={contacto.eventos.whatsapp()}>Cotizar evento · {contacto.eventos.numero}</a>
+          <a class="sb-pie2__btn sb-pie2__btn--borde" href={contacto.reservas.whatsapp()}>Reservar mesa · {contacto.reservas.numero}</a>
+        </>
+      ) : (
+        <>
+          <a class="sb-pie2__btn sb-pie2__btn--rojo" href={contacto.reservas.whatsapp()}>Reservar · {contacto.reservas.numero}</a>
+          <a class="sb-pie2__btn sb-pie2__btn--borde" href={contacto.eventos.whatsapp()}>Cotizar evento · {contacto.eventos.numero}</a>
+        </>
+      )}
+    </div>
+    <address>{formatearDireccion(restaurante)} · <a href={contacto.mapa}>Ver en Maps</a></address>
+    <dl class="sb-pie2__horario sb-pie2__horario--fila">
+      {restaurante.horarios.map((b) => (
+        <div class="sb-horario__fila" data-dias={b.dias.join(',')}><dt>{b.etiqueta}</dt><dd>{formatearRangoHorario(b)}</dd></div>
+      ))}
+    </dl>
+    <a class="sb-pie2__ig" href={contacto.instagram}>Instagram {contacto.usuarioInstagram}</a>
+  </div>
+  <p class="sb-pie2__legal">{legal}</p>
+</footer>

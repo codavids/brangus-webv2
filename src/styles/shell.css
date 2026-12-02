@@ -1,0 +1,188 @@
+/*
+ * Shell compartido (B3, N1): salto al contenido, cabecera y pie.
+ *
+ * Vive acá y no en cada página para que `/`, `/carta` y las páginas que llegan
+ * en T2–T6 usen exactamente la misma cabecera y el mismo pie. Sólo consume
+ * tokens: ningún color, tipografía ni espacio se escribe en este archivo.
+ *
+ * La navegación primaria es una fila de enlaces nativos que envuelve cuando no
+ * entra (N1): no hay botón de menú ni medición por JavaScript, así que con
+ * JavaScript apagado los seis enlaces siguen en el HTML y en el orden de
+ * tabulación del documento. La página actual se ve en la navegación y no se
+ * enlaza a sí misma: se distingue por peso además de color (WCAG 1.4.1).
+ */
+
+/* Salto al contenido (S14): fuera de pantalla hasta que recibe el foco. */
+.saltar {
+  position: fixed;
+  inset-block-start: -10rem;
+  inset-inline-start: var(--espacio-sm);
+  z-index: 60;
+  padding: var(--espacio-sm) var(--espacio-md);
+  border-radius: var(--radio);
+  background-color: var(--color-crema);
+  color: var(--color-carbon);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.saltar:focus-visible {
+  inset-block-start: var(--espacio-sm);
+}
+
+/* base.css tiñe los enlaces en hover; acá el fondo es crema y el texto carbón. */
+.saltar:hover {
+  color: var(--color-carbon);
+}
+
+.cabecera,
+.pie {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espacio-xs) var(--espacio-lg);
+  padding-block: var(--espacio-md);
+  padding-inline: var(--espacio-lg);
+  border-block-end: 1px solid var(--color-borde);
+}
+
+.cabecera__marca {
+  font-family: var(--fuente-titulos);
+  font-size: var(--texto-titulo-3);
+  font-weight: var(--peso-titulo);
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+/* N1: si los seis enlaces no entran en pantalla angosta, la fila envuelve. */
+.cabecera__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-md);
+  font-size: var(--texto-chico);
+}
+
+.cabecera__nav a {
+  color: var(--color-texto-tenue);
+  text-decoration: none;
+}
+
+.cabecera__nav a:hover {
+  color: var(--color-texto);
+  text-decoration: underline;
+}
+
+/* Página actual: presente, legible y sin enlace propio (N1). */
+.cabecera__actual {
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+.pie {
+  display: grid;
+  gap: var(--espacio-xs);
+  padding-block: var(--espacio-lg);
+  padding-inline: var(--espacio-lg);
+  border-block-start: 1px solid var(--color-borde);
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-chico);
+}
+
+.pie__marca {
+  color: var(--color-texto);
+  font-family: var(--fuente-titulos);
+  font-size: var(--texto-base);
+}
+
+.pie__direccion {
+  font-style: normal;
+}
+
+.pie__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm) var(--espacio-md);
+}
+
+/* N1 · la cabecera queda fija en las seis páginas: siempre hay una acción a la
+   vista, en cualquier punto del scroll. Barra a todo el ancho, contenido
+   alineado con el contenedor de 72rem. */
+.cabecera {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  max-inline-size: none;
+  margin-inline: 0;
+  background: color-mix(in oklab, var(--color-carbon) 94%, transparent);
+  backdrop-filter: blur(8px);
+  padding-inline: max(var(--espacio-lg), calc((100vw - 72rem) / 2 + var(--espacio-lg)));
+}
+
+.cabecera__cta {
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radio);
+  background: var(--color-accion);
+  color: var(--color-texto-sobre-accion);
+  font-size: var(--texto-chico);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cabecera__cta:hover {
+  background: color-mix(in oklab, var(--color-accion) 88%, black);
+}
+
+/* N1: en pantalla angosta la navegación no envuelve; se desplaza en una fila
+   para que la cabecera fija no se coma la pantalla. */
+@media (max-width: 47.99rem) {
+  /* Dos filas dentro de la barra fija: marca y CTA arriba, navegación abajo en
+     una fila que se desplaza. Con `display: flex` el nav empujaba la página
+     fuera del viewport y arrastraba toda la página al scroll horizontal. */
+  .cabecera {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'marca cta'
+      'nav nav';
+    align-items: center;
+    gap: var(--espacio-xs) var(--espacio-sm);
+    padding-block: var(--espacio-xs);
+  }
+
+  .cabecera__marca {
+    grid-area: marca;
+    min-inline-size: 0;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cabecera__cta {
+    grid-area: cta;
+  }
+
+  .cabecera__nav {
+    grid-area: nav;
+    min-inline-size: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cabecera__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cabecera__nav a,
+  .cabecera__actual {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,38 @@
+---
+/**
+ * Tabla de horarios visible y advertencia de cierres (S8).
+ *
+ * Es contenido estático: se resuelve en el build desde `restaurante.json` y es
+ * verdadero en todo momento, con o sin JavaScript. Es el único lugar donde se
+ * publican los tres bloques (S7): el badge de estado no repite horarios.
+ *
+ * `Estado.astro` queda separado para que T7 pueda llevar el badge al hero sin
+ * mover esta tabla.
+ */
+import { formatearRangoHorario } from '../lib/esquema.ts';
+import type { BloqueHorario } from '../lib/esquema.ts';
+
+interface Props {
+  horarios: readonly BloqueHorario[];
+}
+
+const { horarios } = Astro.props;
+
+// Texto confirmado en S8; no se escribe ningún horario ni dato de contacto.
+const aviso = 'Festivos y cierres especiales se confirman por WhatsApp antes de venir.';
+---
+
+<section class="horario" id="horario" aria-labelledby="horario-titulo">
+  <h2 id="horario-titulo">Horario</h2>
+  <dl class="horario__tabla">
+    {
+      horarios.map((bloque) => (
+        <div class="horario__fila">
+          <dt class="horario__dias">{bloque.etiqueta}</dt>
+          <dd class="horario__horas">{formatearRangoHorario(bloque)}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="horario__aviso">{aviso}</p>
+</section>

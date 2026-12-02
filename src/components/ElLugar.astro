@@ -1,0 +1,96 @@
+---
+/**
+ * Bloque «El lugar» del artboard B (S3, S14, S15).
+ *
+ * Es el bloque editorial que el cliente eligió: ojo «El lugar», titular y una
+ * frase sobre el salón. La descripción del espacio —«Salón con cava, terraza
+ * techada y mesas largas para grupos»— es el supuesto `[inferido]` de la spec,
+ * tomado de las fotos del cliente; no es un dato de negocio de S20 y vive acá
+ * en un solo lugar para corregirlo de una línea.
+ *
+ * Las fotos son de ambiente, no de platos: salen de `src/assets/fotos/`, que
+ * sólo guarda los archivos originales de las categorías `interior` y `exterior`
+ * del inventario del cliente (ver `LEEME.md` e `inventario.json`). La
+ * correspondencia plato-foto sigue sin confirmar, así que ninguna imagen se
+ * presenta como un plato: el `alt` describe la escena y no hay pie de foto. El
+ * `data-foto` de cada figura sólo ata la imagen a su entrada del inventario para
+ * poder verificar medidas y procedencia.
+ *
+ * `astro:assets` publica AVIF y WebP con `srcset` y `sizes` atados a la rejilla
+ * de fotos.css; el `width`/`height` que emite es el tamaño real del archivo, de
+ * modo que reserva el espacio antes de cargar. Sin JavaScript y con JavaScript
+ * las fotos se ven igual.
+ *
+ * La referencia de orientación se publica como referencia, nunca como
+ * dirección: la dirección completa sale de `restaurante.json` y se muestra en
+ * el hero y en el pie (S3).
+ *
+ * La sección no lleva `aria-labelledby`: su `<h2>` ya encabeza el contenido y no
+ * hace falta un landmark `region` extra que repita el mismo nombre.
+ */
+import { Picture } from 'astro:assets';
+import type { Restaurante } from '../lib/esquema.ts';
+import exteriorGuirnaldas from '../assets/fotos/exterior-guirnaldas.jpeg';
+import terrazaMesa from '../assets/fotos/terraza-mesa-larga.jpeg';
+import terrazaNocturna from '../assets/fotos/terraza-nocturna.jpeg';
+
+interface Props {
+  restaurante: Restaurante;
+}
+
+const { restaurante } = Astro.props;
+
+// Mismos cortes que fotos.css: la rejilla pasa a dos columnas a 30rem y a tres
+// a 60rem, y el contenedor mide como mucho 72rem con 1.5rem de padding.
+const SIZES =
+  '(min-width: 72rem) 22.5rem, (min-width: 60rem) calc(33.33vw - 1.5rem), (min-width: 30rem) calc(50vw - 1.875rem), calc(100vw - 3rem)';
+const ANCHOS = [360, 480, 640, 828, 960];
+
+const fotos = [
+  {
+    id: 'terraza-mesa-larga',
+    src: terrazaMesa,
+    alt: 'Terraza techada con techo de palma, una mesa larga de madera, sillas verdes y plantas altas.',
+  },
+  {
+    id: 'terraza-nocturna',
+    src: terrazaNocturna,
+    alt: 'Terraza de noche bajo techo de palma, con mesas y sillas de madera y guirnaldas de luces cálidas.',
+  },
+  {
+    id: 'exterior-guirnaldas',
+    src: exteriorGuirnaldas,
+    alt: 'Patio al aire libre al atardecer, con guirnaldas de bombillas encendidas entre los árboles.',
+  },
+];
+---
+
+<section class="lugar" id="el-lugar" data-lugar>
+  <div class="lugar__in">
+    <div class="lugar__copia">
+      <p class="lugar__ojo">El lugar</p>
+      <h2>Techo de palma, mesas de madera y luces cálidas</h2>
+      <p>Salón con cava, terraza techada y mesas largas para grupos.</p>
+      <p class="lugar__referencia" data-referencia>Referencia: {restaurante.referencia}.</p>
+    </div>
+    <div class="lugar__fotos" data-fotos>
+      {
+        fotos.map((foto) => (
+          <figure class="foto" data-foto={foto.id}>
+            <Picture
+              src={foto.src}
+              alt={foto.alt}
+              widths={ANCHOS}
+              sizes={SIZES}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpeg"
+              quality={55}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

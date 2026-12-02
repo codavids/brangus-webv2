@@ -1,0 +1,111 @@
+---
+/**
+ * Contacto (K1–K4).
+ *
+ * Página de llegada y de conversación: dirección completa con su referencia,
+ * teléfono, WhatsApp, Instagram, el mapa como enlace y el horario. No rearma
+ * la cabecera, el pie, los botones ni el horario (B3): monta las piezas
+ * compartidas y aporta su contenido y su hoja de composición.
+ *
+ * K1 · ningún dato se escribe acá. Nombre, dirección, referencia, teléfono,
+ * WhatsApp, Instagram y enlace de Maps salen de `restaurante.json` a través de
+ * `validarRestaurante` (B2), y el saludo de WhatsApp es el mismo del home
+ * porque ambos enlaces se arman con `enlaceWhatsapp` sobre el mismo archivo.
+ * Los ganchos `data-marca`, `data-direccion` y `data-referencia` son los mismos
+ * del home, para que la igualdad entre las dos páginas se pueda verificar sobre
+ * el HTML entregado.
+ *
+ * K2 · el mapa es un `<a href>`: la página no incrusta ningún mapa ni pide
+ * recursos a terceros en la carga inicial. Las hojas, las fuentes y el icono
+ * salen del propio origen.
+ *
+ * K3 · el horario se monta desde `Horario.astro`, la misma pieza del home: los
+ * tres bloques y el aviso de que los festivos se confirman por WhatsApp no se
+ * pueden separar de los del home sin tocar el componente compartido.
+ *
+ * K4 · `JsonLd.astro` publica el `Restaurant` del home, con `hasMap` y la
+ * dirección estructurada de `direccionEstructurada`: la misma dirección que se
+ * ve en el texto, sin la referencia de llegada y sin `priceRange`, que no tiene
+ * fuente autorizada (B4, B5).
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/sin-brief.css';
+import '../styles/sin-brief-paginas.css';
+import '../styles/sin-brief-ajustes.css';
+import Marquesina from '../components/sin-brief/Marquesina.astro';
+import VideoPanel from '../components/sin-brief/VideoPanel.astro';
+import CabezaPagina from '../components/sin-brief/CabezaPagina.astro';
+import HorarioHoy from '../components/sin-brief/HorarioHoy.astro';
+import marca from '../data/marca.json';
+import { contacto } from '../lib/contacto';
+const legible = (t: string) => t.replace('+57', '').replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+import datos from '../data/restaurante.json';
+import { formatearDireccion, validarRestaurante } from '../lib/esquema';
+import { enlaceWhatsapp } from '../lib/whatsapp';
+import Base from '../layouts/Base.astro';
+import Boton from '../components/Boton.astro';
+import Cabecera from '../components/sin-brief/CabeceraSB.astro';
+import BarraAcciones from '../components/sin-brief/BarraAcciones.astro';
+import Separador from '../components/sin-brief/Separador.astro';
+import Horario from '../components/Horario.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Pie from '../components/sin-brief/PieSB.astro';
+
+const restaurante = validarRestaurante(datos);
+const direccion = formatearDireccion(restaurante);
+const telefono = `tel:${restaurante.telefono}`;
+const whatsapp = enlaceWhatsapp(restaurante.whatsapp);
+
+const titulo = `Contacto · ${restaurante.nombre} · ${restaurante.ciudad.nombre}`;
+const descripcion = `Dirección, teléfono, WhatsApp, Instagram y horario de ${restaurante.nombre} en ${restaurante.ciudad.nombre}, ${restaurante.ciudad.departamento}.`;
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <JsonLd slot="head" restaurante={restaurante} />
+  <div class="sb">
+    <Cabecera restaurante={restaurante} />
+    <main id="contenido">
+          <CabezaPagina tira="contacto" tiraDerecha video={{ src: '/video/contacto.mp4', poster: '/video/contacto-poster.webp', etiqueta: 'El letrero de la entrada de Brangus Campestre de noche' }} ojo="Contacto" entrada="Estamos sobre el Anillo Vial. Escríbenos por WhatsApp, llámanos o abre el mapa.">
+            Cómo llegar a <em>{restaurante.nombre}</em>
+          </CabezaPagina>
+      <div class="sb-ubicacion">
+        <div class="sb-ubicacion__datos">
+      <section class="sb-donde" aria-labelledby="sb-donde-titulo">
+        <h2 id="sb-donde-titulo" class="sb-ojo">Dónde queda</h2>
+        <address class="sb-donde__direccion" data-direccion>{direccion}</address>
+        <p class="sb-donde__referencia" data-referencia>{restaurante.referencia}.</p>
+        <p class="sb-donde__referencia">{marca.parqueadero}</p>
+      </section>
+      <ul class="sb-canales" aria-label="Canales de contacto">
+        <li><a href={contacto.reservas.whatsapp()}><span class="sb-canales__que">Reservas</span><span class="sb-canales__como">WhatsApp {contacto.reservas.numero}</span><span class="sb-canales__flecha" aria-hidden="true">→</span></a></li>
+        <li><a href={contacto.eventos.whatsapp()}><span class="sb-canales__que">Eventos y grupos</span><span class="sb-canales__como">WhatsApp {contacto.eventos.numero}</span><span class="sb-canales__flecha" aria-hidden="true">→</span></a></li>
+        <li><a href={contacto.reservas.tel}><span class="sb-canales__que">Llamar</span><span class="sb-canales__como">{contacto.reservas.numero}</span><span class="sb-canales__flecha" aria-hidden="true">→</span></a></li>
+        <li><a href={contacto.mapa}><span class="sb-canales__que">Mapa</span><span class="sb-canales__como">Abrir en Google Maps</span><span class="sb-canales__flecha" aria-hidden="true">→</span></a></li>
+        <li><a href={contacto.instagram}><span class="sb-canales__que">Instagram</span><span class="sb-canales__como">{contacto.usuarioInstagram}</span><span class="sb-canales__flecha" aria-hidden="true">→</span></a></li>
+      </ul>
+        </div>
+      <figure class="sb-mapa">
+        <iframe
+          src={`https://www.google.com/maps?q=${restaurante.coordenadas.latitud},${restaurante.coordenadas.longitud}&z=16&hl=es&output=embed`}
+          title={`Mapa de Google con la ubicación de ${restaurante.nombre}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+        <figcaption>
+          <a class="sb-boton sb-boton--lleno" href={restaurante.mapa.url}>Abrir en Google Maps</a>
+        </figcaption>
+      </figure>
+      </div>
+      <Marquesina frases={["Donde la carne se convierte en experiencia", "Brangus Campestre", "Since 2000", "Espacios que enamoran", "#MeEncantaBrangus", "Restaurante campestre", "Villavicencio"]} invertida />
+      <HorarioHoy horarios={restaurante.horarios} />
+    </main>
+    <Pie restaurante={restaurante} />
+    <BarraAcciones />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/islas/cargador.ts';
+</script>

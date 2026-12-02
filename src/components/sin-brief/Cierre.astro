@@ -1,0 +1,51 @@
+---
+/**
+ * Cierre de conversión. Pregunta corta, botón principal grande y atajos por
+ * tamaño de grupo: cada atajo abre WhatsApp con el mensaje ya escrito
+ * («…mesa para 4 personas»), así el visitante no tiene que redactar nada.
+ * Variante `eventos`: rangos de invitados y número de eventos.
+ */
+import type { Restaurante } from '../../lib/esquema.ts';
+import { contacto } from '../../lib/contacto.ts';
+import Estado from '../Estado.astro';
+import BotonGrande from './BotonGrande.astro';
+import { rutaNormalizada } from '../../lib/rutas.ts';
+
+interface Props {
+  restaurante: Restaurante;
+  variante?: 'mesa' | 'eventos';
+  titulo?: string;
+}
+const { restaurante, variante = 'mesa', titulo } = Astro.props;
+const esEvento = variante === 'eventos';
+const enReservas = rutaNormalizada(Astro.url.pathname) === '/reservas';
+const atajos = esEvento
+  ? ['10 a 20', '20 a 40', 'más de 40'].map((n) => ({
+      etiqueta: `${n} personas`,
+      href: contacto.eventos.whatsapp(`Hola, quiero cotizar un evento en Brangus Campestre para ${n} personas. Fecha, hora y ocasión: `),
+    }))
+  : ['2', '4', '6'].map((n) => ({
+      etiqueta: `${n} personas`,
+      href: contacto.reservas.whatsapp(`Hola, quiero reservar una mesa en Brangus Campestre para ${n} personas. Fecha y hora: `),
+    }));
+if (!esEvento) atajos.push({ etiqueta: 'Grupo o evento', href: '/eventos/' });
+---
+
+<section class="sb-cierre" aria-labelledby={`cierre-${variante}`} data-isla="magnetico" data-movimiento="si">
+  <h2 id={`cierre-${variante}`} set:html={titulo ?? (esEvento ? '¿Cuántos <em>vienen</em>?' : '¿Reservamos tu <em>mesa</em>?')} />
+  {!esEvento && <Estado horarios={restaurante.horarios} />}
+  <p class="sb-cierre__pregunta">{esEvento ? '¿Cuántos invitados?' : '¿Para cuántos?'}</p>
+  <ul class="sb-cierre__atajos">
+    {atajos.map((a) => <li><a href={a.href}>{a.etiqueta}</a></li>)}
+  </ul>
+  <BotonGrande
+    href={esEvento ? contacto.eventos.whatsapp() : contacto.reservas.whatsapp()}
+    rotulo={esEvento ? 'Cotizar por WhatsApp' : 'Reservar por WhatsApp'}
+    detalle={esEvento ? `${contacto.eventos.numero} · eventos` : `${contacto.reservas.numero} · reservas`}
+  />
+  <p class="sb-cierre__otros">
+    {!esEvento && !enReservas && <a class="sb-boton" href="/reservas/">Elegir fecha y hora</a>}
+    <a class="sb-boton" href={esEvento ? contacto.eventos.tel : contacto.reservas.tel}>Llamar · {esEvento ? contacto.eventos.numero : contacto.reservas.numero}</a>
+    <a class="sb-boton" href={contacto.mapa}>Cómo llegar</a>
+  </p>
+</section>

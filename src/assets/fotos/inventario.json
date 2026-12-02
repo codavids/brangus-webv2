@@ -1,0 +1,170 @@
+{
+  "descripcion": "Fotos del home. `fotos` son las fotos de ambiente, copiadas sin recompresión del material que envió el cliente y verificadas por sha256 contra src/imagenes.json: sólo entran las categorías «interior» y «exterior», nunca piezas promocionales con texto superpuesto, porque la correspondencia plato-foto sigue sin confirmar (S15, bloqueo 3). `portada` es la única foto de producto del primer bloque (S24): un recorte declarado del material del cliente, con su caja, su procedencia y su sha256 propios.",
+  "fotos": [
+    {
+      "archivo": "terraza-mesa-larga.jpeg",
+      "origen": "imagenes-recibidas/terraza-mesa-larga-y-plantas.jpeg",
+      "categoria": "interior",
+      "descripcion": "Terraza bajo techo de palma con mesa larga de madera, sillas verdes y plantas.",
+      "ancho_px": 960,
+      "alto_px": 1280,
+      "sha256": "8aca070fe64bc1196291c84eeb9cffb433af2839682c04d100980cf5d3841178"
+    },
+    {
+      "archivo": "terraza-nocturna.jpeg",
+      "origen": "imagenes-recibidas/terraza-nocturna-luces-calidas.jpeg",
+      "categoria": "interior",
+      "descripcion": "Terraza nocturna bajo techo de palma con mesas y luces cálidas.",
+      "ancho_px": 960,
+      "alto_px": 1280,
+      "sha256": "aaaa52c36e7472c414808a4c35ec98b925cd1c3ffc85881ce7c1fa8970417163"
+    },
+    {
+      "archivo": "exterior-guirnaldas.jpeg",
+      "origen": "imagenes-recibidas/exterior-guirnaldas-atardecer.jpeg",
+      "categoria": "exterior",
+      "descripcion": "Exterior al atardecer con guirnaldas de bombillas cálidas y vehículo en primer plano.",
+      "ancho_px": 960,
+      "alto_px": 1280,
+      "sha256": "8a855086007f786e0eaad66d839179a5ffc6e037d86cb4d02a7455a75745e877"
+    },
+    {
+      "archivo": "tomahawk.jpeg",
+      "origen": "imagenes-recibidas/Tomahawk.jpeg",
+      "categoria": "plato",
+      "descripcion": "Carne sobre plancha, papa envuelta, papa dorada y canastitas con acompañamientos.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "fda4fa6399ff228bee06f4e0ba665c8440a1c3e4a2bec27b3b8a41c4e1332536",
+      "plato": "Tomahawk"
+    },
+    {
+      "archivo": "punta-de-anca.jpeg",
+      "origen": "imagenes-recibidas/Punta_de_anca.jpeg",
+      "categoria": "plato",
+      "descripcion": "Tabla con carnes en rodajas, papa envuelta con crema y un recipiente de salsa verde.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "0ca9ca6521289e3201a4ba1f6f2898474800b349b8efeba589d796254e0fc2ef",
+      "plato": "Punta de anca"
+    },
+    {
+      "archivo": "filet-mignon.jpeg",
+      "origen": "imagenes-recibidas/Filet_mignon.jpeg",
+      "categoria": "plato",
+      "descripcion": "Bistec con salsa cremosa, papas doradas y plátano maduro.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "575e5be932ab7de9a7a556bafb89524670806ef8c8c22fdd829f5a7fe8035d28",
+      "plato": "Filet mignon"
+    },
+    {
+      "archivo": "bluecheese-steak.jpeg",
+      "origen": "imagenes-recibidas/Bluecheese.jpeg",
+      "categoria": "plato",
+      "descripcion": "Bistec con salsa cremosa, papas fritas, plátano y copa de vino; aparece logo Brangus The Steak Place.",
+      "ancho_px": 1179,
+      "alto_px": 1190,
+      "sha256": "698357e6cacf61afcfdc964b629e50bc5ec128f576f22731c06682b822e095bd",
+      "plato": "Bluecheese steak"
+    },
+    {
+      "archivo": "salmon-pasion.jpeg",
+      "origen": "imagenes-recibidas/Salmon_pasion.jpeg",
+      "categoria": "plato",
+      "descripcion": "Filete de pescado con salsa amarilla, puré y vegetales.",
+      "ancho_px": 1086,
+      "alto_px": 1448,
+      "sha256": "ce6202ee70e3b4295706ed3b6e1675d50e1fd2336cc737f3f2dbfa5328781ab1",
+      "plato": "Salmón pasión"
+    },
+    {
+      "archivo": "hamburguesa-brangus.jpeg",
+      "origen": "imagenes-recibidas/Hamburguesa_brangus.jpeg",
+      "categoria": "plato",
+      "descripcion": "Hamburguesa con dos porciones de carne, queso y tocineta; capas oscuras entre el pan.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "c5054415150735a668f5fe641551931491108b7fac8c2f7d266a1c5fb1d24709",
+      "plato": "Brangus"
+    },
+    {
+      "archivo": "hamburguesa-latina.jpeg",
+      "origen": "imagenes-recibidas/Hamburgesa_latina.jpeg",
+      "categoria": "plato",
+      "descripcion": "Hamburguesa con carne, queso, tocineta y una cobertura dorada.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "4abbd20ea595f1ea1126af7affacc5c132cbe5b104501c64ee1901172c79fbd4",
+      "plato": "Latina"
+    },
+    {
+      "archivo": "hamburguesa-tradicional.jpeg",
+      "origen": "imagenes-recibidas/Hamburguesa_tradicional.jpeg",
+      "categoria": "plato",
+      "descripcion": "Hamburguesa con queso, tomate y cebolla morada sobre tabla.",
+      "ancho_px": 1066,
+      "alto_px": 1600,
+      "sha256": "4088aa01377faee83b2e1de39c04c11da283361049518bd5220a9e79101652d6",
+      "plato": "Tradicional"
+    },
+    {
+      "archivo": "casaguas.jpeg",
+      "origen": "imagenes-recibidas/Casaguas.jpeg",
+      "categoria": "plato",
+      "descripcion": "Tres canastitas doradas rellenas con carne y salsas de varios colores.",
+      "ancho_px": 1086,
+      "alto_px": 1448,
+      "sha256": "1107e4b2c192c0f5be0a34270235a0d85e6e0313e6052cade3c163cad664668c",
+      "plato": "Casaguas"
+    },
+    {
+      "archivo": "cena-navidena.jpeg",
+      "origen": "imagenes-recibidas/Plato_navideño.jpeg",
+      "categoria": "cocina",
+      "descripcion": "Dos preparaciones de carne con salsas, puré, guarnición colorida y copa de vino.",
+      "ancho_px": 1086,
+      "alto_px": 1448,
+      "sha256": "c0d4cf0a3138a6105239c499ff804426b5f5c06a38497d4df8b9fd5af3a12766"
+    },
+    {
+      "archivo": "pasta-tres-quesos.jpeg",
+      "origen": "cliente 2026-12-02 (WhatsApp)",
+      "categoria": "plato",
+      "descripcion": "Pasta en salsa cremosa de quesos con perejil y una copa de vino tinto.",
+      "ancho_px": 1087,
+      "alto_px": 1447,
+      "sha256": "71eccb9179bf986e287a5634de232854a4c494406a1d82256373d2da448a7bbc",
+      "plato": "Pasta tres quesos"
+    },
+    {
+      "archivo": "pasta-bolonesa.jpeg",
+      "origen": "cliente 2026-12-02 (WhatsApp)",
+      "categoria": "plato",
+      "descripcion": "Espagueti en salsa boloñesa con queso rallado y una copa de vino tinto.",
+      "ancho_px": 1087,
+      "alto_px": 1447,
+      "sha256": "a80f1a92a81735b5154c1b54b25bbe5733177c0f566248b3c6f7d81e3f042e85",
+      "plato": "Pasta boloñesa"
+    }
+  ],
+  "portada": {
+    "archivo": "portada-parrilla.jpeg",
+    "origen": "imagenes-recibidas/Punta_de_anca.jpeg",
+    "categoria_origen": "platos",
+    "atribucion": "Foto del cliente para la carta. El restaurante la nombró «Punta de anca» (docs/fotos-por-plato.md). Se publica recortada y sin nombrar el plato en el texto: es una decisión de composición, no un dato dudoso.",
+    "descripcion": "Cortes de carne asada en rodajas, jugosos y dorados, sobre una tabla oscura, con papa al horno en el borde.",
+    "ancho_px": 980,
+    "alto_px": 588,
+    "recorte": {
+      "x": 86,
+      "y": 543,
+      "ancho": 980,
+      "alto": 588
+    },
+    "origen_ancho_px": 1066,
+    "origen_alto_px": 1600,
+    "origen_sha256": "0ca9ca6521289e3201a4ba1f6f2898474800b349b8efeba589d796254e0fc2ef",
+    "sha256": "7dac6ca95d3796eca03e11707b3792be4ef0051689d77141cb6e02fd1202a409"
+  }
+}

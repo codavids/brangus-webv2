@@ -1,0 +1,24 @@
+---
+/**
+ * Video en loop (isla `video`). El `src` no va en el HTML: la isla lo pone
+ * cuando el panel está cerca del viewport y sólo si el visitante no pidió
+ * movimiento reducido. Sin JS o con movimiento reducido queda la imagen fija.
+ * La imagen fija es un `<img>` aparte (no el atributo `poster`): así el
+ * navegador la puede priorizar o diferir como cualquier otra imagen.
+ * Material: reels del Instagram del restaurante, recortados sin subtítulos.
+ */
+interface Props {
+  src: string;
+  poster: string;
+  etiqueta: string;
+  clase?: string;
+  /** Primera pantalla: se carga de inmediato y con prioridad alta. */
+  prioridad?: boolean;
+}
+const { src, poster, etiqueta, clase = '', prioridad = false } = Astro.props;
+---
+
+<figure class={`sb-video ${clase}`} data-isla="video" data-movimiento="si">
+  <img src={poster} alt="" width="720" height="900" loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : undefined} decoding="async" />
+  <video data-src={src} muted loop playsinline preload="none" aria-label={etiqueta} width="720" height="900"></video>
+</figure>
