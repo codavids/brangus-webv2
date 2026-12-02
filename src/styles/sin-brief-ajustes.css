@@ -929,3 +929,12 @@
 @media (max-width: 899px) {
   .sb-ev3--1 > .sb-ev3__cab, .sb-ev3--1 > .sb-ev3__tarjetas { display: none; }
 }
+/* Reservas, celular: menos espacio antes del título y del formulario */
+@media (max-width: 899px) {
+  main:has(.sb-reserva) .sb-cabeza { min-height: 0; }
+  main:has(.sb-reserva) .sb-cabeza .sb-cabeza__in { padding-top: 7.5rem; padding-bottom: 1.5rem; }
+}
+/* Inicio, celular: solo 3 reseñas */
+@media (max-width: 899px) {
+  .sb-resenas__lista > .sb-resena:nth-child(n+4) { display: none; }
+}

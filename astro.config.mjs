@@ -10,7 +10,7 @@ import { defineConfig } from 'astro/config';
  * necesario el día que el dominio exista.
  */
 export default defineConfig({
-  site: 'https://branguscampestre.test',
+  site: 'https://brangus-webv2.vercel.app',
   output: 'static',
   // CSS dentro del HTML: son ~12 kB comprimidos y evita dos peticiones que frenan el primer pintado.
   build: { inlineStylesheets: 'always' },
