@@ -17,6 +17,12 @@
   margin-block-start: -4.5rem;
 }
 
+@media (max-width: 59.99rem) {
+  .sb-cabeza--foto {
+    min-block-size: auto;
+  }
+}
+
 .sb-cabeza__foto {
   position: absolute;
   inset: 0;

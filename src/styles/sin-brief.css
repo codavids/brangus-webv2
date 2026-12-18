@@ -136,6 +136,12 @@
   }
 }
 
+@media (max-width: 59.99rem) {
+  .sb-hero {
+    min-block-size: auto;
+  }
+}
+
 .sb-hero__ojo {
   color: var(--color-crema);
   font-size: var(--texto-chico);

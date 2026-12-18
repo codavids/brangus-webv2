@@ -11,6 +11,7 @@ Pierna: corregir el hueco vacío entre la cabecera y el contenido en las portada
 - **S5 · Sin regresiones de render.** En los dispositivos de S1–S3, todas las rutas mantienen `scrollWidth <= innerWidth` (sin overflow horizontal), 0 errores de consola y 0 respuestas HTTP ≥ 400; el build sale con código 0.
 - **S6 · Alcance negativo.** No se cambian videos, textos, datos, SEO, estructura de secciones ni el diseño de escritorio más allá del espaciado superior de la portada. No se deploya hasta observar S1–S5.
 - **S7 · Stack y deploy.** Astro 7.4.13 estático con las hojas sin-brief; los cambios se commitean y se pushean a `codavids/brangus-web` y `codavids/brangus-webv2` (Vercel) después de las pruebas.
+- **S8 · Sin hueco movido abajo en móvil.** En anchos < 60rem, `.sb-hero` (home) y `.sb-cabeza--foto` (interiores y 404) terminan como máximo a 48 px del borde inferior de su último contenido visible (`heroBottomGap ≤ 48 px`), sin dejar un bloque vacío de media pantalla debajo del contenido. En escritorio (≥ 60rem) las secciones mantienen su altura completa.
 
 ## Supuestos
 
@@ -40,3 +41,7 @@ Pierna: corregir el hueco vacío entre la cabecera y el contenido en las portada
 - S5: 0 overflow horizontal, 0 errores de consola en los 104 renders. Capturas revisadas en 360×640, 375×667, 440×956 y 1920×1080.
 
 **Deploy verificado (2026-12-18).** `2bffa63` pusheado a `codavids/brangus-web` y `codavids/brangus-webv2`; Vercel redeployó y la medición en vivo confirmó: hueco de 20 px en iPhone SE 375×667, 32 px en iPhone 16 Pro Max 440×956 y 32 px en escritorio 1920×1080 (home, `/carta/`, `/reservas/`, `/404.html`); 0 solapamiento de CTA con la barra fija, 0 overflow horizontal, 0 errores de consola; `/404.html` sigue devolviendo la página propia con estado 404.
+
+**L2** — «ya se arreglo en desktop, pero en mobil se movio hacia abajo: [Image #1]»
+
+**Corrección (2026-12-18).** El hueco superior desapareció, pero al alinear arriba se trasladó al fondo en móvil: `.sb-hero` seguía con `min-block-size: 100svh` y `.sb-cabeza--foto` con `78svh`. Se agregó en `@media (max-width: 59.99rem)` `min-block-size: auto` para `.sb-hero` y `.sb-cabeza--foto`; en escritorio se mantiene la altura completa. Verificación local en los 13 dispositivos × 8 rutas: `heroBottomGap` móvil entre 32 y 48 px (antes hasta ~390 px), hueco superior ≤ 34 px, 0 solapamiento con la barra, 0 overflow, 0 errores de consola; build exit 0 y tests 120 pass / 69 fail preexistentes.
