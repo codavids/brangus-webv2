@@ -1,0 +1,91 @@
+---
+/**
+ * 404 · página no encontrada.
+ *
+ * El build estático emite `dist/404.html` y Vercel lo sirve para rutas
+ * desconocidas. Lleva `noindex`, un único `<h1>`, la cabecera y el pie
+ * compartidos (con sus CTA de WhatsApp) y accesos directos a las cuatro
+ * pantallas principales. No entra al sitemap (`sitemap.xml.ts` excluye
+ * `404.astro`).
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/sin-brief.css';
+import '../styles/sin-brief-paginas.css';
+import '../styles/sin-brief-ajustes.css';
+import datos from '../data/restaurante.json';
+import { validarRestaurante } from '../lib/esquema';
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/sin-brief/CabeceraSB.astro';
+import BarraAcciones from '../components/sin-brief/BarraAcciones.astro';
+import CabezaPagina from '../components/sin-brief/CabezaPagina.astro';
+import HorarioHoy from '../components/sin-brief/HorarioHoy.astro';
+import Marquesina from '../components/sin-brief/Marquesina.astro';
+import Pie from '../components/sin-brief/PieSB.astro';
+import Separador from '../components/sin-brief/Separador.astro';
+
+const restaurante = validarRestaurante(datos);
+const titulo = `Página no encontrada · ${restaurante.nombre} · ${restaurante.ciudad.nombre}`;
+const descripcion = `La página que buscas no existe. Vuelve al inicio, mira la carta o reserva una mesa en ${restaurante.nombre}, ${restaurante.ciudad.nombre}.`;
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="sb">
+    <Cabecera restaurante={restaurante} />
+    <main id="contenido">
+      <CabezaPagina
+        tira="inicio"
+        video={{ src: '/video/lugar.mp4', poster: '/video/lugar-poster.webp', etiqueta: 'La terraza de Brangus Campestre' }}
+        ojo="Error 404"
+      >
+        Esta página <em>no existe</em>
+        <p class="sb-cabeza__acciones" slot="acciones">
+          <a class="sb-boton sb-boton--lleno" href="/">Ir al inicio</a>
+          <a class="sb-boton" href="/carta/">Ver la carta</a>
+          <a class="sb-boton" href="/reservas/">Reservar una mesa</a>
+          <a class="sb-boton" href="/contacto/">Cómo llegar</a>
+        </p>
+      </CabezaPagina>
+      <section class="sb-404" aria-labelledby="sb-404-titulo">
+        <p class="sb-ojo">Quizá el enlace cambió</p>
+        <h2 class="sb-404__titulo" id="sb-404-titulo">Volver al camino</h2>
+        <p class="sb-404__texto sb-tenue">
+          Revisa la dirección o vuelve por donde viniste: la carta, las reservas y cómo llegar siguen a un toque.
+        </p>
+      </section>
+      <Marquesina frases={["Donde la carne se convierte en experiencia", "Brangus Campestre", "Since 2000", "Espacios que enamoran", "#MeEncantaBrangus", "Restaurante campestre", "Villavicencio"]} />
+      <HorarioHoy horarios={restaurante.horarios} />
+      <Separador />
+    </main>
+    <Pie restaurante={restaurante} />
+    <BarraAcciones />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/islas/cargador.ts';
+</script>
+
+<style>
+  .sb-404 {
+    inline-size: min(calc(100% - 2 * var(--espacio-lg)), 52rem);
+    margin-inline: auto;
+    margin-block: var(--espacio-xl);
+    display: grid;
+    gap: var(--espacio-xs);
+  }
+
+  .sb-404__titulo {
+    margin: 0;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.9rem, 1rem + 2.4vw, 2.8rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .sb-404__texto {
+    margin: 0;
+    max-inline-size: 60ch;
+  }
+</style>

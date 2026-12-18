@@ -15,9 +15,10 @@
  * del home, para que la igualdad entre las dos páginas se pueda verificar sobre
  * el HTML entregado.
  *
- * K2 · el mapa es un `<a href>`: la página no incrusta ningún mapa ni pide
- * recursos a terceros en la carga inicial. Las hojas, las fuentes y el icono
- * salen del propio origen.
+ * K2 · el mapa se publica como un `<iframe>` de Google Maps con las
+ * coordenadas de `restaurante.json`, `loading="lazy"`, `title` descriptivo y
+ * `referrerpolicy="no-referrer-when-downgrade"`, más el enlace «Abrir en
+ * Google Maps». Decisión del humano del 2026-12-17: el iframe se conserva.
  *
  * K3 · el horario se monta desde `Horario.astro`, la misma pieza del home: los
  * tres bloques y el aviso de que los festivos se confirman por WhatsApp no se

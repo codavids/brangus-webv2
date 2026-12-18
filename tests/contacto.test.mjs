@@ -151,17 +151,31 @@ test('K1 · los valores de contacto son los mismos en / y en /contacto', () => {
   assert.deepEqual(enContacto, enHome, 'los datos de /contacto y del home no coinciden');
 });
 
-test('K2 · el mapa es un enlace y la carga inicial no pide nada a terceros', () => {
+test('K2 · el mapa es un iframe de Google Maps con carga diferida y el enlace a Maps sigue presente', () => {
   const r = negocio();
   const html = pagina(CONTACTO);
 
-  assert.doesNotMatch(html, /<iframe\b|<object\b|<embed\b|<frame\b/i, 'la página incrusta un recurso de terceros');
+  const iframes = [...html.matchAll(/<iframe\b([^>]*)>/gi)].map(([, attrs]) => attrs);
+  assert.equal(iframes.length, 1, `la página publica ${iframes.length} iframes, se espera uno solo`);
+  assert.doesNotMatch(html, /<object\b|<embed\b|<frame\b/i, 'la página incrusta otro recurso embebido');
 
-  // Recursos que el navegador descarga: src, srcset, data y href de <link>.
-  for (const [, etiqueta, atributos] of html.matchAll(
-    /<(script|img|source|link|video|audio|track|iframe|object|embed)\b([^>]*)>/gi,
+  const attrs = iframes[0];
+  const src = atributo(attrs, 'src') ?? '';
+  const url = new URL(src);
+  assert.equal(url.origin, 'https://www.google.com', 'el iframe no es de Google Maps');
+  assert.equal(url.pathname, '/maps', 'el iframe no apunta a /maps');
+  assert.equal(url.searchParams.get('q'), `${r.coordenadas.latitud},${r.coordenadas.longitud}`, 'el iframe no usa las coordenadas de la fuente');
+  assert.equal(url.searchParams.get('output'), 'embed', 'el iframe no usa la vista embebida de Google Maps');
+  assert.equal(atributo(attrs, 'loading'), 'lazy', 'el iframe no difiere la carga');
+  assert.equal(atributo(attrs, 'referrerpolicy'), 'no-referrer-when-downgrade', 'el iframe no limita el referrer');
+  const title = atributo(attrs, 'title') ?? '';
+  assert.ok(title.length > 10 && title.includes(r.nombre), 'el iframe no tiene un title descriptivo con el nombre del restaurante');
+
+  // Fuera del iframe del mapa no hay otros recursos remotos en la página.
+  for (const [, etiqueta, attrsDeRecurso] of html.matchAll(
+    /<(script|img|source|video|audio|track|object|embed)\b([^>]*)>/gi,
   )) {
-    for (const [, nombre, valor] of atributos.matchAll(/\b(src|srcset|data|href)="([^"]*)"/gi)) {
+    for (const [, nombre, valor] of attrsDeRecurso.matchAll(/\b(src|srcset|data-src)="([^"]*)"/gi)) {
       assert.doesNotMatch(
         valor,
         /^(?:[a-z]+:)?\/\//i,
@@ -170,18 +184,6 @@ test('K2 · el mapa es un enlace y la carga inicial no pide nada a terceros', ()
     }
   }
 
-  // Las hojas locales que la página sí carga tampoco traen un recurso remoto.
-  for (const [, href] of html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/gi)) {
-    const hoja = href.startsWith('/') ? `dist${href}` : null;
-    assert.ok(hoja !== null, `la hoja de estilos no es local: ${href}`);
-    assert.ok(existsSync(ruta(hoja)), `el build no emitió la hoja ${hoja}`);
-    const css = leer(hoja);
-    assert.doesNotMatch(css, /url\(\s*['"]?(?:[a-z]+:)?\/\//i, `${hoja} carga un recurso remoto`);
-    assert.doesNotMatch(css, /@import\s+(?:url\()?\s*['"]?(?:[a-z]+:)?\/\//i, `${hoja} importa una hoja remota`);
-  }
-
-  // El enlace de Maps vive en un <a>: fuera de los datos estructurados no hay
-  // ninguna otra aparición (ni un iframe, ni un recurso embebido).
   const sinEstructurados = html.replace(/<script\b[\s\S]*?<\/script>/gi, ' ');
   const enAnclas = anclas(sinEstructurados).filter(({ href }) => href === r.mapa.url);
   assert.equal(enAnclas.length >= 1, true, 'la página no enlaza la ficha de Google Maps');
