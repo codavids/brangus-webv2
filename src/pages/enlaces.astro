@@ -12,6 +12,8 @@ import '../styles/sin-brief-ajustes.css';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Estado from '../components/Estado.astro';
+import FondoAncho from '../components/sin-brief/FondoAncho.astro';
+import VideoPanel from '../components/sin-brief/VideoPanel.astro';
 import logo from '../assets/logo-brangus-sin-circulo.png';
 import marca from '../data/marca.json';
 import datos from '../data/restaurante.json';
@@ -22,15 +24,18 @@ const restaurante = validarRestaurante(datos);
 const resena = marca.resenaGoogle;
 const titulo = `${restaurante.nombre} · Enlaces · Villavicencio`;
 const descripcion = `Mira la carta de ${restaurante.nombre} y déjanos tu reseña en Google.`;
+const cinta = 'Brangus Campestre ★ Since 2000 ★ Carne a la brasa ★ Villavicencio ★ Brangus Campestre ★ Since 2000 ★ Carne a la brasa ★ Villavicencio ★';
 ---
 
 <Base titulo={titulo} descripcion={descripcion}>
   <div class="sb sb-enl">
     <div class="sb-enl__fondo" aria-hidden="true">
-      <img src="/video/parrilla-poster.webp" alt="" />
-      <video src="/video/parrilla.mp4" autoplay muted loop playsinline preload="metadata" poster="/video/parrilla-poster.webp"></video>
+      <VideoPanel src="/video/parrilla.mp4" poster="/video/parrilla-poster.webp" etiqueta="La parrilla de Brangus Campestre" prioridad clase="sb-enl__movil" />
+      <FondoAncho nombre="inicio" clase="sb-enl__ancho" />
     </div>
-    <p class="sb-enl__cinta" aria-hidden="true"><span>Brangus Campestre ★ Since 2000 ★ Carne a la brasa ★ Villavicencio ★ Brangus Campestre ★ Since 2000 ★ Carne a la brasa ★ Villavicencio ★&nbsp;</span><span>Brangus Campestre ★ Since 2000 ★ Carne a la brasa ★ Villavicencio ★ Brangus Campestre ★ Since 2000 ★ Carne a la brasa ★ Villavicencio ★&nbsp;</span></p>
+    <p class="sb-enl__cinta" aria-hidden="true">
+      {Array.from({ length: 4 }).map(() => <span>{cinta}&nbsp;</span>)}
+    </p>
     <main class="sb-enl__caja" data-isla="hoy">
       <Image class="sb-enl__logo" src={logo} alt={`Logo de ${restaurante.nombre}`} width={240} height={137} densities={[1, 2]} loading="eager" />
       <h1 class="sb-enl__titulo">¿Qué se te antoja <em>hoy?</em></h1>
@@ -72,6 +77,18 @@ const descripcion = `Mira la carta de ${restaurante.nombre} y déjanos tu reseñ
   .sb-enl { position: relative; isolation: isolate; overflow: hidden; min-block-size: 100svh; display: grid; place-items: center; padding: 3.5rem 1.25rem 2.5rem; color: #fff; background: var(--color-carbon); }
   .sb-enl__fondo { position: absolute; inset: 0; z-index: -1; }
   .sb-enl__fondo img, .sb-enl__fondo video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .sb-enl__fondo .sb-video, .sb-enl__fondo .sb-fondo {
+    position: absolute; inset: 0; z-index: 0; margin: 0;
+    inline-size: 100%; block-size: 100%; aspect-ratio: auto; overflow: visible;
+    border-radius: 0; outline: none; box-shadow: none;
+  }
+  .sb-enl__fondo .sb-video::after, .sb-enl__fondo .sb-fondo::after { content: none; }
+  @media (max-width: 59.99rem) {
+    .sb-enl__fondo .sb-enl__ancho { display: none; }
+  }
+  @media (min-width: 60rem) {
+    .sb-enl__fondo .sb-enl__movil { display: none; }
+  }
   .sb-enl__fondo::after {
     content: ''; position: absolute; inset: 0;
     background:
@@ -80,7 +97,7 @@ const descripcion = `Mira la carta de ${restaurante.nombre} y déjanos tu reseñ
       linear-gradient(180deg, rgb(12 10 9 / 0.62), rgb(12 10 9 / 0.88));
   }
   .sb-enl__cinta {
-    position: absolute; inset: 0 0 auto; margin: 0; padding: 0.55rem 0; display: flex; white-space: nowrap; overflow: hidden;
+    position: absolute; inset: 0 auto auto 0; inline-size: 100vw; max-inline-size: none; margin: 0; padding: 0.55rem 0; display: flex; white-space: nowrap; overflow: hidden;
     background: var(--color-rojo); font-family: var(--fuente-titulos); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.95rem;
   }
   .sb-enl__cinta span { flex: none; animation: enl-cinta 22s linear infinite; padding-inline-end: 0.3em; }
@@ -134,3 +151,7 @@ const descripcion = `Mira la carta de ${restaurante.nombre} y déjanos tu reseñ
     .sb-enl__fondo video { display: none; }
   }
 </style>
+
+<script>
+  import '../scripts/islas/cargador.ts';
+</script>
