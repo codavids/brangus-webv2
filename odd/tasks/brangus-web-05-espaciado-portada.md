@@ -26,6 +26,8 @@ Pierna: corregir el hueco vacío entre la cabecera y el contenido en las portada
 - T2 · S4 · `src/styles/sin-brief.css` · 2bffa63
 - T3 · S5 · medición headless en 13 dispositivos × 8 rutas + capturas · 2bffa63
 - T4 · S7 · commit y push a ambos repos + verificación en Vercel · 2bffa63 + commit de este documento
+- T5 · S8 · `src/styles/sin-brief.css`, `src/styles/sin-brief-paginas.css` · a987245
+- T6 · S7, S8 · push a ambos repos + verificación en Vercel · a987245
 
 ## Log
 
@@ -45,3 +47,5 @@ Pierna: corregir el hueco vacío entre la cabecera y el contenido en las portada
 **L2** — «ya se arreglo en desktop, pero en mobil se movio hacia abajo: [Image #1]»
 
 **Corrección (2026-12-18).** El hueco superior desapareció, pero al alinear arriba se trasladó al fondo en móvil: `.sb-hero` seguía con `min-block-size: 100svh` y `.sb-cabeza--foto` con `78svh`. Se agregó en `@media (max-width: 59.99rem)` `min-block-size: auto` para `.sb-hero` y `.sb-cabeza--foto`; en escritorio se mantiene la altura completa. Verificación local en los 13 dispositivos × 8 rutas: `heroBottomGap` móvil entre 32 y 48 px (antes hasta ~390 px), hueco superior ≤ 34 px, 0 solapamiento con la barra, 0 overflow, 0 errores de consola; build exit 0 y tests 120 pass / 69 fail preexistentes.
+
+**Deploy verificado (2026-12-18).** `a987245` pusheado a `codavids/brangus-web` y `codavids/brangus-webv2`; Vercel redeployó. Medición en vivo: en 360×640, 375×667, 390×844 y 440×956 el `heroBottomGap` quedó en 29–48 px y el hueco superior en 12–32 px; solapamiento con la barra 0 px, overflow 0, errores de consola 0, también en `/carta/`, `/reservas/` y `/404.html`. Escritorio 1920×1080 mantiene la portada completa y el 404 propio sigue respondiendo 404.
