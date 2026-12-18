@@ -39,7 +39,7 @@
 }
 
 .sb-cabeza__in {
-  align-self: end;
+  align-self: start;
   display: grid;
   gap: var(--espacio-md);
   inline-size: min(100%, 90rem);
@@ -48,7 +48,7 @@
 }
 
 .sb-cabeza--foto .sb-cabeza__in {
-  padding-block-start: 8rem;
+  padding-block-start: calc(4.5rem + 2rem);
 }
 
 .sb-cabeza__titulo {

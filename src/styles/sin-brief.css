@@ -121,12 +121,19 @@
 }
 
 .sb-hero__in {
-  align-self: end;
+  align-self: start;
   display: grid;
   gap: var(--espacio-lg);
   inline-size: min(100%, 90rem);
   margin-inline: auto;
-  padding: 8rem var(--espacio-lg) var(--espacio-xl);
+  padding: calc(4.5rem + 2rem) var(--espacio-lg) var(--espacio-xl);
+}
+
+@media (max-width: 59.99rem) and (max-height: 700px) {
+  .sb-hero__in {
+    gap: var(--espacio-sm);
+    padding-block-start: calc(4.5rem + var(--espacio-sm));
+  }
 }
 
 .sb-hero__ojo {
