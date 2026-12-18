@@ -19,10 +19,10 @@ Pierna: ítems 2, 3 y 4 del backlog de la auditoría: página 404, sincronizaci�
 
 ## Tasks
 
-- T1 · S1 · `tests/404.test.mjs` · pendiente
-- T2 · S1 · `src/pages/404.astro` · pendiente
-- T3 · S2 · repositorio `main` y worktree `flounder` · pendiente
-- T4 · S3 · `src/pages/contacto.astro`, `tests/contacto.test.mjs`, `odd/tasks/brangus-web-04-cierre-produccion.md` · pendiente
+- T1 · S1 · `tests/404.test.mjs` · 3b479d8
+- T2 · S1 · `src/pages/404.astro` · 3b479d8
+- T3 · S2 · repositorio `main` y worktree `flounder` · dcb4010 + 3b479d8 + commit de este documento
+- T4 · S3 · `src/pages/contacto.astro`, `tests/contacto.test.mjs`, `odd/tasks/brangus-web-04-cierre-produccion.md` · 3b479d8
 
 ## Log
 
@@ -33,4 +33,6 @@ https://brangus-webv2.vercel.app/»
 
 **Decisión del humano (2026-12-17).** Se conserva el iframe de Google Maps en `/contacto`; no se elimina. Queda documentado en S3 y en el comentario de `src/pages/contacto.astro`.
 
-**Evidencia de sincronización.** `dcb4010` — `feat: apply sin-brief redesign with videos, photos and links page` (157 archivos del trabajo pendiente de Desktop). Los archivos de depuración (`t.log`, `v.json`, `v2-movil.png`, `docs/carta-3-raw.txt`) quedaron sin commitear.
+**Evidencia de sincronización.** `dcb4010` — `feat: apply sin-brief redesign with videos, photos and links page` (157 archivos del trabajo pendiente de Desktop). `3b479d8` — `feat: add 404 page and keep Google Maps iframe on contact` (404, tests, comentario K2 y este documento). Los archivos de depuración (`t.log`, `v.json`, `v2-movil.png`, `docs/carta-3-raw.txt`) quedaron sin commitear.
+
+**Verificación (2026-12-17).** RED de S1 observado antes de crear la página: 3 de 4 pruebas de `tests/404.test.mjs` fallaban. Verde tras implementar: `npm run build` exit 0 con 8 páginas (incluye `dist/404.html`); `node --test tests/404.test.mjs` 4/4; `node --test --test-name-pattern "K2" tests/contacto.test.mjs` 1/1; suite completa 120 pass / 69 fail (las 69 restantes son el contrato viejo del esqueleto, ajenas a esta iteración). Render del 404 en 390×844, 768×1024 y 1440×900: 0 overflow horizontal, 0 errores de consola, 0 respuestas ≥400. `flounder` quedó actualizado al mismo `HEAD` que `main`.
