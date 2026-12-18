@@ -21,10 +21,10 @@ Pierna: corregir el hueco vacío entre la cabecera y el contenido en las portada
 
 ## Tasks
 
-- T1 · S1, S2, S3 · `src/styles/sin-brief.css`, `src/styles/sin-brief-paginas.css` · pendiente
-- T2 · S4 · `src/styles/sin-brief.css` · pendiente
-- T3 · S5 · medición headless en 9 dispositivos × 7 rutas + capturas · pendiente
-- T4 · S7 · commit y push a ambos repos + verificación en Vercel · pendiente
+- T1 · S1, S2, S3 · `src/styles/sin-brief.css`, `src/styles/sin-brief-paginas.css` · 2bffa63
+- T2 · S4 · `src/styles/sin-brief.css` · 2bffa63
+- T3 · S5 · medición headless en 13 dispositivos × 8 rutas + capturas · 2bffa63
+- T4 · S7 · commit y push a ambos repos + verificación en Vercel · 2bffa63 + commit de este documento
 
 ## Log
 
@@ -38,3 +38,5 @@ Pierna: corregir el hueco vacío entre la cabecera y el contenido en las portada
 - S1/S2/S3: hueco cabecera→primer contenido entre 12 y 33 px en `/` y 32–33 px en `/carta/`, `/reservas/`, `/eventos/`, `/contacto/`, `/preguntas-frecuentes/` y `/404.html` (antes llegaba a 423 px).
 - S4: 0 px de solapamiento entre `.sb-hero__acciones` y `.sb-barra` en todos los dispositivos móviles (antes 25–31 px).
 - S5: 0 overflow horizontal, 0 errores de consola en los 104 renders. Capturas revisadas en 360×640, 375×667, 440×956 y 1920×1080.
+
+**Deploy verificado (2026-12-18).** `2bffa63` pusheado a `codavids/brangus-web` y `codavids/brangus-webv2`; Vercel redeployó y la medición en vivo confirmó: hueco de 20 px en iPhone SE 375×667, 32 px en iPhone 16 Pro Max 440×956 y 32 px en escritorio 1920×1080 (home, `/carta/`, `/reservas/`, `/404.html`); 0 solapamiento de CTA con la barra fija, 0 overflow horizontal, 0 errores de consola; `/404.html` sigue devolviendo la página propia con estado 404.
