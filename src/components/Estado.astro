@@ -25,13 +25,17 @@ const { horarios } = Astro.props;
 <script>
   import { estadoDeApertura } from '../lib/estado.ts';
 
-  const badge = document.querySelector<HTMLElement>('[data-estado]');
-  if (badge !== null) {
-    const horarios = JSON.parse(badge.dataset.horarios ?? '[]');
-    const { texto } = estadoDeApertura(new Date(), horarios);
-    if (texto !== null) {
-      badge.textContent = texto;
-      badge.hidden = false;
+  // Todos los indicadores de la página, y se repinta cada minuto y al volver a
+  // la pestaña: quien deja la página abierta no lee «Abierto» después del cierre.
+  const pintar = (): void => {
+    for (const badge of document.querySelectorAll<HTMLElement>('[data-estado]')) {
+      const horarios = JSON.parse(badge.dataset.horarios ?? '[]');
+      const { texto } = estadoDeApertura(new Date(), horarios);
+      badge.hidden = texto === null;
+      if (texto !== null) badge.textContent = texto;
     }
-  }
+  };
+  pintar();
+  setInterval(pintar, 60_000);
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && pintar());
 </script>

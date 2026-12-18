@@ -1,0 +1,38 @@
+---
+/**
+ * Reseñas de Google en el inicio. Los textos son reseñas reales (resenas.json);
+ * no se inventan ni se reescriben. Botón para dejar reseña: usa marca.resenaGoogle
+ * y queda inactivo mientras ese enlace esté vacío.
+ */
+import datos from '../../data/resenas.json';
+import marca from '../../data/marca.json';
+const { calificacion, total, resenas } = datos;
+const llenas = Math.round(calificacion);
+const iniciales = (n: string) => n.split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+---
+
+<section class="sb-resenas" aria-labelledby="sb-resenas-t">
+  <div class="sb-resenas__cab">
+    <p class="sb-ojo">Lo que dicen en Google</p>
+    <h2 id="sb-resenas-t">Nuestros clientes <em>opinan</em></h2>
+    <p class="sb-resenas__nota">
+      <strong>{calificacion.toString().replace('.', ',')}</strong>
+      <span class="sb-resenas__est" aria-hidden="true">{'★'.repeat(llenas)}<span>{'★'.repeat(5 - llenas)}</span></span>
+      <span>{total} reseñas en Google</span>
+    </p>
+  </div>
+  <ul class="sb-resenas__lista">
+    {resenas.map((r) => (
+      <li class="sb-resena">
+        <p class="sb-resena__est" aria-label="5 de 5 estrellas">★★★★★</p>
+        <blockquote><p>{r.texto}</p></blockquote>
+        <p class="sb-resena__autor"><span class="sb-resena__ini" aria-hidden="true">{iniciales(r.autor)}</span>{r.autor}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="sb-resenas__pie">
+    {marca.resenaGoogle
+      ? <a class="sb-resenas__btn" href={marca.resenaGoogle} target="_blank" rel="noopener">★ Déjanos tu reseña</a>
+      : <a class="sb-resenas__btn" role="link" aria-disabled="true">★ Déjanos tu reseña</a>}
+  </div>
+</section>

@@ -31,10 +31,17 @@ const DIAS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 // vive en `restaurante.json`.
 const COCINA = 'Carnes a la parrilla';
 
+const origen = Astro.site ?? new URL(Astro.url.origin);
+
 const datos = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
+  '@id': new URL('/#restaurante', origen).href,
   name: restaurante.nombre,
+  url: new URL('/', origen).href,
+  image: new URL('/og-brangus.jpg', origen).href,
+  menu: new URL('/carta/', origen).href,
+  acceptsReservations: true,
   telephone: restaurante.telefono,
   address: {
     '@type': 'PostalAddress',

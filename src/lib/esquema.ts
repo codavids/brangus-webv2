@@ -260,7 +260,6 @@ export function formatearDireccion(restaurante: Restaurante): string {
     restaurante.direccion.calle,
     restaurante.ciudad.nombre,
     restaurante.ciudad.departamento,
-    restaurante.ciudad.pais,
   ].join(', ');
 }
 

@@ -29,7 +29,15 @@ Los datos viven en archivos y **no se reescriben**:
 | --- | --- |
 | `src/data/restaurante.json` | Nombre, dirección, referencia, teléfono, WhatsApp, Instagram, coordenadas, mapa, horarios |
 | `src/data/carta.json` | 75 ítems en 12 categorías, con precios en COP. Vinos y tragos sin precio |
-| `src/assets/fotos/inventario.json` | Fotos con su descripción y sus medidas |
+| `src/assets/fotos/inventario.json` | Fotos con su descripción, sus medidas y, cuando corresponde, el plato al que pertenecen |
+
+**Hay nueve fotos de plato autorizadas.** El restaurante nombró los archivos con el nombre
+real del plato y esa correspondencia está verificada: `tomahawk`, `punta-de-anca`,
+`filet-mignon`, `bluecheese-steak`, `salmon-pasion`, `hamburguesa-brangus`,
+`hamburguesa-latina`, `hamburguesa-tradicional` y `casaguas`. **Sólo esas nueve se pueden
+presentar como un plato.** El resto —ambiente y una foto estacional sin plato en la carta—
+es material de relleno: textura y atmósfera, nunca «esto es lo que te sirven». El detalle
+está en `docs/fotos-por-plato.md`.
 
 **Prohibido inventar**: precios, horarios, capacidad de eventos, parqueadero, medios
 de pago, platos nuevos, promociones o años de trayectoria. Si un dato falta, se ve
@@ -62,11 +70,39 @@ declarala y justificá el peso: cada familia suma entre 30 y 65 KB.
 - La carta completa en el HTML entregado, legible sin JavaScript.
 
 ## Presupuesto: números, no intenciones
-
 - Primera carga: HTML + CSS + fuentes ≤ **200 KB** sin comprimir.
 - JavaScript propio ≤ **3 KB**.
-- Imagen del primer pantallazo ≤ **150 KB** en el archivo que el navegador descarga.
-- **LCP ≤ 2,5 s** en 4G con CPU ralentizada 4×.
+- CLS ≤ **0,1**. Hoy mide 0 en las seis rutas; cualquier animación nueva consume de acá.
+- **LCP ≤ 2,5 s** en 4G con CPU ralentizada 4×. Lo medido hoy: entre 0,7 y 1,8 s.
+
+## Movimiento: qué se puede animar y qué se paga
+
+El sitio puede ser mucho más dinámico que hoy sin tocar su velocidad de lectura. La
+condición es una sola y no se negocia:
+
+> **Ningún contenido puede depender de JavaScript para existir.**
+
+Todo el texto —carta, precios, horarios, respuestas— tiene que estar en el HTML que
+llega del servidor. GSAP, CSS y View Transitions animan elementos que ya están en el
+documento; lo que está prohibido es generarlos con JS, porque entonces un rastreador
+de IA lee una página vacía.
+
+Con esa condición cumplida, el movimiento tiene su propio presupuesto:
+
+| Rubro | Antes | Con movimiento |
+| --- | --- | --- |
+| JavaScript por página | ≤ 3 KB en todas | ≤ **60 KB en las que animan**; las otras siguen en 0 |
+| Bytes de primera carga | ≤ 200 KB | igual: sin video de fondo |
+| CLS | ≤ 0,1 | **≤ 0,1, medido después de animar** |
+| LCP | ≤ 2,5 s | igual, y ningún efecto puede ser requisito para pintar |
+
+**Se anima `transform`, `opacity`, `filter` y `clip-path`. Nunca `width`, `height`,
+`top`, `left` ni `margin`.** Si una animación mueve el layout, rompe el CLS y el daño
+supera al beneficio. Las animaciones se disparan **después** del primer pintado: la
+portada se pinta y después se mueve.
+
+Una librería de movimiento (GSAP y similares) sólo entra si el efecto es imposible en
+CSS, se carga como isla en esa página y su razón queda escrita al lado del código.
 
 ## Qué entregar
 

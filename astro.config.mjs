@@ -12,4 +12,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://branguscampestre.test',
   output: 'static',
+  // CSS dentro del HTML: son ~12 kB comprimidos y evita dos peticiones que frenan el primer pintado.
+  build: { inlineStylesheets: 'always' },
 });

@@ -12,3 +12,7 @@ Thumbs.db
 # material heredado del cliente, fuera del sitio
 src/src_virgen/
 src/entregables-brangus.docx
+
+# paquete para el modelo de UI (artefacto, se regenera)
+paquete-ui.zip
+paquete-ui/

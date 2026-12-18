@@ -1,14 +1,34 @@
 # Carta de Brangus Campestre — fuente del cliente
 
-Transcripción literal de la carta que envió el restaurante el 27 de noviembre de 2026.
-**Este archivo es la fuente de verdad de nombres y precios.** Nadie vuelve a derivar
-precios del PDF (`src/src_virgen/Carta Brangus Campestre  2.pdf`): la extracción de
-texto de ese PDF está incompleta y desordenada.
+Transcripción de **`Carta Brangus Campestre  3.pdf`**, la carta vigente que el cliente
+entregó el 1 de diciembre de 2026. Reemplaza por completo la versión anterior:
+se retiraron platos y se agregaron secciones.
 
-Conteo: **42 platos principales**, 10 adiciones, 15 bebidas, 6 licores con precio.
-Los vinos y los tragos vienen sin precio indicado.
+Total: **66 ítems** en 15 categorías.
 
----
+**Esto es la fuente de verdad de nombres y precios.** Ningún precio se escribe en el
+código: `src/data/carta.json` se genera desde acá.
+
+## Cambios respecto de la carta anterior
+
+- **Nuevo:** Ensaladas (Ensalada César), Pastas (boloñesa y tres quesos), Sancocho como
+  categoría propia, y Cerdo y Pescados separados.
+- **Retirado:** bandeja paisa 3 pisos, ajiaco santafereño, mondongo, mojarra frita,
+  crema de espinaca, medio pollo a la parrilla, limonada de coco, limonada de cereza,
+  piña hierbabuena, Mr Tea, fríjol y arepa con queso entre las adiciones.
+- **Precio cambiado:** crema de pollo pasó de $20.000 a $23.000.
+- **Renombrado:** «Alitas a la BBQ» es ahora «Alitas BBQ».
+- **Restricción de día:** el sancocho se ofrece «sábado, domingos y lunes festivos».
+  Antes la carta decía viernes; ahora empieza el sábado.
+
+## Supuestos y dudas
+
+- `[verificar]` **Precios de las adiciones.** En el PDF las columnas de nombre y precio
+  quedan desalineadas al extraer el texto. Los montos publicados (yuca $4.000, papa
+  $4.000) son los de la versión anterior; conviene que el cliente los confirme.
+- `[confirmado]` Los acompañamientos por tipo de corte: los cortes especiales llevan
+  papa sour cream, plátano tentación y ensalada; los cortes Brangus, papa sour cream,
+  maduro y ensalada.
 
 ## Entradas
 
@@ -18,10 +38,15 @@ Los vinos y los tragos vienen sin precio indicado.
 | Rellena | $20.000 |
 | Casaguas | $26.000 |
 | Chorizo | $23.000 |
-| Crema de espinaca | $18.000 |
-| Crema de pollo | $20.000 |
+| Crema de pollo | $23.000 |
 
-## Picadas
+## Ensaladas
+
+| Plato | Precio |
+| --- | --- |
+| Ensalada César | $38.000 |
+
+## Picadas de mamona o mixta
 
 | Plato | Precio |
 | --- | --- |
@@ -30,14 +55,19 @@ Los vinos y los tragos vienen sin precio indicado.
 | Picada para 2 | $76.000 |
 | Picada para 4 | $152.000 |
 
+## Sancocho
+
+| Plato | Precio |
+| --- | --- |
+| Sancocho de res | $38.000 |
+
 ## Aves
 
 | Plato | Precio |
 | --- | --- |
 | Suprema a la parrilla | $38.000 |
 | Suprema napolitana | $38.000 |
-| Alitas a la BBQ | $30.000 |
-| Medio pollo a la parrilla | $40.000 |
+| Alitas BBQ | $30.000 |
 
 ## Cortes especiales
 
@@ -48,8 +78,6 @@ Los vinos y los tragos vienen sin precio indicado.
 | Steak tres pimientas | $72.000 |
 | Lomito Brangus | $69.000 |
 | Bluecheese steak | $72.000 |
-
-> Estos cortes incluyen **papa sour cream, plátano tentación y ensalada**, según la carta.
 
 ## Cortes Brangus
 
@@ -63,20 +91,30 @@ Los vinos y los tragos vienen sin precio indicado.
 | Tomahawk | $155.000 |
 | Porter house | $95.000 |
 
-> Según la carta, vienen acompañados de **papa sour cream, maduro y ensalada**.
-
-## Cerdo y pescados
+## Cerdo
 
 | Plato | Precio |
 | --- | --- |
 | Costillas BBQ | $53.000 |
+
+## Pescados
+
+| Plato | Precio |
+| --- | --- |
 | Salmón a la parrilla | $64.000 |
 | Salmón pasión | $67.000 |
 | Trucha al ajillo | $48.000 |
 
+## Pastas
+
+| Plato | Precio |
+| --- | --- |
+| Pasta boloñesa | $39.500 |
+| Pasta tres quesos | $42.000 |
+
 ## Hamburguesas
 
-| Hamburguesa | Precio |
+| Plato | Precio |
 | --- | --- |
 | Brangus | $38.000 |
 | Latina | $26.000 |
@@ -91,19 +129,6 @@ Los vinos y los tragos vienen sin precio indicado.
 | Nuggets de pollo | $28.000 |
 | Mini burger | $29.000 |
 
-## Platos típicos
-
-| Plato | Precio |
-| --- | --- |
-| Bandeja paisa 3 pisos | $48.000 |
-| Sancocho de res | $38.000 |
-| Ajiaco santafereño | $38.000 |
-| Mondongo | $38.000 |
-| Mojarra frita | $42.000 |
-
-> La carta indica que el sancocho, el mondongo y la mojarra se ofrecen **viernes,
-> sábados, domingos y lunes festivos**.
-
 ## Adiciones
 
 | Producto | Precio |
@@ -112,36 +137,30 @@ Los vinos y los tragos vienen sin precio indicado.
 | Papa | $4.000 |
 | Aguacate | $6.000 |
 | Guacamole | $7.000 |
-| Frijol | $10.000 |
 | 3 patacones | $6.500 |
 | Queso | $2.500 |
 | Papa francesa | $8.000 |
 | Arroz | $4.000 |
-| Arepa con queso | $7.000 |
 
 ## Bebidas
 
-| Bebida | Precio |
+| Producto | Precio |
 | --- | --- |
 | Cítrica | $10.000 |
 | Maracupanela, jarra pequeña | $13.000 |
 | Maracupanela, jarra grande | $20.000 |
 | Limonada, vaso | $8.500 |
 | Productos Postobón | $6.000 |
-| Limonada de coco | $13.000 |
-| Piña hierbabuena | $10.000 |
-| Limonada de cereza | $13.000 |
 | Té Hatsu —blanco, rosado o negro— | $10.000 |
 | Agua Hatsu con gas | $8.000 |
 | Agua Hatsu sin gas | $8.000 |
-| Mr Tea | $8.000 |
 | Soda Bretaña | $6.000 |
 | Agua Brisa con gas | $6.000 |
 | Agua Brisa sin gas | $5.000 |
 
 ## Licores
 
-| Bebida | Precio |
+| Producto | Precio |
 | --- | --- |
 | Coronita | $7.000 |
 | Club Colombia dorada | $7.000 |
@@ -149,40 +168,11 @@ Los vinos y los tragos vienen sin precio indicado.
 | Cola y Pola | $5.000 |
 | Costeñita | $5.000 |
 | Águila | $5.000 |
-| Vinos | Sin precio indicado |
-| Tragos | Sin precio indicado |
-
----
+| Vinos | Sin precio |
+| Tragos | Sin precio |
 
 ## Reglas de nombres para la web
 
-Los nombres de la carta no se corrigen ni se embellecen: se publican tal cual, porque son
-la interfaz entre lo que el cliente lee en la web y lo que pide en la mesa.
-
-- **«Rib eye»** va con espacio. No se escribe «Ribeye».
-- La hamburguesa se llama **«Brangus»**. «Hamburguesa Brangus» es contexto de categoría,
-  no el nombre del plato.
-- **«Baby junior»**, **«Bluecheese steak»**, **«Casaguas»** y **«Rellena»** se escriben
-  como en la carta, aunque parezcan inconsistencias.
-- La frase de acompañamiento de una sección **nunca** se aplica a platos de otra sección.
-
-## Pendientes de la carta
-
-1. **Precio de vinos y de tragos.** Hoy se muestran sin precio. No se inventa un valor
-   ni un texto de reemplazo («precio en el local», «consultar») sin autorización del
-   restaurante.
-2. **«Picada de mamona o mixta».** El PDF de la carta tiene ese título de sección, sin
-   precio y sin plato asociado, y no aparece en la lista del cliente. Confirmar si
-   existe o si era un encabezado.
-3. **Descripciones.** La lista del cliente no trae descripciones; el PDF sí, para la
-   mayoría de los platos. La carta web las usa, y las que falten quedan sin descripción
-   en lugar de inventarse.
-
-## Diferencias entre los dos acompañamientos
-
-No es un detalle de estilo: si la web mezcla los dos, el cliente reclama en la mesa.
-
-- **Cortes especiales** (Filet mignon, Lomito mozzarella, Steak tres pimientas, Lomito
-  Brangus, Bluecheese steak): papa sour cream, **plátano tentación** y ensalada.
-- **Cortes Brangus** (New York, Rib eye, Punta de anca, Churrasco, Baby beef, Tomahawk,
-  Porter house): papa sour cream, **maduro** y ensalada.
+- El nombre del plato se publica tal cual figura acá. «Rib eye» va con espacio; la
+  hamburguesa se llama «Brangus», no «Hamburguesa Brangus».
+- Vinos y tragos no traen precio: se publican sin precio y sin texto de reemplazo.

@@ -12,22 +12,27 @@
 
 @layer tokens {
   :root {
-    /* Paleta: los cuatro valores confirmados de la dirección A. */
-    --color-carbon: #100E0C;
-    --color-crema: #F7F2EA;
-    --color-brasa: #D06B36;
-    --color-accion: #1B7A4B;
+    /* Paleta: sólo los colores del logo (rojo, verde y blanco) sobre fondo oscuro.
+       El rojo y el verde se aclaran apenas donde van como texto sobre negro,
+       para que se lean (contraste AA). */
+    --color-carbon: #0C0A09;
+    --color-crema: #FFFFFF; /* blanco del logo */
+    --color-rojo: #E31E24; /* rojo del logo */
+    --color-verde: #136B35; /* verde del logo */
+    --color-brasa: #ED2A2F; /* rojo del logo, como texto sobre fondo oscuro */
+    --color-verde-claro: #1A8A45; /* verde del logo, como fondo con texto blanco */
+    --color-accion: var(--color-rojo);
 
     /* Semánticos derivados: ningún componente inventa un tono propio. */
     --color-fondo: var(--color-carbon);
     --color-texto: var(--color-crema);
     --color-acento: var(--color-brasa);
     --color-texto-tenue: color-mix(in oklab, var(--color-crema) 76%, var(--color-carbon));
-    --color-texto-sobre-accion: var(--color-crema);
+    --color-texto-sobre-accion: #FFFFFF;
     --color-borde: color-mix(in oklab, var(--color-crema) 20%, transparent);
 
     /* Tipografía: Fraunces para titulares, Inter para texto (S11). */
-    --fuente-titulos: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+    --fuente-titulos: 'Big Shoulders Display', 'Titulos Respaldo Angosto', 'Titulos Respaldo', sans-serif;
     --fuente-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     --texto-chico: 0.875rem;
     --texto-base: 1rem;
@@ -36,7 +41,7 @@
     --texto-titulo-3: 1.125rem;
     --interlineado-texto: 1.6;
     --interlineado-titulo: 1.15;
-    --peso-titulo: 600;
+    --peso-titulo: 800;
 
     /* Espacio y foco. */
     --espacio-xs: 0.5rem;
@@ -45,7 +50,8 @@
     --espacio-lg: 1.5rem;
     --espacio-xl: 2.5rem;
     --ancho-texto: 60ch;
-    --radio: 2px;
+    --radio: 6px;
+    --radio-boton: 999px;
     --foco-grosor: 3px;
     --foco-desplazamiento: 3px;
   }

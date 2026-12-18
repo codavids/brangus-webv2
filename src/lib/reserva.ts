@@ -19,7 +19,7 @@ import type { Whatsapp } from './esquema.ts';
 import { enlaceWhatsapp } from './whatsapp.ts';
 
 /** Los cinco campos de R2, en ese orden. */
-export type CampoId = 'nombre' | 'telefono' | 'fecha' | 'hora' | 'personas';
+export type CampoId = 'nombre' | 'telefono' | 'fecha' | 'hora' | 'personas' | 'ocasion';
 
 export interface CampoReserva {
   /** Identificador estable: nombre del control y clave del valor. */
@@ -34,6 +34,8 @@ export const CAMPOS_RESERVA: readonly CampoReserva[] = [
   { id: 'fecha', etiqueta: 'Fecha' },
   { id: 'hora', etiqueta: 'Hora' },
   { id: 'personas', etiqueta: 'Personas' },
+  // Opcional: cumpleaños, aniversario… Lo pidieron las pruebas con clientes.
+  { id: 'ocasion', etiqueta: 'Ocasión' },
 ];
 
 /** Lo que la persona escribió en cada campo. Un campo sin escribir llega vacío. */

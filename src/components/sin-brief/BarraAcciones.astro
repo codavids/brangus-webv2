@@ -1,0 +1,22 @@
+---
+/**
+ * Barra fija inferior en celular: las tres acciones que convierten siempre a
+ * un toque, en cualquier página. En /eventos el WhatsApp va al número de
+ * eventos. Desde 60rem no se muestra (la cabecera ya tiene el botón).
+ */
+import { rutaNormalizada } from '../../lib/rutas.ts';
+import { contacto } from '../../lib/contacto.ts';
+const ruta = rutaNormalizada(Astro.url.pathname);
+const enEventos = ruta === '/eventos';
+const enReservas = ruta === '/reservas';
+const whatsapp = enEventos ? contacto.eventos.whatsapp() : contacto.reservas.whatsapp();
+---
+
+<nav class="sb-barra" aria-label="Acciones rápidas">
+  <a class="sb-barra__principal" href={whatsapp} data-reserva-enlace={enReservas ? '' : undefined}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3c.2-.5.2-1 .1-1.1l-.6-.3Z"/></svg>
+    {enEventos ? 'Cotizar' : 'Reservar'}
+  </a>
+  <a href={enEventos ? contacto.eventos.tel : contacto.reservas.tel}>Llamar</a>
+  <a href={contacto.mapa}>Cómo llegar</a>
+</nav>

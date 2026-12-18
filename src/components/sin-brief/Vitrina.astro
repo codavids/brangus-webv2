@@ -1,0 +1,73 @@
+---
+/**
+ * Vitrina horizontal (isla `vitrina`).
+ *
+ * Sin JavaScript es una fila con scroll horizontal nativo y snap. Cuando la
+ * isla se activa (visible, con movimiento permitido y pantalla ancha), la
+ * sección se fija y el scroll vertical desplaza la fila: el efecto «pinned»
+ * de los sitios de agencia, en ~1 KB propio y sin librerías.
+ */
+import { Picture } from 'astro:assets';
+import { formatearPrecio } from '../../lib/destacados.ts';
+import { fotoDePlato, precioDe } from '../../lib/fotos-platos.ts';
+import carta from '../../data/carta.json';
+
+const NOMBRES = ['Tomahawk', 'Punta de anca', 'Filet mignon', 'Bluecheese steak', 'Salmón pasión', 'Brangus', 'Latina', 'Tradicional', 'Casaguas'];
+const descripcionDe = (nombre: string) =>
+  carta.categorias.flatMap((c) => c.items).find((i) => i.nombre === nombre)?.descripcion;
+const categoriaDe = (nombre: string) =>
+  carta.categorias.find((c) => c.items.some((i) => i.nombre === nombre))?.nombre ?? '';
+const platos = NOMBRES.map((nombre, i) => ({
+  nombre,
+  num: String(i + 1).padStart(2, '0'),
+  categoria: categoriaDe(nombre),
+  descripcion: descripcionDe(nombre),
+  precio: formatearPrecio(precioDe(nombre)),
+  foto: fotoDePlato(nombre)!,
+}));
+---
+
+<section class="sb-vitrina" aria-labelledby="sb-vitrina-titulo" data-isla="vitrina" data-movimiento="si">
+  <div class="sb-vitrina__fija">
+    <header class="sb-vitrina__cabeza">
+      <h2 id="sb-vitrina-titulo">La parrilla, <em>plato por plato</em></h2>
+      <a class="sb-boton" href="/carta/">Ver la carta completa</a>
+    </header>
+    <p class="sb-desliza" aria-hidden="true" data-desliza><span>Desliza para ver más</span><span class="sb-desliza__mano">→</span></p>
+    <ol class="sb-vitrina__pista" data-fila-deslizable>
+      {
+        platos.map((p) => (
+          <li class="sb-plato">
+            <Picture
+              src={p.foto.src}
+              alt={p.foto.alt}
+              widths={[360, 540, 720]}
+              sizes="(min-width: 60rem) 26rem, 78vw"
+              formats={['avif', 'webp']}
+              fallbackFormat="jpeg"
+              quality={55}
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="sb-plato__texto">
+              <span class="sb-plato__num" aria-hidden="true">{p.num}</span>
+              <p class="sb-plato__cat">{p.categoria}</p>
+              <h3><span data-plato>{p.nombre}</span></h3>
+              {p.descripcion && <p class="sb-plato__desc">{p.descripcion}</p>}
+              <p class="sb-plato__precio">{p.precio}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+<script>
+  // Oculta la pista «Desliza» en cuanto la persona mueve la fila.
+  for (const fila of document.querySelectorAll<HTMLElement>('[data-fila-deslizable]')) {
+    const aviso = fila.parentElement?.querySelector<HTMLElement>('[data-desliza]');
+    if (!aviso) continue;
+    fila.addEventListener('scroll', () => { if (fila.scrollLeft > 24) aviso.classList.add('sb-desliza--visto'); }, { passive: true });
+  }
+</script>
+

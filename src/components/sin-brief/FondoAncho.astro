@@ -1,0 +1,33 @@
+---
+/**
+ * Fondo de video horizontal (isla `video`): una foto real del restaurante
+ * animada (public/video/ancho-<nombre>.*). La foto fija sale del primer cuadro.
+ *
+ * Por defecto sólo existe en pantallas anchas: en celular el fondo es el video
+ * vertical, así que la imagen se declara con `media` y el celular no la baja.
+ * Con `siempre` se muestra en todos los tamaños (secciones bajo el pliegue).
+ */
+interface Props {
+  nombre: string;
+  clase?: string;
+  siempre?: boolean;
+}
+const { nombre, clase = '', siempre = false } = Astro.props;
+const poster = `/video/ancho-${nombre}-poster.webp`;
+// GIF transparente de 1 px: lo que "carga" el celular en lugar de la foto ancha.
+const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+---
+
+<figure class:list={['sb-fondo', clase, { 'sb-fondo--siempre': siempre }]} data-isla="video" data-movimiento="si" aria-hidden="true">
+  {
+    siempre ? (
+      <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+    ) : (
+      <picture>
+        <source media="(min-width: 60rem)" srcset={poster} />
+        <img src={PIXEL} alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
+      </picture>
+    )
+  }
+  <video data-src={`/video/ancho-${nombre}.mp4`} muted loop playsinline preload="none" width="1280" height="720"></video>
+</figure>

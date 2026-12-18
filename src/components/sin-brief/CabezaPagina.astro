@@ -1,0 +1,44 @@
+---
+/**
+ * Cabecera de página interior · variante sin brief. Foto a sangre opcional
+ * (decorativa, con zoom por scroll), ojo, `<h1>` gigante con barrido y entrada.
+ * El `<h1>` llega por slot para conservar el texto exacto de cada página.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import VideoPanel from './VideoPanel.astro';
+import FondoAncho from './FondoAncho.astro';
+import Estado from '../Estado.astro';
+import restaurante from '../../data/restaurante.json';
+interface Props {
+  ojo: string;
+  entrada?: string;
+  foto?: ImageMetadata;
+  posicion?: string;
+  /** Fondo horizontal en pantallas anchas (public/video/ancho-<nombre>.*). En celular se usa `video`. */
+  tira?: string;
+  /** Corre el fondo ancho a la derecha del titular. */
+  tiraDerecha?: boolean;
+  video?: { src: string; poster: string; etiqueta: string };
+}
+const { ojo, entrada, foto, posicion = '50% 50%', video, tira, tiraDerecha = false } = Astro.props;
+---
+
+<header class:list={['sb-cabeza', { 'sb-cabeza--foto': foto || tira, 'sb-cabeza--tira': tira }]}>
+  {
+    foto && !tira && !video && (
+      <div class="sb-cabeza__foto" aria-hidden="true">
+        <Picture src={foto} alt="" widths={[640, 960, 1280, 1600]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="jpeg" quality={55} loading="eager" fetchpriority="high" decoding="async" style={`object-position: ${posicion}`} />
+      </div>
+    )
+  }
+  {tira && <FondoAncho nombre={tira} clase={tiraDerecha ? 'sb-fondo--tira sb-fondo--derecha' : 'sb-fondo--tira'} />}
+  {video && <VideoPanel {...video} clase="sb-video--hero" prioridad />}
+  <div class="sb-cabeza__in">
+    <p class="sb-ojo">{ojo}</p>
+    <h1 class="sb-cabeza__titulo"><slot /></h1>
+    {/* La frase de entrada se dejó de mostrar a pedido del cliente. */}
+    <Estado horarios={restaurante.horarios} />
+    <slot name="acciones" />
+  </div>
+</header>

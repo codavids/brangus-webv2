@@ -32,7 +32,14 @@
  */
 import '../styles/tokens.css';
 import '../styles/base.css';
-import '../styles/reservas.css';
+import '../styles/sin-brief.css';
+import '../styles/sin-brief-paginas.css';
+import '../styles/sin-brief-ajustes.css';
+import Marquesina from '../components/sin-brief/Marquesina.astro';
+import VideoPanel from '../components/sin-brief/VideoPanel.astro';
+import CabezaPagina from '../components/sin-brief/CabezaPagina.astro';
+import { Picture } from 'astro:assets';
+import noche from '../assets/fotos/terraza-nocturna.jpeg';
 import datos from '../data/restaurante.json';
 import { validarRestaurante } from '../lib/esquema';
 import { fechaEnBogota } from '../lib/horarios';
@@ -40,8 +47,10 @@ import { CAMPOS_RESERVA } from '../lib/reserva';
 import type { CampoId } from '../lib/reserva';
 import { enlaceWhatsapp } from '../lib/whatsapp';
 import Base from '../layouts/Base.astro';
-import Cabecera from '../components/Cabecera.astro';
-import Pie from '../components/Pie.astro';
+import Cabecera from '../components/sin-brief/CabeceraSB.astro';
+import BarraAcciones from '../components/sin-brief/BarraAcciones.astro';
+import Separador from '../components/sin-brief/Separador.astro';
+import Pie from '../components/sin-brief/PieSB.astro';
 
 const restaurante = validarRestaurante(datos);
 const titulo = `Reservar mesa · ${restaurante.nombre} · ${restaurante.ciudad.nombre}`;
@@ -65,9 +74,10 @@ const hoy = fechaEnBogota(new Date());
 type CampoConAtributos = Exclude<CampoId, 'hora'>;
 const CAMPOS: Record<CampoConAtributos, Record<string, string>> = {
   nombre: { type: 'text', autocomplete: 'name' },
-  telefono: { type: 'tel', autocomplete: 'tel', inputmode: 'tel' },
+  telefono: { type: 'tel', autocomplete: 'tel', inputmode: 'tel', 'aria-invalid': 'false' },
   fecha: { type: 'date', min: hoy, 'aria-invalid': 'false' },
-  personas: { type: 'number', inputmode: 'numeric', min: '1' },
+  personas: { type: 'number', inputmode: 'numeric', min: '1', max: '999', step: '1', 'aria-invalid': 'false' },
+  ocasion: { type: 'text', placeholder: 'Cumpleaños, aniversario… (opcional)' },
 };
 
 const sitio = Astro.site;
@@ -91,28 +101,36 @@ const paginaLd = {
 
 <Base titulo={titulo} descripcion={descripcion}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(paginaLd)} />
-  <Cabecera restaurante={restaurante} />
-  <main id="contenido">
-    <article class="reserva">
-      <h1>Reservar una mesa</h1>
-      <p class="reserva__entrada">
-        Reserva por WhatsApp: el enlace abre el mensaje ya escrito. Esta página no guarda lo que
-        escribes ni lo manda a ningún servidor.
-      </p>
-
-      <fieldset
-        class="reserva__campos"
-        hidden
-        data-reserva-campos
-        data-reserva-numero={restaurante.whatsapp.numero}
-        data-reserva-saludo={restaurante.whatsapp.mensaje}
-        data-reserva-horarios={JSON.stringify(restaurante.horarios)}
-      >
-        <legend>Datos de la reserva</legend>
-        {CAMPOS_RESERVA.map((campo) => {
+  <!-- El formulario se ve desde el primer pintado (sin salto al cargar el script); sin JavaScript se oculta. -->
+  <noscript slot="head"><style>[data-reserva-campos]{display:none}</style></noscript>
+  <div class="sb">
+    <Cabecera restaurante={restaurante} />
+    <main id="contenido">
+          <CabezaPagina tira="reservas" video={{ src: '/video/reservas.mp4', poster: '/video/reservas-poster.webp', etiqueta: 'Brangus Campestre de noche' }} ojo="Reservas por WhatsApp" entrada="Cuéntanos cuándo vienes y cuántos son. Te confirmamos por WhatsApp.">
+            Reservar <em>una mesa</em>
+          </CabezaPagina>
+      <article class="sb-reserva" data-isla="mensaje" data-pc="4">
+        <div class="sb-reserva__mosaico" aria-hidden="true">
+          <VideoPanel src="/video/reservas.mp4" poster="/video/reservas-poster.webp" etiqueta="La entrada de Brangus de noche" clase="sb-mosaico sb-mosaico--1" />
+          <VideoPanel src="/video/parrilla.mp4" poster="/video/parrilla-poster.webp" etiqueta="La parrilla" clase="sb-mosaico sb-mosaico--2" />
+          <VideoPanel src="/video/eventos.mp4" poster="/video/eventos-poster.webp" etiqueta="Una celebración en el salón" clase="sb-mosaico sb-mosaico--3" />
+        </div>
+        <div class="sb-reserva__lado">
+          <VideoPanel src="/video/lugar.mp4" poster="/video/lugar-poster.webp" etiqueta="Una mesa de la terraza de Brangus Campestre" clase="sb-video--bloque" />
+        </div>
+        <div class="sb-reserva__panel">
+          <fieldset
+            class="sb-reserva__campos"
+            data-reserva-campos
+            data-reserva-numero={restaurante.whatsapp.numero}
+            data-reserva-saludo={restaurante.whatsapp.mensaje}
+            data-reserva-horarios={JSON.stringify(restaurante.horarios)}
+          >
+            <legend>Datos de la reserva</legend>
+            {CAMPOS_RESERVA.map((campo) => {
           const atributos = campo.id === 'hora' ? null : CAMPOS[campo.id];
           return (
-            <p class="reserva__campo">
+            <p class="sb-campo">
               <label for={`reserva-${campo.id}`}>{campo.etiqueta}</label>
               {campo.id === 'hora' ? (
                 <select id="reserva-hora" data-campo="hora" aria-invalid="false" disabled>
@@ -124,29 +142,33 @@ const paginaLd = {
             </p>
           );
         })}
-        <p class="reserva__error" id="reserva-error" data-reserva-error aria-live="polite"></p>
-      </fieldset>
-
-      <p class="reserva__acciones">
-        <a class="boton boton--primario" data-reserva-enlace href={reserva}>
-          Abrir WhatsApp con el mensaje
-        </a>
-      </p>
-
-      <p class="reserva__nota">
-        Si prefieres hablar por teléfono: <a href={telefono}>Llamar al restaurante</a>.
-      </p>
-
-      <noscript>
-        <p class="reserva__nota">
-          El formulario necesita JavaScript. Puedes reservar igual: abre el enlace de WhatsApp
-          —el mensaje se escribe allí— o llama al restaurante.
-        </p>
-      </noscript>
-    </article>
-  </main>
-  <Pie restaurante={restaurante} />
-  <script>
-    import '../scripts/reserva.ts';
-  </script>
+            <p class="sb-reserva__error" id="reserva-error" data-reserva-error aria-live="polite"></p>
+            <p class="sb-reserva__grupo" data-reserva-grupo hidden>
+              ¿Son 10 o más? También puedes cotizar con el equipo de eventos.
+              <a href="/eventos/">Ver eventos y grupos</a>
+            </p>
+          </fieldset>
+          <div class="sb-chat" aria-hidden="true">
+            <p class="sb-chat__para">Tu mensaje</p>
+            <p class="sb-chat__burbuja" data-burbuja>{restaurante.whatsapp.mensaje}</p>
+          </div>
+          <p class="sb-reserva__acciones">
+            <a class="sb-boton sb-boton--lleno sb-boton--grande" data-reserva-enlace href={reserva}>Reservar por WhatsApp</a>
+          </p>
+          <p class="sb-tenue">Si prefieres hablar por teléfono: <a href={telefono}>Llamar al restaurante</a>.</p>
+          <noscript>
+            <p class="sb-tenue">El formulario necesita JavaScript. Puedes reservar igual: abre el enlace de WhatsApp —el mensaje se escribe allí— o llama al restaurante.</p>
+          </noscript>
+        </div>
+      </article>
+      <Marquesina frases={["Donde la carne se convierte en experiencia", "Brangus Campestre", "Since 2000", "Espacios que enamoran", "#MeEncantaBrangus", "Restaurante campestre", "Villavicencio"]} />
+    </main>
+    <Pie restaurante={restaurante} />
+    <BarraAcciones />
+  </div>
 </Base>
+
+<script>
+  import '../scripts/reserva.ts';
+  import '../scripts/islas/cargador.ts';
+</script>

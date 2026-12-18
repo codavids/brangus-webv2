@@ -1,0 +1,17 @@
+---
+/**
+ * Mención Burger Master (Instagram del restaurante: destacados «BM 2023» y
+ * «BM 2026»). Sólo la participación; las cifras del festival no son de Brangus.
+ */
+import FondoAncho from './FondoAncho.astro';
+import marca from '../../data/marca.json';
+const anios = marca.burgerMaster.join(' · ');
+---
+
+<section class="sb-bm" aria-labelledby="sb-bm-titulo">
+  <FondoAncho nombre="burger" siempre />
+  <p class="sb-ojo">Festival de hamburguesas</p>
+  <h2 id="sb-bm-titulo">Participante oficial <em>Burger Master</em></h2>
+  <p class="sb-bm__anios" aria-label={`Ediciones ${marca.burgerMaster.join(' y ')}`}>{anios}</p>
+  <a class="sb-boton" href="/carta/#hamburguesas">Ver las hamburguesas</a>
+</section>

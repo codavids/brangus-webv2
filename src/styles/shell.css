@@ -17,7 +17,7 @@
   position: fixed;
   inset-block-start: -10rem;
   inset-inline-start: var(--espacio-sm);
-  z-index: 10;
+  z-index: 60;
   padding: var(--espacio-sm) var(--espacio-md);
   border-radius: var(--radio);
   background-color: var(--color-crema);

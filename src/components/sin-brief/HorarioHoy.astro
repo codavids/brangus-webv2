@@ -1,0 +1,27 @@
+---
+/**
+ * Horario con el día de hoy resaltado (isla `hoy`). El HTML trae los tres
+ * bloques sin marcar nada: un buscador nunca cita un «hoy» viejo. La isla
+ * marca la fila del día en Bogotá al cargar.
+ */
+import { formatearRangoHorario } from '../../lib/esquema.ts';
+import type { BloqueHorario } from '../../lib/esquema.ts';
+interface Props {
+  horarios: readonly BloqueHorario[];
+}
+const { horarios } = Astro.props;
+---
+
+<section class="sb-horario" id="horario" aria-labelledby="sb-horario-titulo" data-isla="hoy">
+  <h2 id="sb-horario-titulo">Horario</h2>
+  <dl>
+    {
+      horarios.map((b) => (
+        <div class="sb-horario__fila" data-dias={b.dias.join(',')}>
+          <dt>{b.etiqueta}</dt>
+          <dd>{formatearRangoHorario(b)}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

@@ -62,7 +62,7 @@
       "archivo": "bluecheese-steak.jpeg",
       "origen": "imagenes-recibidas/Bluecheese.jpeg",
       "categoria": "plato",
-      "descripcion": "Bistec con salsa cremosa, papas fritas, plátano y copa de vino; aparece logo Brangus The Steak Place.",
+      "descripcion": "Bistec con salsa cremosa, papas fritas, plátano y copa de vino.",
       "ancho_px": 1179,
       "alto_px": 1190,
       "sha256": "698357e6cacf61afcfdc964b629e50bc5ec128f576f22731c06682b822e095bd",
@@ -126,6 +126,26 @@
       "ancho_px": 1086,
       "alto_px": 1448,
       "sha256": "c0d4cf0a3138a6105239c499ff804426b5f5c06a38497d4df8b9fd5af3a12766"
+    },
+    {
+      "archivo": "pasta-tres-quesos.jpeg",
+      "origen": "cliente 2026-12-02 (WhatsApp)",
+      "categoria": "plato",
+      "descripcion": "Pasta en salsa cremosa de quesos con perejil y una copa de vino tinto.",
+      "ancho_px": 1087,
+      "alto_px": 1447,
+      "sha256": "71eccb9179bf986e287a5634de232854a4c494406a1d82256373d2da448a7bbc",
+      "plato": "Pasta tres quesos"
+    },
+    {
+      "archivo": "pasta-bolonesa.jpeg",
+      "origen": "cliente 2026-12-02 (WhatsApp)",
+      "categoria": "plato",
+      "descripcion": "Espagueti en salsa boloñesa con queso rallado y una copa de vino tinto.",
+      "ancho_px": 1087,
+      "alto_px": 1447,
+      "sha256": "a80f1a92a81735b5154c1b54b25bbe5733177c0f566248b3c6f7d81e3f042e85",
+      "plato": "Pasta boloñesa"
     }
   ],
   "portada": {
